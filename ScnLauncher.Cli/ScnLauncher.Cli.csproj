@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Console exe (3.4): manage and run the launcher without the UI. Installed next to ScnLauncher.exe. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>ScnLauncher.Cli</RootNamespace>
+    <AssemblyName>ScnLauncher.Cli</AssemblyName>
+    <Title>ScnLauncher command line</Title>
+    <ApplicationIcon>..\ScnLauncher\ScnLauncher.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- MIT (dotnet/command-line-api), netstandard2.0 on net48; brings System.Memory and friends (MIT). -->
+    <PackageReference Include="System.CommandLine" Version="3.0.0" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ScnLauncher.Core\ScnLauncher.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ScnLauncher.Tests" />
+  </ItemGroup>
+
+</Project>

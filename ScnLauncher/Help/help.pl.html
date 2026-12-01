@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pomoc ScnLauncher</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: "Segoe UI", "Noto Sans", "Hiragino Sans", "Microsoft YaHei", sans-serif;
+       line-height: 1.45; max-width: 42rem; margin: 2rem auto; padding: 0 1.2rem;
+       color: #222; }
+h1 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+.help-title { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.3rem 0; }
+.help-title img { width: 48px; height: 48px; flex-shrink: 0; }
+.help-title h1 { margin: 0; font-size: 1.6rem; }
+
+h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid #ccc; padding-bottom: 0.2rem; }
+ul { padding-left: 1.3rem; }
+code, kbd { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.9em;
+            background: #eee; padding: 0.05em 0.35em; border-radius: 3px; }
+kbd { border: 1px solid #bbb; }
+footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e8e8; background: #1c1c1c; }
+  h2 { border-bottom-color: #444; }
+  code, kbd { background: #333; }
+  kbd { border-color: #555; }
+  footer { color: #999; }
+}
+</style>
+</head>
+<body>
+<div class="help-title">
+<img src="images/app-icon.png" width="48" height="48" alt="ScnLauncher">
+<h1>Pomoc ScnLauncher</h1>
+</div>
+<p class="dev-by" style="margin:0 0 0.8rem 0; font-size:0.8rem; color:#888;">Opracowane przez S. CROCHON z Grok &bull; <a href="help.de.html">DE</a> &bull; <a href="help.en.html">EN</a> &bull; <a href="help.es.html">ES</a> &bull; <a href="help.fr.html">FR</a> &bull; <a href="help.it.html">IT</a> &bull; <a href="help.ja.html">JA</a> &bull; <a href="help.nl.html">NL</a> &bull; <a href="help.pt.html">PT</a> &bull; <a href="help.ru.html">RU</a> &bull; <a href="help.zh.html">ZH</a></p>
+<h2>Do czego służy</h2>
+<p>ScnLauncher to mała przystawka pulpitu. Pokazuje jedno zwarte okno bez ramki, ze skrótami ułożonymi w wierszach, dzięki czemu można uruchamiać programy bez zapełniania pulpitu ikonami.</p>
+<h2>Dodawanie i uruchamianie skrótów</h2>
+<ul>
+<li>Przeciągnij pliki lub skróty Windows (<code>.lnk</code>) na wiersz, aby je dodać. Prosty skrót do pliku <code>.exe</code> (bez argumentów i bez własnego folderu roboczego) jest zapisywany jako sam program docelowy.</li>
+<li>Kliknij dwukrotnie ikonę, aby ją uruchomić.</li>
+<li>Jeśli brakuje pliku docelowego, na ikonie pojawia się czerwone kółko z „!”, a dwukrotne kliknięcie nic nie robi.</li>
+</ul>
+<h2>Układanie wierszy</h2>
+<ul>
+<li>Kliknij wiersz prawym przyciskiem myszy (nie ikonę), aby wejść w tryb edycji. Górny pasek pokazuje etykietę trybu edycji i wersję. Użyj przycisku, aby go opuścić.</li>
+<li>W trybie edycji możesz dodać wiersz, usunąć skrót lub wiersz (okno zawsze zachowuje co najmniej jeden wiersz), przeciągnąć uchwyt wiersza, aby zmienić kolejność, zmienić rozmiar okna krawędziami lub prawym dolnym rogiem oraz zakończyć aplikację przyciskiem Zakończ.</li>
+<li>Przeciągnij ikonę, aby przenieść ją w tym samym wierszu lub do innego. Wąska szczelina pokazuje miejsce upuszczenia. Ikony można przestawiać także poza trybem edycji.</li>
+<li>Kliknij pusty obszar okna i przeciągnij, aby przesunąć je na ekranie.</li>
+</ul>
+<h2>Gdzie są przechowywane ustawienia</h2>
+<p>Układ i skróty są zapisywane automatycznie po przesunięciu okna, jego zamknięciu lub zmianie układu.</p>
+<p>Plik: <code>%AppData%\ScnLauncher\settings.json</code> (folder danych aplikacji bieżącego użytkownika Windows). Nie ma współdzielonego ani ogólnosystemowego pliku ustawień.</p>
+<h2>Klawiatura i mysz</h2>
+<ul>
+<li><strong>Podwójne kliknięcie</strong> ikony: uruchomienie</li>
+<li><strong>Kliknięcie prawym przyciskiem</strong> wiersza: tryb edycji</li>
+<li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Spacja</kbd>: przeniesienie tego okna na wierzch</li>
+<li><kbd>F1</kbd>: otwarcie tej pomocy (w trybie edycji dostępny jest też przycisk Pomoc)</li>
+<li><strong>Przeciągnięcie</strong> pustego obszaru: przesunięcie okna</li>
+<li><strong>Przeciąganie i upuszczanie</strong> plików lub ikon: dodawanie lub przestawianie skrótów</li>
+</ul>
+<h2>Ustawienia trybu edycji (3.0)</h2>
+<ul>
+<li>W trybie edycji pod górnym paskiem pojawia się wiersz ustawień: krycie <strong>tła</strong> (0&nbsp;% = przezroczyste, jak dotąd), <strong>wyrównanie</strong> ikon (do lewej, do środka, do prawej) oraz efekt, gdy <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Spacja</kbd> przywołuje okno na wierzch (brak, pulsująca ramka w kolorze akcentu Windows lub błysk tła; przycisk na pasku zadań także miga, jeśli okno nie uzyskało fokusu).</li>
+<li><strong>Pokaż ikony pulpitu</strong> działa jak prawy klik na pulpicie &gt; Widok &gt; Pokaż ikony pulpitu. Ukryte ikony nie są przywracane przy wyjściu, chyba że zaznaczono <strong>Pytaj przy wyjściu</strong>.</li>
+<li>Nad każdym wierszem pole tekstowe pozwala nadać mu nazwę (Enter zatwierdza, Esc anuluje). Pusta nazwa pokazuje „Wiersz n”.</li>
+<li>Można też upuszczać <strong>foldery</strong> i elementy specjalne, takie jak <strong>Kosz</strong> czy <strong>Ten komputer</strong>. Zapisywane jest tylko odwołanie; oryginał nigdy nie jest przenoszony.</li>
+</ul>
+<h2>Widoczne wiersze i ikona w obszarze powiadomień (3.1)</h2>
+<ul>
+<li>W wierszu ustawień <strong>Widoczne wiersze</strong> wybiera zestaw wierszy do pokazania, np. na sesję streamingu. Wbudowany zestaw <strong>Wszystkie</strong> pokazuje wszystkie wiersze i nie można go zmienić. Przyciski pozwalają utworzyć, zmienić nazwę lub usunąć zestaw; zaznacz wiersze, które pokazuje. Nowe wiersze są widoczne w każdym zestawie.</li>
+<li>W trybie normalnym widoczne są tylko wiersze aktywnego zestawu; w trybie edycji ukryte wiersze są przyciemnione i nadal edytowalne.</li>
+<li>Ikona ScnLauncher w obszarze powiadomień przywołuje okno (dwuklik), przełącza zestaw widocznych wierszy, otwiera tę pomoc lub zamyka program.</li>
+</ul>
+<h2>Widoczne wiersze i kolory (3.2)</h2>
+<ul>
+<li>W trybie edycji obok nazwy każdego wiersza jest pole wyboru <strong>Widoczny</strong>. Niezaznaczone wiersze są przyciemnione. Pola wyboru to szkic: zestaw zmienia się dopiero po kliknięciu <strong>Aktualizuj zestaw</strong> (niedostępne dla <strong>Wszystkie</strong>) lub <strong>Zapisz jako nowy zestaw</strong>.</li>
+<li>Jeśli opuścisz tryb edycji lub przełączysz zestaw, mając niezapisane zmiany pól wyboru, ScnLauncher najpierw pyta: <strong>Odrzuć</strong> porzuca zmiany, <strong>Anuluj</strong> je zachowuje.</li>
+<li>Wiersz ustawień ma próbkę koloru tła okna (tylko w trybie normalnym), a w sekcji <strong>Wiersze</strong> suwak krycia i próbkę koloru tła każdego wiersza (w obu trybach). Ikony i etykiety pozostają nieprzezroczyste.</li>
+<li><strong>Pytaj przy wyjściu o ponowne pokazanie</strong> (obok <strong>Pokaż ikony pulpitu</strong>): gdy zaznaczone, ScnLauncher przy wyjściu pyta, jeśli ikony pulpitu są ukryte; gdy odznaczone, kończy pracę bez pytania i zostawia ikony bez zmian.</li>
+</ul>
+<h2>Pytanie przy wyjściu i zmiana kolejności wierszy (3.2.1)</h2>
+<ul>
+<li>Gdy to pytanie jest włączone, a ikony pulpitu są ukryte, zamknięcie proponuje <strong>Tak</strong> (pokaż ikony i zakończ), <strong>Nie</strong> (zostaw je ukryte i zakończ) lub <strong>Anuluj</strong> (ScnLauncher dalej działa, a <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Spacja</kbd> nadal działa).</li>
+<li>Gdy w trybie edycji przeciągasz wiersz za uchwyt, linia pokazuje, gdzie zostanie upuszczony.</li>
+</ul>
+<h2>Inny plik ustawień, eksport i pojedyncze kliknięcie (3.3)</h2>
+<ul>
+<li>Uruchom ScnLauncher z <code>--config &lt;plik&gt;</code> (lub <code>--config=&lt;plik&gt;</code>), aby użyć innego pliku ustawień, na przykład <code>ScnLauncher.exe --config "%USERPROFILE%\Documents\launcher.json"</code>. Ścieżka względna jest liczona od bieżącego folderu. Brakujący plik startuje z wartościami domyślnymi i jest tworzony przy pierwszym zapisie; plik, którego nie da się odczytać, jest zgłaszany i pozostaje bez zmian. Bez <code>--config</code> używany jest zwykły plik <code>%AppData%\ScnLauncher\settings.json</code>.</li>
+<li><strong>Język:</strong> ScnLauncher używa języka wyświetlania systemu Windows, a gdy nie ma dla niego tłumaczenia, angielskiego (tłumaczenia: angielski, francuski, niemiecki, włoski, hiszpański, portugalski, niderlandzki, polski, japoński, chiński, rosyjski). Nie ma ustawienia języka. <code>ScnLauncher.exe --lang &lt;kod&gt;</code> wymusza język, na przykład <code>--lang pl</code>; kody: en, fr, de, it, es, pt, zh-Hans, ja, ru, nl, pl, zh (wielkie lub małe litery). Nieznany kod uruchamia program po angielsku z ostrzeżeniem. <code>ScnLauncher.Cli.exe</code> jest tylko po angielsku.</li>
+<li><strong>Eksportuj konfigurację</strong> (wiersz ustawień) zapisuje bieżące ustawienia do pliku JSON tylko z wierszami widocznymi na ekranie i tworzy na pulpicie skrót o tej samej nazwie (z dopiskiem „ (2)”, „ (3)”…, jeśli nazwa jest zajęta), który uruchamia ScnLauncher z tym plikiem. Działający ScnLauncher zachowuje swój własny plik.</li>
+<li><strong>Uruchamiaj jednym kliknięciem</strong>: w trybie normalnym jedno kliknięcie uruchamia ikonę, a ikony i wiersze można przestawiać tylko w trybie edycji. Gdy wyłączone (domyślnie), uruchamia dwukrotne kliknięcie i można przeciągać ikony w trybie normalnym. W trybie edycji kliknięcia nigdy niczego nie uruchamiają. Upuszczanie plików z Eksploratora działa w każdym trybie.</li>
+</ul>
+<h2>Poprawki (3.3.1)</h2>
+<ul>
+<li>Efekt przy fokusie (pulsowanie ramki lub błysk tła) jest odtwarzany za każdym razem, gdy okno wychodzi na wierzch z innej aplikacji: kliknięcie na pasku zadań, Alt+Tab, ikona w obszarze powiadomień, uruchomienie, a także <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Spacja</kbd>. Nie jest odtwarzany ponownie po zamknięciu okna dialogowego ScnLauncher.</li>
+<li>Krycie <strong>Wierszy</strong> wynosi od 10&nbsp;% do 100&nbsp;%. Niżej się nie da: całkowicie przezroczysty wiersz nie odbiera kliknięcia prawym przyciskiem, które otwiera tryb edycji. Zapisana lub zaimportowana wartość poniżej 10&nbsp;% jest podnoszona do 10&nbsp;%. Nowy plik ustawień zaczyna od 50&nbsp;%.</li>
+<li>W trybie edycji przycisk usuwania usuwa też puste miejsce lub wpis, którego cel nie istnieje. Wpisy bez ścieżki są usuwane przy wczytywaniu ustawień.</li>
+</ul>
+<h2>Wiersz poleceń (3.4)</h2>
+<ul>
+<li><code>ScnLauncher.Cli.exe</code> (instalowany obok <code>ScnLauncher.exe</code>) odczytuje i zmienia plik ustawień ze skryptu: <code>list</code>, <code>add-app</code>, <code>remove-app</code>, <code>add-row</code>, <code>remove-row</code>, <code>use-set</code> i <code>launch</code>. Uruchom <code>ScnLauncher.Cli.exe --help</code> lub <code>ScnLauncher.Cli.exe &lt;polecenie&gt; --help</code>, aby zobaczyć opcje (pomoc wiersza poleceń jest po angielsku).</li>
+<li>Używa tej samej opcji <code>--config &lt;plik&gt;</code> co <code>ScnLauncher.exe</code>, z tymi samymi zasadami; bez niej <code>%AppData%\ScnLauncher\settings.json</code>. <code>--json</code> wypisuje wynik jako JSON, <code>--dry-run</code> pokazuje zmianę bez zapisywania, <code>--quiet</code> ukrywa ostrzeżenia.</li>
+<li>Wiersze wskazuje się przez id, nazwę lub pozycję (<code>#1</code> to pierwszy wiersz); aplikacje przez nazwę lub ścieżkę. Gdy nazwa pasuje do więcej niż jednego wpisu, nic nie jest zmieniane i wyświetlana jest lista kandydatów (dodaj <code>--row</code>, aby wybrać).</li>
+<li>Bezpieczeństwo: <code>remove-row</code> dla wiersza z aplikacjami wymaga <code>--confirm</code>; plik bez ikon nigdy nie jest zapisywany; przed pierwszą zmianą zachowywana jest kopia <code>&lt;plik&gt;.bak</code>; plik jest zastępowany w jednym kroku; plik, którego nie da się odczytać, nigdy nie jest nadpisywany.</li>
+<li><strong>Otwarte okno ScnLauncher nie widzi zmian wprowadzonych z wiersza poleceń</strong>, a jego następny zapis je nadpisuje. Najpierw je zamknij albo użyj <code>--config</code> z plikiem, którego okno nie używa.</li>
+<li>Kody wyjścia: 0 OK, 1 błąd lub błąd uruchomienia, 2 błąd użycia, 3 nie znaleziono, 4 odmowa, 6 plik ustawień nieprawidłowy lub niezapisywalny, 7 niejednoznaczna nazwa, 130 anulowano.</li>
+</ul>
+<h2>Zrzuty ekranu</h2>
+<figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Tryb normalny" style="max-width:100%;height:auto"><figcaption>Tryb normalny</figcaption></figure>
+<figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Tryb edycji" style="max-width:100%;height:auto"><figcaption>Tryb edycji</figcaption></figure>
+<footer>Ostatnia aktualizacja: 2026-12-01</footer>
+</body></html>

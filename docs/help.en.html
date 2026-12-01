@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScnLauncher help</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: "Segoe UI", "Noto Sans", "Hiragino Sans", "Microsoft YaHei", sans-serif;
+       line-height: 1.45; max-width: 42rem; margin: 2rem auto; padding: 0 1.2rem;
+       color: #222; }
+h1 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+.help-title { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.3rem 0; }
+.help-title img { width: 48px; height: 48px; flex-shrink: 0; }
+.help-title h1 { margin: 0; font-size: 1.6rem; }
+
+h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid #ccc; padding-bottom: 0.2rem; }
+ul { padding-left: 1.3rem; }
+code, kbd { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.9em;
+            background: #eee; padding: 0.05em 0.35em; border-radius: 3px; }
+kbd { border: 1px solid #bbb; }
+footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e8e8; background: #1c1c1c; }
+  h2 { border-bottom-color: #444; }
+  code, kbd { background: #333; }
+  kbd { border-color: #555; }
+  footer { color: #999; }
+}
+</style>
+</head>
+<body>
+<div class="help-title">
+<img src="images/app-icon.png" width="48" height="48" alt="ScnLauncher">
+<h1>ScnLauncher help</h1>
+</div>
+<p class="dev-by" style="margin:0 0 0.8rem 0; font-size:0.8rem; color:#888;">Developed by S. CROCHON with Grok &bull; <a href="help.de.html">DE</a> &bull; <a href="help.es.html">ES</a> &bull; <a href="help.fr.html">FR</a> &bull; <a href="help.it.html">IT</a> &bull; <a href="help.ja.html">JA</a> &bull; <a href="help.nl.html">NL</a> &bull; <a href="help.pl.html">PL</a> &bull; <a href="help.pt.html">PT</a> &bull; <a href="help.ru.html">RU</a> &bull; <a href="help.zh.html">ZH</a></p>
+<h2>What it does</h2>
+<p>ScnLauncher is a small desktop launcher. It shows a compact, borderless window with your shortcuts arranged in rows, so you can start programs without filling the desktop with icons.</p>
+<h2>Add and launch shortcuts</h2>
+<ul>
+<li>Drag files or Windows shortcuts (<code>.lnk</code>) onto a row to add them. A simple shortcut to an <code>.exe</code> (no arguments and no custom working folder) is stored as the target program itself.</li>
+<li>Double-click an icon to launch it.</li>
+<li>If the target file is missing, a red circle with “!” is shown on the icon, and double-click does nothing.</li>
+</ul>
+<h2>Arrange rows</h2>
+<ul>
+<li>Right-click a row (not an icon) to enter Edit mode. The top bar shows the edit-mode label and the app version. Use the exit-edit button to leave it.</li>
+<li>In Edit mode you can add a row, delete a shortcut or a row (the window always keeps at least one row), drag the grip on a row to reorder rows, resize the window with the edges or the bottom-right corner, and exit the application with the Exit button.</li>
+<li>Drag an icon to move it in the same row or to another row. A thin gap shows the drop position. You can rearrange icons without being in Edit mode.</li>
+<li>Click empty space in the window and drag to move the window on the screen.</li>
+</ul>
+<h2>Where settings are stored</h2>
+<p>Layout and shortcuts are saved automatically when you move a window, close it, or change the layout.</p>
+<p>File: <code>%AppData%\ScnLauncher\settings.json</code> (the current Windows user’s Application Data folder). There is no shared or machine-wide settings file.</p>
+<h2>Keyboard and mouse</h2>
+<ul>
+<li><strong>Double-click</strong> an icon: launch</li>
+<li><strong>Right-click</strong> a row: enter Edit mode</li>
+<li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd>: bring this window to the front</li>
+<li><kbd>F1</kbd>: open this help (in Edit mode you can also use the Help button)</li>
+<li><strong>Drag</strong> empty area: move the window</li>
+<li><strong>Drag and drop</strong> files or icons: add or rearrange shortcuts</li>
+</ul>
+<h2>Edit-mode settings (3.0)</h2>
+<ul>
+<li>In Edit mode a settings row appears under the top bar: <strong>Background</strong> opacity (0&nbsp;% = transparent, as before), icon <strong>alignment</strong> (left, center, right), and the effect shown when <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> brings the window to the front (none, border pulse in the Windows accent colour, or background flash; the taskbar button also flashes if the window could not get the focus).</li>
+<li><strong>Show desktop icons</strong> works like right-click desktop &gt; View &gt; Show desktop icons. Hidden icons are not restored on exit, unless <strong>Ask on exit</strong> is checked.</li>
+<li>Above each row, a text box names the row (Enter confirms, Esc cancels). Empty names show “Row n”.</li>
+<li>You can also drop <strong>folders</strong> and special items such as the <strong>Recycle Bin</strong> or <strong>This PC</strong>. Only a reference is stored; the original is never moved.</li>
+</ul>
+<h2>Visible rows and tray icon (3.1)</h2>
+<ul>
+<li>In the settings row, <strong>Visible rows</strong> selects a set of rows to show, for example for a streaming session. The built-in <strong>All</strong> set shows every row and cannot be changed. Use the buttons to create, rename or delete a set, and check the rows the set shows. New rows are visible in every set.</li>
+<li>In normal mode only the rows of the active set are shown; in Edit mode hidden rows are dimmed so you can still edit them.</li>
+<li>The ScnLauncher icon in the notification area brings the window to the front (double-click), switches the visible-row set, opens this help or exits.</li>
+</ul>
+<h2>Visible rows and colours (3.2)</h2>
+<ul>
+<li>In Edit mode a <strong>Visible</strong> check box sits beside each row name. Unchecked rows are dimmed. The check boxes are a draft: the set changes only when you click <strong>Update profile</strong> (not available for <strong>All</strong>) or <strong>Save as new profile</strong>.</li>
+<li>If you leave Edit mode or switch to another set with unsaved check-box changes, ScnLauncher asks first: <strong>Discard</strong> drops the changes, <strong>Cancel</strong> keeps them.</li>
+<li>The settings row has a colour swatch for the window background (normal mode only) and, under <strong>Rows</strong>, an opacity slider and a colour swatch for the background of each row (both modes). Icons and labels stay opaque.</li>
+<li><strong>Ask to show desktop icons again when closing</strong> (formerly “Ask on exit”): when checked, ScnLauncher asks on exit if desktop icons are hidden; when unchecked, it quits without asking and leaves the icons as they are.</li>
+</ul>
+<h2>Exit question and row reordering (3.2.1)</h2>
+<ul>
+<li>When <strong>Ask to show desktop icons again when closing</strong> is on and desktop icons are hidden, closing asks <strong>Yes</strong> (show the icons, then exit), <strong>No</strong> (leave them hidden, then exit) or <strong>Cancel</strong> (ScnLauncher keeps running, and <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> still works).</li>
+<li>When you drag a row by its grip in Edit mode, a line in the Windows accent colour shows where the row will be dropped.</li>
+</ul>
+<h2>Other settings file, export and single click (3.3)</h2>
+<ul>
+<li>Start ScnLauncher with <code>--config &lt;file&gt;</code> (or <code>--config=&lt;file&gt;</code>) to use another settings file, for example <code>ScnLauncher.exe --config "%USERPROFILE%\Documents\launcher.json"</code>. A relative path is resolved against the current folder. A missing file starts from defaults and is created on the first save; a file that cannot be read is reported and left unchanged. Without <code>--config</code> the usual <code>%AppData%\ScnLauncher\settings.json</code> is used.</li>
+<li><strong>Language (3.4.2, Russian 3.5.0.0):</strong> ScnLauncher follows the Windows display language and uses English when it has no translation for it (translations: English, French, German, Italian, Spanish, Portuguese, Dutch, Polish, Japanese, Chinese, Russian). There is no language setting. <code>ScnLauncher.exe --lang &lt;code&gt;</code> forces one, for example <code>--lang fr</code>; codes: en, fr, de, it, es, pt, zh-Hans, ja, ru, nl, pl, zh (upper or lower case). An unknown code starts in English with a warning. <code>ScnLauncher.Cli.exe</code> is English only.</li>
+<li><strong>Export config</strong> (settings row) saves the current settings to a JSON file with only the rows visible on screen (Visible check boxes as shown), so the new file shows no other rows, even in Edit mode, and creates a shortcut with the same name on your desktop (adding “ (2)”, “ (3)”… if that name is taken) that starts ScnLauncher on that file. The running ScnLauncher keeps its own file.</li>
+<li><strong>Launch with a single click</strong>: in normal mode one click launches an icon, and icons and rows can be rearranged only in Edit mode. When it is off (default), double-click launches and you can drag icons in normal mode. In Edit mode clicks never launch. Dropping files from Explorer works in every mode.</li>
+</ul>
+<h2>Fixes (3.3.1)</h2>
+<ul>
+<li>The raise effect (border pulse or background flash) now plays every time the window comes to the front from another application: taskbar click, Alt+Tab, tray icon, start-up, as well as <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd>. It does not play again when you close one of ScnLauncher’s own dialogs.</li>
+<li><strong>Rows</strong> opacity goes from 10&nbsp;% to 100&nbsp;% and shows the chosen row colour. It cannot go lower: a fully transparent row does not receive the right-click that opens Edit mode. A saved or imported value below 10&nbsp;% is raised to 10&nbsp;%. A new settings file (first start on a new PC, or a <code>--config</code> file that does not exist yet) starts at 50&nbsp;%, so the first empty row is clearly visible.</li>
+<li>In Edit mode the delete button also removes an empty slot or an entry whose target is missing. Entries with no path are removed when the settings are loaded.</li>
+</ul>
+<h2>Command line (3.4)</h2>
+<ul>
+<li><code>ScnLauncher.Cli.exe</code> (installed next to <code>ScnLauncher.exe</code>) reads and changes the settings file from a script: <code>list</code>, <code>add-app</code>, <code>remove-app</code>, <code>add-row</code>, <code>remove-row</code>, <code>use-set</code> and <code>launch</code>. Run <code>ScnLauncher.Cli.exe --help</code> or <code>ScnLauncher.Cli.exe &lt;command&gt; --help</code> for the options (command-line help is in English).</li>
+<li>It uses the same <code>--config &lt;file&gt;</code> option as <code>ScnLauncher.exe</code>, with the same rules; without it, <code>%AppData%\ScnLauncher\settings.json</code>. <code>--json</code> writes the result as JSON, <code>--dry-run</code> shows a change without writing it, <code>--quiet</code> hides warnings.</li>
+<li>Rows are named by id, name or position (<code>#1</code> is the first row); apps by name or path. When a name matches more than one entry nothing is changed and the candidates are listed (add <code>--row</code> to choose).</li>
+<li>Safety: <code>remove-row</code> of a row that contains apps needs <code>--confirm</code>; a file with no icons left is never written; before its first change a copy of the file is kept as <code>&lt;file&gt;.bak</code>; the file is replaced in one step; an unreadable file is never overwritten.</li>
+<li><strong>A running ScnLauncher window does not see changes made by the command line</strong>, and its next save overwrites them. Close it first, or use <code>--config</code> on a file the window does not use.</li>
+<li>Exit codes: 0 OK, 1 error or start failure, 2 usage error, 3 not found, 4 refused, 6 settings file invalid or not writable, 7 ambiguous name, 130 cancelled.</li>
+</ul>
+<h2>Screenshots</h2>
+<figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Normal mode" style="max-width:100%;height:auto"><figcaption>Normal mode</figcaption></figure>
+<figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Edit mode" style="max-width:100%;height:auto"><figcaption>Edit mode</figcaption></figure>
+<footer>Last updated: 2026-12-01</footer>
+</body></html>

@@ -1,0 +1,88 @@
+﻿ScnLauncher - version history
+=============================
+
+ScnLauncher is a small desktop launcher for Windows: a compact, borderless window with your shortcuts arranged in rows.
+Settings are stored per user in %AppData%\ScnLauncher\settings.json and are kept when you uninstall or upgrade.
+
+3.5.0.0 - first public release, Russian
+---------------------------------------
+
+- Russian user interface (follows the Windows display language, or start with --lang ru) and Russian help.
+- The help is complete in all 11 languages (English, French, German, Spanish, Italian, Portuguese, Dutch, Polish, Japanese, Chinese, Russian) and is also published online.
+- In the help, the links to the other languages are shown in capitals (EN, FR, DE...).
+- The installer is also available in Russian.
+- A new settings file (first start on a new PC) starts with rows at 50 % opacity, so the first empty row is clearly visible; the help now says so in every language.
+- First public release under the MIT license.
+
+3.4.2 - language follows Windows, --lang option
+-----------------------------------------------
+
+- ScnLauncher uses the Windows display language, or English when it has no translation for it. There is no language setting.
+- Start it with --lang <code> (for example --lang fr) to choose a language: en, fr, de, it, es, pt, zh-Hans, ja, ru, nl, pl, zh, upper or lower case. An unknown code starts in English with a warning.
+- ScnLauncher.Cli.exe stays in English.
+- In every help page, a bullet separates the credit line from the links to the other languages.
+
+3.4.1 - help links, first-run row opacity, "Flash on focus"
+-----------------------------------------------------------
+
+- Help: every language page shows the credit line in its own language followed by links to the other languages, and "Last updated" at the bottom. The pictures are files in the Help\images folder.
+- A new settings file starts with rows at 50 % opacity, so the first empty row is clearly visible. Existing files keep their value (minimum 10 %).
+- The raise-effect setting is labelled "Flash on focus" (it plays every time the window comes to the front).
+- When you drag a row in Edit mode, the insertion line looks like the one shown when dropping an icon.
+
+3.4.0 - command line
+--------------------
+
+- New console program ScnLauncher.Cli.exe, installed next to ScnLauncher.exe: list, add-app, remove-app, add-row, remove-row, use-set and launch, for scripts. Same --config option and rules as ScnLauncher.exe. --json for scripts, --dry-run shows a change without writing it, --quiet hides warnings. Help: ScnLauncher.Cli.exe --help (English).
+- Safety: removing a row that contains apps needs --confirm; a file with no icons is never written; a <file>.bak copy is kept before the first change; the file is replaced in one step; an unreadable file is never overwritten. A running ScnLauncher window does not see command-line changes and its next save overwrites them.
+- Exit codes: 0 OK, 1 error, 2 usage, 3 not found, 4 refused, 6 settings file invalid or not writable, 7 ambiguous, 130 cancelled.
+- ScnLauncher.exe also saves its settings file in one step (temporary file, then replace).
+
+3.3.1 - fixes
+-------------
+
+- Row opacity has a minimum of 10 %: a fully transparent row could not receive the right-click that opens Edit mode. Lower saved or imported values are raised to 10 %.
+- Export config writes only the rows visible on screen, so the new file shows no other rows, even in Edit mode. The desktop shortcut gets the name of the exported file (with " (2)", " (3)"... when that name is taken).
+- An empty slot could stay in a row after a cancelled drag from Explorer; it is now removed, and the delete button removes an empty slot or an entry whose target is missing.
+- The raise effect plays every time the window comes to the front from another application (taskbar, Alt+Tab, tray icon, start-up), not only with Ctrl+Alt+Space.
+- The desktop-icons option is named "Ask to show desktop icons again when closing". Unchecked: quit without asking, icons left as they are.
+- Numbers in the settings row use your regional format.
+
+3.3.0 - --config, export config, single-click launch
+----------------------------------------------------
+
+- --config <file> runs ScnLauncher on another settings file. A missing file starts from defaults and is created on the first save; a file that cannot be read is reported and left unchanged.
+- Export config (Edit mode settings row): saves the current settings to a JSON file and creates a shortcut that starts ScnLauncher on that file.
+- "Launch with a single click" option (default off = double-click). Clicks never launch in Edit mode.
+
+3.2 - visible rows, colours, exit question
+------------------------------------------
+
+- Visible check box beside each row name in Edit mode, with "Update profile" and "Save as new profile". Leaving Edit mode with unsaved changes asks first.
+- Window background colour and row background colour and opacity.
+- Exit question Yes / No / Cancel when desktop icons are hidden; Cancel keeps ScnLauncher running.
+- Dragging a row in Edit mode shows an insertion line at the drop position.
+- Help: screenshots in every help page.
+
+3.1 - visible-row sets, tray icon, new icon, MIT license
+--------------------------------------------------------
+
+- Named sets of visible rows (for example for a streaming session). The built-in "All" set shows every row. Rows added later are visible in every set.
+- Notification-area icon: show ScnLauncher, switch the visible-row set, Help, Exit.
+- New application icon. MIT license. The installer shows this version history.
+
+3.0 - settings row, raise effect, desktop icons, folders, row names
+-------------------------------------------------------------------
+
+- Settings row in Edit mode: background opacity, icon alignment, raise effect when the window comes to the front.
+- "Show desktop icons" check box, like right-click desktop > View > Show desktop icons.
+- Folders and special items such as the Recycle Bin or This PC can be dropped; only a reference is stored.
+- Each row can be named.
+
+2.x - single window, translations, .NET Framework 4.8
+-----------------------------------------------------
+
+- One launcher window; older settings files with several windows are merged into it.
+- The interface follows the Windows display language (English, French, German, Spanish, Italian, Portuguese, Dutch, Polish, Japanese, Chinese).
+- F1 and the Help button open the help in your language.
+- Runs on .NET Framework 4.8, built into Windows 10 1903+ and Windows 11: nothing else to install.

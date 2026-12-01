@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guida di ScnLauncher</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: "Segoe UI", "Noto Sans", "Hiragino Sans", "Microsoft YaHei", sans-serif;
+       line-height: 1.45; max-width: 42rem; margin: 2rem auto; padding: 0 1.2rem;
+       color: #222; }
+h1 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+.help-title { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.3rem 0; }
+.help-title img { width: 48px; height: 48px; flex-shrink: 0; }
+.help-title h1 { margin: 0; font-size: 1.6rem; }
+
+h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid #ccc; padding-bottom: 0.2rem; }
+ul { padding-left: 1.3rem; }
+code, kbd { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.9em;
+            background: #eee; padding: 0.05em 0.35em; border-radius: 3px; }
+kbd { border: 1px solid #bbb; }
+footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e8e8; background: #1c1c1c; }
+  h2 { border-bottom-color: #444; }
+  code, kbd { background: #333; }
+  kbd { border-color: #555; }
+  footer { color: #999; }
+}
+</style>
+</head>
+<body>
+<div class="help-title">
+<img src="images/app-icon.png" width="48" height="48" alt="ScnLauncher">
+<h1>Guida di ScnLauncher</h1>
+</div>
+<p class="dev-by" style="margin:0 0 0.8rem 0; font-size:0.8rem; color:#888;">Sviluppato da S. CROCHON con Grok &bull; <a href="help.de.html">DE</a> &bull; <a href="help.en.html">EN</a> &bull; <a href="help.es.html">ES</a> &bull; <a href="help.fr.html">FR</a> &bull; <a href="help.ja.html">JA</a> &bull; <a href="help.nl.html">NL</a> &bull; <a href="help.pl.html">PL</a> &bull; <a href="help.pt.html">PT</a> &bull; <a href="help.ru.html">RU</a> &bull; <a href="help.zh.html">ZH</a></p>
+<h2>A che cosa serve</h2>
+<p>ScnLauncher è un piccolo avvio rapido per il desktop. Mostra una finestra compatta, senza bordo, con i collegamenti disposti in righe, così puoi avviare i programmi senza riempire il desktop di icone.</p>
+<h2>Aggiungere e avviare i collegamenti</h2>
+<ul>
+<li>Trascina file o collegamenti di Windows (<code>.lnk</code>) su una riga per aggiungerli. Un collegamento semplice a un <code>.exe</code> (senza argomenti e senza cartella di lavoro personalizzata) viene salvato come il programma di destinazione stesso.</li>
+<li>Fai doppio clic su un’icona per avviarla.</li>
+<li>Se il file di destinazione manca, sull’icona compare un cerchio rosso con “!” e il doppio clic non fa nulla.</li>
+</ul>
+<h2>Organizzare le righe</h2>
+<ul>
+<li>Fai clic destro su una riga (non su un’icona) per entrare in modalità modifica. La barra in alto mostra l’etichetta della modalità e la versione. Usa il pulsante per uscire.</li>
+<li>In modalità modifica puoi aggiungere una riga, eliminare un collegamento o una riga (la finestra conserva sempre almeno una riga), trascinare la maniglia di una riga per riordinarle, ridimensionare la finestra dai bordi o dall’angolo in basso a destra e uscire dall’applicazione con il pulsante Esci.</li>
+<li>Trascina un’icona per spostarala nella stessa riga o in un’altra. Uno spazio sottile indica la posizione di rilascio. Puoi riordinare le icone anche fuori dalla modalità modifica.</li>
+<li>Fai clic in uno spazio vuoto della finestra e trascina per spostarla sullo schermo.</li>
+</ul>
+<h2>Dove sono salvate le impostazioni</h2>
+<p>Disposizione e collegamenti vengono salvati automaticamente quando sposti una finestra, la chiudi o modifichi la disposizione.</p>
+<p>File: <code>%AppData%\ScnLauncher\settings.json</code> (cartella dati applicazione dell’utente Windows corrente). Non esiste un file di impostazioni condiviso o per tutto il computer.</p>
+<h2>Tastiera e mouse</h2>
+<ul>
+<li><strong>Doppio clic</strong> su un’icona: avvia</li>
+<li><strong>Clic destro</strong> su una riga: modalità modifica</li>
+<li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Spazio</kbd>: porta questa finestra in primo piano</li>
+<li><kbd>F1</kbd>: apri questa guida (in modalità modifica è disponibile anche il pulsante Guida)</li>
+<li><strong>Trascina</strong> un’area vuota: sposta la finestra</li>
+<li><strong>Trascina e rilascia</strong> file o icone: aggiungi o riordina i collegamenti</li>
+</ul>
+<h2>Impostazioni della modalità Modifica (3.0)</h2>
+<ul>
+<li>In modalità Modifica compare una riga di impostazioni sotto la barra superiore: opacità dello <strong>sfondo</strong> (0&nbsp;% = trasparente, come prima), <strong>allineamento</strong> delle icone (sinistra, centro, destra) e l’effetto quando <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Spazio</kbd> porta la finestra in primo piano (nessuno, bordo pulsante nel colore principale di Windows o lampo dello sfondo; anche il pulsante sulla barra delle applicazioni lampeggia se la finestra non ha ottenuto il focus).</li>
+<li><strong>Mostra icone del desktop</strong> equivale a clic destro sul desktop &gt; Visualizza &gt; Mostra icone del desktop. Le icone nascoste non vengono ripristinate all’uscita, a meno che <strong>Chiedi all’uscita</strong> sia selezionato.</li>
+<li>Sopra ogni riga, una casella di testo permette di darle un nome (Invio conferma, Esc annulla). Un nome vuoto mostra «Riga n».</li>
+<li>Puoi anche trascinare <strong>cartelle</strong> ed elementi speciali come il <strong>Cestino</strong> o <strong>Questo PC</strong>. Viene salvato solo un riferimento; l’originale non viene mai spostato.</li>
+</ul>
+<h2>Righe visibili e icona di notifica (3.1)</h2>
+<ul>
+<li>Nella riga delle impostazioni, <strong>Righe visibili</strong> sceglie un insieme di righe da mostrare, ad esempio per una sessione di streaming. L’insieme integrato <strong>Tutte</strong> mostra tutte le righe e non può essere modificato. Con i pulsanti puoi creare, rinominare o eliminare un insieme; seleziona le righe che mostra. Le nuove righe sono visibili in tutti gli insiemi.</li>
+<li>In modalità normale vengono mostrate solo le righe dell’insieme attivo; in modalità Modifica le righe nascoste sono attenuate e restano modificabili.</li>
+<li>L’icona di ScnLauncher nell’area di notifica porta la finestra in primo piano (doppio clic), cambia l’insieme di righe visibili, apre questa guida o esce.</li>
+</ul>
+<h2>Righe visibili e colori (3.2)</h2>
+<ul>
+<li>In modalità modifica accanto al nome di ogni riga c'è una casella <strong>Visibile</strong>. Le righe non selezionate sono attenuate. Le caselle sono una bozza: l'insieme cambia solo quando si fa clic su <strong>Aggiorna insieme</strong> (non disponibile per <strong>Tutte</strong>) o <strong>Salva come nuovo insieme</strong>.</li>
+<li>Se si esce dalla modalità modifica o si passa a un altro insieme con modifiche alle caselle non salvate, ScnLauncher chiede prima: <strong>Scarta</strong> annulla le modifiche, <strong>Annulla</strong> le conserva.</li>
+<li>La riga delle impostazioni ha un campione di colore per lo sfondo della finestra (solo in modalità normale) e, sotto <strong>Righe</strong>, un cursore di opacità e un campione di colore per lo sfondo di ogni riga (in entrambe le modalità). Icone ed etichette restano opache.</li>
+<li><strong>Chiedi all'uscita se mostrarle di nuovo</strong> (accanto a <strong>Mostra icone del desktop</strong>): se selezionata, ScnLauncher chiede all'uscita quando le icone del desktop sono nascoste; altrimenti esce senza chiedere e lascia le icone come sono.</li>
+</ul>
+<h2>Domanda all'uscita e riordino delle righe (3.2.1)</h2>
+<ul>
+<li>Quando questa domanda è attiva e le icone del desktop sono nascoste, alla chiusura vengono proposti <strong>Sì</strong> (mostra le icone, poi esci), <strong>No</strong> (lasciale nascoste, poi esci) o <strong>Annulla</strong> (ScnLauncher resta in esecuzione e <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Spazio</kbd> continua a funzionare).</li>
+<li>Quando si trascina una riga dalla sua maniglia in modalità modifica, una linea mostra dove verrà rilasciata.</li>
+</ul>
+<h2>Altro file di impostazioni, esportazione e clic singolo (3.3)</h2>
+<ul>
+<li>Avviate ScnLauncher con <code>--config &lt;file&gt;</code> (o <code>--config=&lt;file&gt;</code>) per usare un altro file di impostazioni, ad esempio <code>ScnLauncher.exe --config "%USERPROFILE%\Documents\launcher.json"</code>. Un percorso relativo è risolto rispetto alla cartella corrente. Un file mancante parte dai valori predefiniti e viene creato al primo salvataggio; un file illeggibile viene segnalato e lasciato invariato. Senza <code>--config</code> si usa il consueto <code>%AppData%\ScnLauncher\settings.json</code>.</li>
+<li><strong>Lingua:</strong> ScnLauncher segue la lingua di visualizzazione di Windows e usa l'inglese se non ne ha la traduzione (traduzioni: inglese, francese, tedesco, italiano, spagnolo, portoghese, olandese, polacco, giapponese, cinese, russo). Non c'è un'impostazione della lingua. <code>ScnLauncher.exe --lang &lt;codice&gt;</code> ne impone una, ad esempio <code>--lang it</code>; codici: en, fr, de, it, es, pt, zh-Hans, ja, ru, nl, pl, zh (maiuscole o minuscole). Un codice sconosciuto avvia in inglese con un avviso. <code>ScnLauncher.Cli.exe</code> è solo in inglese.</li>
+<li><strong>Esporta configurazione</strong> (riga delle impostazioni) salva le impostazioni correnti in un file JSON con le sole righe visibili sullo schermo e crea sul desktop un collegamento con lo stesso nome (aggiungendo « (2)», « (3)»… se il nome è già usato) che avvia ScnLauncher con quel file. Lo ScnLauncher in esecuzione mantiene il proprio file.</li>
+<li><strong>Avvia con un solo clic</strong>: in modalità normale un clic avvia un'icona, e icone e righe si possono riordinare solo in modalità modifica. Disattivato (predefinito), il doppio clic avvia e si possono trascinare le icone in modalità normale. In modalità modifica i clic non avviano mai nulla. Il rilascio di file da Esplora file funziona in ogni modalità.</li>
+</ul>
+<h2>Correzioni (3.3.1)</h2>
+<ul>
+<li>L'effetto al focus (pulsazione del bordo o lampo dello sfondo) viene riprodotto ogni volta che la finestra passa in primo piano da un'altra applicazione: clic sulla barra delle applicazioni, Alt+Tab, icona di notifica, avvio, e anche <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Spazio</kbd>. Non viene ripetuto alla chiusura di una finestra di dialogo di ScnLauncher.</li>
+<li>L'opacità delle <strong>Righe</strong> va dal 10&nbsp;% al 100&nbsp;%. Non può scendere di più: una riga completamente trasparente non riceve il clic destro che apre la modalità modifica. Un valore salvato o importato sotto il 10&nbsp;% viene portato al 10&nbsp;%. Un nuovo file di impostazioni parte dal 50&nbsp;%.</li>
+<li>In modalità modifica il pulsante di eliminazione rimuove anche uno spazio vuoto o una voce la cui destinazione manca. Le voci senza percorso vengono rimosse al caricamento delle impostazioni.</li>
+</ul>
+<h2>Riga di comando (3.4)</h2>
+<ul>
+<li><code>ScnLauncher.Cli.exe</code> (installato accanto a <code>ScnLauncher.exe</code>) legge e modifica il file delle impostazioni da uno script: <code>list</code>, <code>add-app</code>, <code>remove-app</code>, <code>add-row</code>, <code>remove-row</code>, <code>use-set</code> e <code>launch</code>. Eseguite <code>ScnLauncher.Cli.exe --help</code> o <code>ScnLauncher.Cli.exe &lt;comando&gt; --help</code> per le opzioni (la guida della riga di comando è in inglese).</li>
+<li>Usa la stessa opzione <code>--config &lt;file&gt;</code> di <code>ScnLauncher.exe</code>, con le stesse regole; senza, <code>%AppData%\ScnLauncher\settings.json</code>. <code>--json</code> scrive il risultato in JSON, <code>--dry-run</code> mostra una modifica senza scriverla, <code>--quiet</code> nasconde gli avvisi.</li>
+<li>Le righe si indicano per id, nome o posizione (<code>#1</code> è la prima riga); le app per nome o percorso. Se un nome corrisponde a più voci non viene modificato nulla e i candidati vengono elencati (aggiungete <code>--row</code> per scegliere).</li>
+<li>Sicurezza: <code>remove-row</code> di una riga che contiene app richiede <code>--confirm</code>; un file senza icone non viene mai scritto; prima della prima modifica viene conservata una copia come <code>&lt;file&gt;.bak</code>; il file viene sostituito in un solo passaggio; un file illeggibile non viene mai sovrascritto.</li>
+<li><strong>Una finestra di ScnLauncher aperta non vede le modifiche fatte dalla riga di comando</strong>, e il suo salvataggio successivo le sovrascrive. Chiudetela prima, oppure usate <code>--config</code> su un file che la finestra non usa.</li>
+<li>Codici di uscita: 0 OK, 1 errore o avvio non riuscito, 2 errore di utilizzo, 3 non trovato, 4 rifiutato, 6 file delle impostazioni non valido o non scrivibile, 7 nome ambiguo, 130 annullato.</li>
+</ul>
+<h2>Schermate</h2>
+<figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Modalità normale" style="max-width:100%;height:auto"><figcaption>Modalità normale</figcaption></figure>
+<figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Modalità modifica" style="max-width:100%;height:auto"><figcaption>Modalità modifica</figcaption></figure>
+<footer>Ultimo aggiornamento: 2026-12-01</footer>
+</body></html>

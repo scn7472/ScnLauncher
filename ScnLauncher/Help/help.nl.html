@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScnLauncher-help</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: "Segoe UI", "Noto Sans", "Hiragino Sans", "Microsoft YaHei", sans-serif;
+       line-height: 1.45; max-width: 42rem; margin: 2rem auto; padding: 0 1.2rem;
+       color: #222; }
+h1 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+.help-title { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.3rem 0; }
+.help-title img { width: 48px; height: 48px; flex-shrink: 0; }
+.help-title h1 { margin: 0; font-size: 1.6rem; }
+
+h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid #ccc; padding-bottom: 0.2rem; }
+ul { padding-left: 1.3rem; }
+code, kbd { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.9em;
+            background: #eee; padding: 0.05em 0.35em; border-radius: 3px; }
+kbd { border: 1px solid #bbb; }
+footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e8e8; background: #1c1c1c; }
+  h2 { border-bottom-color: #444; }
+  code, kbd { background: #333; }
+  kbd { border-color: #555; }
+  footer { color: #999; }
+}
+</style>
+</head>
+<body>
+<div class="help-title">
+<img src="images/app-icon.png" width="48" height="48" alt="ScnLauncher">
+<h1>ScnLauncher-help</h1>
+</div>
+<p class="dev-by" style="margin:0 0 0.8rem 0; font-size:0.8rem; color:#888;">Ontwikkeld door S. CROCHON met Grok &bull; <a href="help.de.html">DE</a> &bull; <a href="help.en.html">EN</a> &bull; <a href="help.es.html">ES</a> &bull; <a href="help.fr.html">FR</a> &bull; <a href="help.it.html">IT</a> &bull; <a href="help.ja.html">JA</a> &bull; <a href="help.pl.html">PL</a> &bull; <a href="help.pt.html">PT</a> &bull; <a href="help.ru.html">RU</a> &bull; <a href="help.zh.html">ZH</a></p>
+<h2>Wat de app doet</h2>
+<p>ScnLauncher is een kleine bureaubladstarter. Hij toont een compact venster zonder rand, met je snelkoppelingen in rijen, zodat je programma’s kunt starten zonder het bureaublad vol iconen te zetten.</p>
+<h2>Snelkoppelingen toevoegen en starten</h2>
+<ul>
+<li>Sleep bestanden of Windows-snelkoppelingen (<code>.lnk</code>) op een rij om ze toe te voegen. Een eenvoudige snelkoppeling naar een <code>.exe</code> (geen argumenten en geen aangepaste werkmap) wordt opgeslagen als het doelprogramma zelf.</li>
+<li>Dubbelklik op een pictogram om het te starten.</li>
+<li>Ontbreekt het doelbestand, dan verschijnt een rode cirkel met “!” op het pictogram en doet een dubbelklik niets.</li>
+</ul>
+<h2>Rijen ordenen</h2>
+<ul>
+<li>Klik met de rechtermuisknop op een rij (niet op een pictogram) om de bewerkingsmodus te openen. De bovenbalk toont het label van de bewerkingsmodus en de versie. Verlaat de modus met de bijbehorende knop.</li>
+<li>In de bewerkingsmodus kun je een rij toevoegen, een snelkoppeling of een rij verwijderen (het venster houdt altijd minstens één rij), rijen herschikken via de greep, het venster vergroten of verkleinen via de randen of de rechterbenedenhoek, en de toepassing afsluiten met de knop Afsluiten.</li>
+<li>Sleep een pictogram om het in dezelfde rij of naar een andere rij te verplaatsen. Een smalle opening toont de neerzetpositie. Pictogrammen kun je ook buiten de bewerkingsmodus herschikken.</li>
+<li>Klik in een leeg gebied van het venster en sleep om het venster op het scherm te verplaatsen.</li>
+</ul>
+<h2>Waar instellingen worden opgeslagen</h2>
+<p>Indeling en snelkoppelingen worden automatisch opgeslagen wanneer je een venster verplaatst, sluit of de indeling wijzigt.</p>
+<p>Bestand: <code>%AppData%\ScnLauncher\settings.json</code> (de map Application Data van de huidige Windows-gebruiker). Er is geen gedeeld of computerbreed instellingenbestand.</p>
+<h2>Toetsenbord en muis</h2>
+<ul>
+<li><strong>Dubbelklik</strong> op een pictogram: starten</li>
+<li><strong>Rechtsklik</strong> op een rij: bewerkingsmodus</li>
+<li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Spatie</kbd>: dit venster naar voren brengen</li>
+<li><kbd>F1</kbd>: deze help openen (in de bewerkingsmodus is er ook de knop Help)</li>
+<li><strong>Slepen</strong> van een leeg gebied: venster verplaatsen</li>
+<li><strong>Slepen en neerzetten</strong> van bestanden of pictogrammen: snelkoppelingen toevoegen of herschikken</li>
+</ul>
+<h2>Instellingen in bewerkingsmodus (3.0)</h2>
+<ul>
+<li>In bewerkingsmodus verschijnt onder de bovenbalk een instellingenrij: dekking van de <strong>achtergrond</strong> (0&nbsp;% = transparant, zoals voorheen), <strong>uitlijning</strong> van de pictogrammen (links, midden, rechts) en het effect wanneer <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Spatie</kbd> het venster naar voren haalt (geen, knipperende rand in de Windows-accentkleur of flitsende achtergrond; de taakbalkknop knippert ook als het venster de focus niet kreeg).</li>
+<li><strong>Bureaubladpictogrammen weergeven</strong> werkt als rechtsklik op het bureaublad &gt; Beeld &gt; Bureaubladpictogrammen weergeven. Verborgen pictogrammen worden bij afsluiten alleen hersteld als <strong>Bij afsluiten vragen</strong> is aangevinkt.</li>
+<li>Boven elke rij geeft een tekstvak de rij een naam (Enter bevestigt, Esc annuleert). Een lege naam toont “Rij n”.</li>
+<li>U kunt ook <strong>mappen</strong> en speciale items zoals de <strong>Prullenbak</strong> of <strong>Deze pc</strong> neerzetten. Alleen een verwijzing wordt opgeslagen; het origineel wordt nooit verplaatst.</li>
+</ul>
+<h2>Zichtbare rijen en systeemvakpictogram (3.1)</h2>
+<ul>
+<li>In de instellingenrij kiest <strong>Zichtbare rijen</strong> een set rijen om te tonen, bijvoorbeeld voor een streamingsessie. De ingebouwde set <strong>Alle</strong> toont alle rijen en kan niet worden gewijzigd. Met de knoppen maakt, hernoemt of verwijdert u een set; vink de rijen aan die de set toont. Nieuwe rijen zijn in elke set zichtbaar.</li>
+<li>In de normale modus worden alleen de rijen van de actieve set getoond; in bewerkingsmodus zijn verborgen rijen gedimd en blijven ze bewerkbaar.</li>
+<li>Het ScnLauncher-pictogram in het systeemvak haalt het venster naar voren (dubbelklik), wisselt de set zichtbare rijen, opent deze help of sluit af.</li>
+</ul>
+<h2>Zichtbare rijen en kleuren (3.2)</h2>
+<ul>
+<li>In de bewerkingsmodus staat naast elke rijnaam een selectievakje <strong>Zichtbaar</strong>. Niet-aangevinkte rijen worden gedimd. De vakjes zijn een concept: de set verandert pas als u op <strong>Set bijwerken</strong> (niet voor <strong>Alle</strong>) of <strong>Opslaan als nieuwe set</strong> klikt.</li>
+<li>Als u de bewerkingsmodus verlaat of naar een andere set gaat met niet-opgeslagen wijzigingen in de vakjes, vraagt ScnLauncher eerst: <strong>Negeren</strong> laat de wijzigingen vallen, <strong>Annuleren</strong> houdt ze.</li>
+<li>De instellingenrij heeft een kleurstaal voor de vensterachtergrond (alleen in normale modus) en, onder <strong>Rijen</strong>, een dekkingsschuif en een kleurstaal voor de achtergrond van elke rij (in beide modi). Pictogrammen en labels blijven dekkend.</li>
+<li><strong>Bij afsluiten vragen om ze weer te tonen</strong> (naast <strong>Bureaubladpictogrammen weergeven</strong>): indien aangevinkt vraagt ScnLauncher bij het afsluiten of de verborgen bureaubladpictogrammen weer getoond moeten worden; anders sluit het zonder te vragen en blijven de pictogrammen zoals ze zijn.</li>
+</ul>
+<h2>Vraag bij afsluiten en rijen verplaatsen (3.2.1)</h2>
+<ul>
+<li>Als die vraag aan staat en de bureaubladpictogrammen verborgen zijn, vraagt het sluiten <strong>Ja</strong> (pictogrammen tonen en afsluiten), <strong>Nee</strong> (verborgen laten en afsluiten) of <strong>Annuleren</strong> (ScnLauncher blijft actief en <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Spatie</kbd> blijft werken).</li>
+<li>Als u in de bewerkingsmodus een rij aan de greep sleept, toont een lijn waar de rij wordt neergezet.</li>
+</ul>
+<h2>Ander instellingenbestand, export en enkele klik (3.3)</h2>
+<ul>
+<li>Start ScnLauncher met <code>--config &lt;bestand&gt;</code> (of <code>--config=&lt;bestand&gt;</code>) om een ander instellingenbestand te gebruiken, bijvoorbeeld <code>ScnLauncher.exe --config "%USERPROFILE%\Documents\launcher.json"</code>. Een relatief pad wordt opgelost vanaf de huidige map. Een ontbrekend bestand start met standaardwaarden en wordt bij de eerste opslag gemaakt; een onleesbaar bestand wordt gemeld en niet gewijzigd. Zonder <code>--config</code> wordt het gebruikelijke <code>%AppData%\ScnLauncher\settings.json</code> gebruikt.</li>
+<li><strong>Taal:</strong> ScnLauncher volgt de weergavetaal van Windows en gebruikt Engels als er geen vertaling is (vertalingen: Engels, Frans, Duits, Italiaans, Spaans, Portugees, Nederlands, Pools, Japans, Chinees, Russisch). Er is geen taalinstelling. <code>ScnLauncher.exe --lang &lt;code&gt;</code> dwingt een taal af, bijvoorbeeld <code>--lang nl</code>; codes: en, fr, de, it, es, pt, zh-Hans, ja, ru, nl, pl, zh (hoofd- of kleine letters). Een onbekende code start in het Engels met een waarschuwing. <code>ScnLauncher.Cli.exe</code> is alleen Engelstalig.</li>
+<li><strong>Configuratie exporteren</strong> (instellingenrij) slaat de huidige instellingen op in een JSON-bestand met alleen de rijen die op het scherm zichtbaar zijn, en maakt op het bureaublad een snelkoppeling met dezelfde naam (met " (2)", " (3)"… als die naam al bestaat) die ScnLauncher met dat bestand start. De actieve ScnLauncher houdt zijn eigen bestand.</li>
+<li><strong>Starten met één klik</strong>: in normale modus start één klik een pictogram, en pictogrammen en rijen kunnen alleen in de bewerkingsmodus worden verplaatst. Uit (standaard): dubbelklikken start en u kunt pictogrammen in normale modus slepen. In de bewerkingsmodus start een klik nooit iets. Bestanden uit Verkenner neerzetten werkt in elke modus.</li>
+</ul>
+<h2>Correcties (3.3.1)</h2>
+<ul>
+<li>Het focuseffect (rand pulseert of achtergrond flitst) wordt elke keer afgespeeld als het venster vanuit een andere toepassing naar voren komt: klik op de taakbalk, Alt+Tab, systeemvakpictogram, opstarten en <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Spatie</kbd>. Het wordt niet opnieuw afgespeeld na het sluiten van een eigen dialoogvenster van ScnLauncher.</li>
+<li>De dekking van <strong>Rijen</strong> gaat van 10&nbsp;% tot 100&nbsp;%. Lager kan niet: een volledig transparante rij ontvangt de rechtermuisklik niet die de bewerkingsmodus opent. Een opgeslagen of geïmporteerde waarde onder 10&nbsp;% wordt verhoogd tot 10&nbsp;%. Een nieuw instellingenbestand begint op 50&nbsp;%.</li>
+<li>In de bewerkingsmodus verwijdert de verwijderknop ook een lege plek of een item waarvan het doel ontbreekt. Items zonder pad worden verwijderd bij het laden van de instellingen.</li>
+</ul>
+<h2>Opdrachtregel (3.4)</h2>
+<ul>
+<li><code>ScnLauncher.Cli.exe</code> (geïnstalleerd naast <code>ScnLauncher.exe</code>) leest en wijzigt het instellingenbestand vanuit een script: <code>list</code>, <code>add-app</code>, <code>remove-app</code>, <code>add-row</code>, <code>remove-row</code>, <code>use-set</code> en <code>launch</code>. Voer <code>ScnLauncher.Cli.exe --help</code> of <code>ScnLauncher.Cli.exe &lt;opdracht&gt; --help</code> uit voor de opties (de opdrachtregelhulp is in het Engels).</li>
+<li>Het gebruikt dezelfde optie <code>--config &lt;bestand&gt;</code> als <code>ScnLauncher.exe</code>, met dezelfde regels; zonder deze optie <code>%AppData%\ScnLauncher\settings.json</code>. <code>--json</code> schrijft het resultaat als JSON, <code>--dry-run</code> toont een wijziging zonder te schrijven, <code>--quiet</code> verbergt waarschuwingen.</li>
+<li>Rijen worden aangeduid met id, naam of positie (<code>#1</code> is de eerste rij); apps met naam of pad. Als een naam bij meer dan één item past, wordt niets gewijzigd en worden de kandidaten getoond (voeg <code>--row</code> toe om te kiezen).</li>
+<li>Veiligheid: <code>remove-row</code> van een rij met apps vereist <code>--confirm</code>; een bestand zonder pictogrammen wordt nooit geschreven; vóór de eerste wijziging wordt een kopie bewaard als <code>&lt;bestand&gt;.bak</code>; het bestand wordt in één stap vervangen; een onleesbaar bestand wordt nooit overschreven.</li>
+<li><strong>Een actief ScnLauncher-venster ziet wijzigingen van de opdrachtregel niet</strong>, en de volgende opslag ervan overschrijft ze. Sluit het eerst, of gebruik <code>--config</code> met een bestand dat het venster niet gebruikt.</li>
+<li>Afsluitcodes: 0 OK, 1 fout of startfout, 2 gebruiksfout, 3 niet gevonden, 4 geweigerd, 6 instellingenbestand ongeldig of niet schrijfbaar, 7 dubbelzinnige naam, 130 geannuleerd.</li>
+</ul>
+<h2>Schermafbeeldingen</h2>
+<figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Normale modus" style="max-width:100%;height:auto"><figcaption>Normale modus</figcaption></figure>
+<figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Bewerkingsmodus" style="max-width:100%;height:auto"><figcaption>Bewerkingsmodus</figcaption></figure>
+<footer>Laatst bijgewerkt: 2026-12-01</footer>
+</body></html>

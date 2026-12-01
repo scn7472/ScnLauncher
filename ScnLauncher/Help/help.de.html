@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScnLauncher-Hilfe</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: "Segoe UI", "Noto Sans", "Hiragino Sans", "Microsoft YaHei", sans-serif;
+       line-height: 1.45; max-width: 42rem; margin: 2rem auto; padding: 0 1.2rem;
+       color: #222; }
+h1 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+.help-title { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.3rem 0; }
+.help-title img { width: 48px; height: 48px; flex-shrink: 0; }
+.help-title h1 { margin: 0; font-size: 1.6rem; }
+
+h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid #ccc; padding-bottom: 0.2rem; }
+ul { padding-left: 1.3rem; }
+code, kbd { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.9em;
+            background: #eee; padding: 0.05em 0.35em; border-radius: 3px; }
+kbd { border: 1px solid #bbb; }
+footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e8e8; background: #1c1c1c; }
+  h2 { border-bottom-color: #444; }
+  code, kbd { background: #333; }
+  kbd { border-color: #555; }
+  footer { color: #999; }
+}
+</style>
+</head>
+<body>
+<div class="help-title">
+<img src="images/app-icon.png" width="48" height="48" alt="ScnLauncher">
+<h1>ScnLauncher-Hilfe</h1>
+</div>
+<p class="dev-by" style="margin:0 0 0.8rem 0; font-size:0.8rem; color:#888;">Entwickelt von S. CROCHON mit Grok &bull; <a href="help.en.html">EN</a> &bull; <a href="help.es.html">ES</a> &bull; <a href="help.fr.html">FR</a> &bull; <a href="help.it.html">IT</a> &bull; <a href="help.ja.html">JA</a> &bull; <a href="help.nl.html">NL</a> &bull; <a href="help.pl.html">PL</a> &bull; <a href="help.pt.html">PT</a> &bull; <a href="help.ru.html">RU</a> &bull; <a href="help.zh.html">ZH</a></p>
+<h2>Was die App macht</h2>
+<p>ScnLauncher ist ein kleiner Desktop-Starter. Er zeigt ein kompaktes Fenster ohne Rahmen, in dem Ihre Verknüpfungen in Zeilen angeordnet sind, damit Sie Programme starten können, ohne den Desktop mit Symbolen zu füllen.</p>
+<h2>Verknüpfungen hinzufügen und starten</h2>
+<ul>
+<li>Ziehen Sie Dateien oder Windows-Verknüpfungen (<code>.lnk</code>) auf eine Zeile, um sie hinzuzufügen. Eine einfache Verknüpfung zu einer <code>.exe</code> (ohne Argumente und ohne eigenen Arbeitsordner) wird als das Zielprogramm selbst gespeichert.</li>
+<li>Doppelklicken Sie auf ein Symbol, um es zu starten.</li>
+<li>Fehlt die Zieldatei, erscheint ein roter Kreis mit „!“ auf dem Symbol, und ein Doppelklick bewirkt nichts.</li>
+</ul>
+<h2>Zeilen anordnen</h2>
+<ul>
+<li>Klicken Sie mit der rechten Maustaste auf eine Zeile (nicht auf ein Symbol), um den Bearbeitungsmodus zu öffnen. Die obere Leiste zeigt die Bezeichnung des Bearbeitungsmodus und die Version. Verlassen Sie ihn mit der entsprechenden Schaltfläche.</li>
+<li>Im Bearbeitungsmodus können Sie eine Zeile hinzufügen, eine Verknüpfung oder eine Zeile löschen (das Fenster behält immer mindestens eine Zeile), Zeilen über den Anfasser neu anordnen, das Fenster an den Rändern oder an der unteren rechten Ecke skalieren und die Anwendung mit der Schaltfläche Beenden verlassen.</li>
+<li>Ziehen Sie ein Symbol, um es in derselben Zeile oder in eine andere Zeile zu verschieben. Eine schmale Lücke zeigt die Ablegeposition. Symbole lassen sich auch außerhalb des Bearbeitungsmodus umordnen.</li>
+<li>Klicken Sie in einen leeren Bereich des Fensters und ziehen Sie, um das Fenster auf dem Bildschirm zu verschieben.</li>
+</ul>
+<h2>Speicherort der Einstellungen</h2>
+<p>Anordnung und Verknüpfungen werden automatisch gespeichert, wenn Sie ein Fenster verschieben, schließen oder die Anordnung ändern.</p>
+<p>Datei: <code>%AppData%\ScnLauncher\settings.json</code> (Anwendungsdatenordner des aktuellen Windows-Benutzers). Es gibt keine gemeinsame oder rechnerweite Einstellungsdatei.</p>
+<h2>Tastatur und Maus</h2>
+<ul>
+<li><strong>Doppelklick</strong> auf ein Symbol: starten</li>
+<li><strong>Rechtsklick</strong> auf eine Zeile: Bearbeitungsmodus</li>
+<li><kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>Leertaste</kbd>: dieses Fenster in den Vordergrund holen</li>
+<li><kbd>F1</kbd>: diese Hilfe öffnen (im Bearbeitungsmodus gibt es auch die Schaltfläche Hilfe)</li>
+<li><strong>Ziehen</strong> eines leeren Bereichs: Fenster verschieben</li>
+<li><strong>Drag-and-Drop</strong> von Dateien oder Symbolen: Verknüpfungen hinzufügen oder neu anordnen</li>
+</ul>
+<h2>Einstellungen im Bearbeitungsmodus (3.0)</h2>
+<ul>
+<li>Im Bearbeitungsmodus erscheint unter der oberen Leiste eine Einstellungszeile: Deckkraft des <strong>Hintergrunds</strong> (0&nbsp;% = transparent, wie bisher), <strong>Ausrichtung</strong> der Symbole (links, zentriert, rechts) und der Effekt, wenn <kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>Leertaste</kbd> das Fenster nach vorne holt (keiner, pulsierender Rahmen in der Windows-Akzentfarbe oder blinkender Hintergrund; die Taskleistenschaltfläche blinkt zusätzlich, wenn das Fenster den Fokus nicht erhielt).</li>
+<li><strong>Desktopsymbole anzeigen</strong> wirkt wie Rechtsklick auf den Desktop &gt; Ansicht &gt; Desktopsymbole anzeigen. Ausgeblendete Symbole werden beim Beenden nur wiederhergestellt, wenn <strong>Beim Beenden fragen</strong> aktiviert ist.</li>
+<li>Über jeder Zeile benennt ein Textfeld die Zeile (Eingabe bestätigt, Esc bricht ab). Leere Namen zeigen „Zeile n“.</li>
+<li>Sie können auch <strong>Ordner</strong> und Sonderelemente wie den <strong>Papierkorb</strong> oder <strong>Dieser PC</strong> ablegen. Nur ein Verweis wird gespeichert; das Original wird nie verschoben.</li>
+</ul>
+<h2>Sichtbare Zeilen und Infobereichssymbol (3.1)</h2>
+<ul>
+<li>In der Einstellungszeile wählt <strong>Sichtbare Zeilen</strong> einen Satz anzuzeigender Zeilen, z. B. für eine Streaming-Sitzung. Der integrierte Satz <strong>Alle</strong> zeigt alle Zeilen und kann nicht geändert werden. Mit den Schaltflächen erstellen, umbenennen oder löschen Sie einen Satz; markieren Sie die Zeilen, die er zeigt. Neue Zeilen sind in jedem Satz sichtbar.</li>
+<li>Im normalen Modus werden nur die Zeilen des aktiven Satzes angezeigt; im Bearbeitungsmodus sind ausgeblendete Zeilen abgeblendet und bleiben bearbeitbar.</li>
+<li>Das ScnLauncher-Symbol im Infobereich holt das Fenster nach vorne (Doppelklick), wechselt den Zeilensatz, öffnet diese Hilfe oder beendet die Anwendung.</li>
+</ul>
+<h2>Sichtbare Zeilen und Farben (3.2)</h2>
+<ul>
+<li>Im Bearbeitungsmodus steht neben jedem Zeilennamen ein Kontrollkästchen <strong>Sichtbar</strong>. Nicht angehakte Zeilen werden abgeblendet. Die Kontrollkästchen sind ein Entwurf: Der Satz ändert sich erst, wenn Sie auf <strong>Satz aktualisieren</strong> (nicht für <strong>Alle</strong>) oder <strong>Als neuen Satz speichern</strong> klicken.</li>
+<li>Wenn Sie den Bearbeitungsmodus verlassen oder zu einem anderen Satz wechseln, während Änderungen an den Kontrollkästchen nicht gespeichert sind, fragt ScnLauncher zuerst: <strong>Verwerfen</strong> verwirft die Änderungen, <strong>Abbrechen</strong> behält sie.</li>
+<li>Die Einstellungszeile hat ein Farbfeld für den Fensterhintergrund (nur im Normalmodus) und unter <strong>Zeilen</strong> einen Deckkraftregler und ein Farbfeld für den Hintergrund jeder Zeile (in beiden Modi). Symbole und Beschriftungen bleiben deckend.</li>
+<li><strong>Beim Beenden fragen, ob sie wieder angezeigt werden</strong>: Wenn aktiviert, fragt ScnLauncher beim Beenden, falls die Desktopsymbole ausgeblendet sind; wenn deaktiviert, wird ohne Frage beendet und die Symbole bleiben, wie sie sind.</li>
+</ul>
+<h2>Frage beim Beenden und Zeilen verschieben (3.2.1)</h2>
+<ul>
+<li>Wenn diese Frage aktiviert ist und die Desktopsymbole ausgeblendet sind, fragt das Schließen <strong>Ja</strong> (Symbole anzeigen, dann beenden), <strong>Nein</strong> (ausgeblendet lassen, dann beenden) oder <strong>Abbrechen</strong> (ScnLauncher läuft weiter, und <kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>Leertaste</kbd> funktioniert weiterhin).</li>
+<li>Wenn Sie im Bearbeitungsmodus eine Zeile an ihrem Griff ziehen, zeigt eine Linie, wo die Zeile abgelegt wird.</li>
+</ul>
+<h2>Andere Einstellungsdatei, Export und einfacher Klick (3.3)</h2>
+<ul>
+<li>Starten Sie ScnLauncher mit <code>--config &lt;Datei&gt;</code> (oder <code>--config=&lt;Datei&gt;</code>), um eine andere Einstellungsdatei zu verwenden, zum Beispiel <code>ScnLauncher.exe --config "%USERPROFILE%\Documents\launcher.json"</code>. Ein relativer Pfad bezieht sich auf den aktuellen Ordner. Eine fehlende Datei startet mit Standardwerten und wird beim ersten Speichern erstellt; eine unlesbare Datei wird gemeldet und nicht geändert. Ohne <code>--config</code> wird die übliche <code>%AppData%\ScnLauncher\settings.json</code> verwendet.</li>
+<li><strong>Sprache:</strong> ScnLauncher folgt der Anzeigesprache von Windows und verwendet Englisch, wenn es dafür keine Übersetzung gibt (Übersetzungen: Englisch, Französisch, Deutsch, Italienisch, Spanisch, Portugiesisch, Niederländisch, Polnisch, Japanisch, Chinesisch, Russisch). Es gibt keine Spracheinstellung. <code>ScnLauncher.exe --lang &lt;Code&gt;</code> erzwingt eine Sprache, zum Beispiel <code>--lang de</code>; Codes: en, fr, de, it, es, pt, zh-Hans, ja, ru, nl, pl, zh (Groß- oder Kleinschreibung). Ein unbekannter Code startet auf Englisch mit einer Warnung. <code>ScnLauncher.Cli.exe</code> ist nur auf Englisch.</li>
+<li><strong>Konfiguration exportieren</strong> (Einstellungszeile) speichert die aktuellen Einstellungen in eine JSON-Datei, nur mit den auf dem Bildschirm sichtbaren Zeilen, und erstellt auf dem Desktop eine gleichnamige Verknüpfung (mit „ (2)“, „ (3)“… falls der Name belegt ist), die ScnLauncher mit dieser Datei startet. Das laufende ScnLauncher behält seine eigene Datei.</li>
+<li><strong>Mit einfachem Klick starten</strong>: Im Normalmodus startet ein Klick ein Symbol, und Symbole und Zeilen lassen sich nur im Bearbeitungsmodus verschieben. Wenn deaktiviert (Standard), startet ein Doppelklick und Sie können Symbole im Normalmodus ziehen. Im Bearbeitungsmodus startet ein Klick nie etwas. Dateien aus dem Explorer ablegen funktioniert in jedem Modus.</li>
+</ul>
+<h2>Korrekturen (3.3.1)</h2>
+<ul>
+<li>Der Fokuseffekt (Rahmen pulsiert oder Hintergrund blinkt) wird jedes Mal abgespielt, wenn das Fenster aus einer anderen Anwendung nach vorne kommt: Klick in der Taskleiste, Alt+Tab, Infobereichssymbol, Start, sowie <kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>Leertaste</kbd>. Nach dem Schließen eines eigenen Dialogs von ScnLauncher wird er nicht erneut abgespielt.</li>
+<li>Die Deckkraft der <strong>Zeilen</strong> reicht von 10&nbsp;% bis 100&nbsp;%. Niedriger geht es nicht: Eine völlig transparente Zeile empfängt den Rechtsklick nicht, der den Bearbeitungsmodus öffnet. Ein gespeicherter oder importierter Wert unter 10&nbsp;% wird auf 10&nbsp;% angehoben. Eine neue Einstellungsdatei beginnt bei 50&nbsp;%.</li>
+<li>Im Bearbeitungsmodus entfernt die Löschschaltfläche auch einen leeren Platz oder einen Eintrag, dessen Ziel fehlt. Einträge ohne Pfad werden beim Laden der Einstellungen entfernt.</li>
+</ul>
+<h2>Befehlszeile (3.4)</h2>
+<ul>
+<li><code>ScnLauncher.Cli.exe</code> (neben <code>ScnLauncher.exe</code> installiert) liest und ändert die Einstellungsdatei aus einem Skript: <code>list</code>, <code>add-app</code>, <code>remove-app</code>, <code>add-row</code>, <code>remove-row</code>, <code>use-set</code> und <code>launch</code>. <code>ScnLauncher.Cli.exe --help</code> oder <code>ScnLauncher.Cli.exe &lt;Befehl&gt; --help</code> zeigt die Optionen (die Befehlszeilenhilfe ist auf Englisch).</li>
+<li>Sie verwendet dieselbe Option <code>--config &lt;Datei&gt;</code> wie <code>ScnLauncher.exe</code> mit denselben Regeln; ohne sie <code>%AppData%\ScnLauncher\settings.json</code>. <code>--json</code> gibt das Ergebnis als JSON aus, <code>--dry-run</code> zeigt eine Änderung ohne sie zu schreiben, <code>--quiet</code> blendet Warnungen aus.</li>
+<li>Zeilen werden über ID, Name oder Position angegeben (<code>#1</code> ist die erste Zeile); Apps über Name oder Pfad. Passt ein Name zu mehreren Einträgen, wird nichts geändert und die Kandidaten werden aufgelistet (mit <code>--row</code> auswählen).</li>
+<li>Sicherheit: <code>remove-row</code> einer Zeile mit Apps braucht <code>--confirm</code>; eine Datei ohne Symbole wird nie geschrieben; vor der ersten Änderung wird eine Kopie als <code>&lt;Datei&gt;.bak</code> behalten; die Datei wird in einem Schritt ersetzt; eine unlesbare Datei wird nie überschrieben.</li>
+<li><strong>Ein laufendes ScnLauncher-Fenster sieht Änderungen der Befehlszeile nicht</strong>, und sein nächstes Speichern überschreibt sie. Schließen Sie es vorher oder verwenden Sie <code>--config</code> mit einer Datei, die das Fenster nicht verwendet.</li>
+<li>Exitcodes: 0 OK, 1 Fehler oder Startfehler, 2 Aufruffehler, 3 nicht gefunden, 4 abgelehnt, 6 Einstellungsdatei ungültig oder nicht schreibbar, 7 mehrdeutiger Name, 130 abgebrochen.</li>
+</ul>
+<h2>Screenshots</h2>
+<figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Normalmodus" style="max-width:100%;height:auto"><figcaption>Normalmodus</figcaption></figure>
+<figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Bearbeitungsmodus" style="max-width:100%;height:auto"><figcaption>Bearbeitungsmodus</figcaption></figure>
+<footer>Zuletzt aktualisiert: 2026-12-01</footer>
+</body></html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScnLauncher 帮助</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: "Segoe UI", "Noto Sans", "Hiragino Sans", "Microsoft YaHei", sans-serif;
+       line-height: 1.45; max-width: 42rem; margin: 2rem auto; padding: 0 1.2rem;
+       color: #222; }
+h1 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+.help-title { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.3rem 0; }
+.help-title img { width: 48px; height: 48px; flex-shrink: 0; }
+.help-title h1 { margin: 0; font-size: 1.6rem; }
+
+h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid #ccc; padding-bottom: 0.2rem; }
+ul { padding-left: 1.3rem; }
+code, kbd { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.9em;
+            background: #eee; padding: 0.05em 0.35em; border-radius: 3px; }
+kbd { border: 1px solid #bbb; }
+footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e8e8; background: #1c1c1c; }
+  h2 { border-bottom-color: #444; }
+  code, kbd { background: #333; }
+  kbd { border-color: #555; }
+  footer { color: #999; }
+}
+</style>
+</head>
+<body>
+<div class="help-title">
+<img src="images/app-icon.png" width="48" height="48" alt="ScnLauncher">
+<h1>ScnLauncher 帮助</h1>
+</div>
+<p class="dev-by" style="margin:0 0 0.8rem 0; font-size:0.8rem; color:#888;">由 S. CROCHON 与 Grok 开发 &bull; <a href="help.de.html">DE</a> &bull; <a href="help.en.html">EN</a> &bull; <a href="help.es.html">ES</a> &bull; <a href="help.fr.html">FR</a> &bull; <a href="help.it.html">IT</a> &bull; <a href="help.ja.html">JA</a> &bull; <a href="help.nl.html">NL</a> &bull; <a href="help.pl.html">PL</a> &bull; <a href="help.pt.html">PT</a> &bull; <a href="help.ru.html">RU</a></p>
+<h2>功能简介</h2>
+<p>ScnLauncher 是一个小巧的桌面启动器。它会显示一个无边框的紧凑窗口，把快捷方式按行排列，这样你就可以启动程序，而不必在桌面上摆满图标。</p>
+<h2>添加并启动快捷方式</h2>
+<ul>
+<li>将文件或 Windows 快捷方式（<code>.lnk</code>）拖到某一行即可添加。指向 <code>.exe</code> 的简单快捷方式（无参数、无自定义工作目录）会保存为目标程序本身。</li>
+<li>双击图标即可启动。</li>
+<li>如果目标文件不存在，图标上会显示带“!”的红圈，双击不会执行任何操作。</li>
+</ul>
+<h2>排列行</h2>
+<ul>
+<li>在某一行上右键单击（不要点在图标上）可进入编辑模式。顶部栏会显示编辑模式标签和版本号。使用退出编辑按钮即可离开。</li>
+<li>在编辑模式中，可以添加一行、删除快捷方式或整行（窗口至少保留一行）、拖动行上的手柄重新排序、通过边缘或右下角调整窗口大小，以及使用“退出”按钮退出应用。</li>
+<li>拖动图标可在同一行或另一行中移动。一条细缝会标出放置位置。不必进入编辑模式也可以重新排列图标。</li>
+<li>在窗口的空白处单击并拖动，即可在屏幕上移动窗口。</li>
+</ul>
+<h2>设置的保存位置</h2>
+<p>移动窗口、关闭窗口或更改布局时，布局和快捷方式会自动保存。</p>
+<p>文件：<code>%AppData%\ScnLauncher\settings.json</code>（当前 Windows 用户的应用程序数据文件夹）。没有共享或整机范围的设置文件。</p>
+<h2>键盘和鼠标</h2>
+<ul>
+<li><strong>双击</strong>图标：启动</li>
+<li><strong>右键单击</strong>某一行：进入编辑模式</li>
+<li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>空格</kbd>：将此窗口置于最前</li>
+<li><kbd>F1</kbd>：打开本帮助（编辑模式中也可使用“帮助”按钮）</li>
+<li><strong>拖动</strong>空白区域：移动窗口</li>
+<li><strong>拖放</strong>文件或图标：添加或重新排列快捷方式</li>
+</ul>
+<h2>编辑模式设置 (3.0)</h2>
+<ul>
+<li>在编辑模式下，顶部栏下方会出现一行设置：<strong>背景</strong>不透明度（0&nbsp;% = 与以前一样透明）、图标<strong>对齐</strong>（左、中、右），以及按 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>空格</kbd> 将窗口置前时的效果（无、以 Windows 主题色闪烁边框或背景闪烁；如果窗口未获得焦点，任务栏按钮也会闪烁）。</li>
+<li><strong>显示桌面图标</strong>与右键单击桌面 &gt; 查看 &gt; 显示桌面图标相同。除非勾选<strong>退出时询问</strong>，否则退出时不会恢复已隐藏的图标。</li>
+<li>每行上方的文本框可为该行命名（Enter 确认，Esc 取消）。名称为空时显示“第 n 行”。</li>
+<li>还可以拖放<strong>文件夹</strong>以及<strong>回收站</strong>、<strong>此电脑</strong>等特殊项目。只保存引用，原始项目绝不会被移动。</li>
+</ul>
+<h2>可见行与通知区域图标 (3.1)</h2>
+<ul>
+<li>在设置行中，<strong>可见行</strong>用于选择要显示的行集合（例如直播时）。内置的<strong>全部</strong>集合显示所有行，且不能修改。使用按钮可新建、重命名或删除集合，并勾选该集合显示的行。新行在所有集合中都可见。</li>
+<li>普通模式下只显示当前集合的行；编辑模式下隐藏的行会变暗，仍可编辑。</li>
+<li>通知区域中的 ScnLauncher 图标可将窗口置前（双击）、切换可见行集合、打开本帮助或退出。</li>
+</ul>
+<h2>可见行和颜色 (3.2)</h2>
+<ul>
+<li>在编辑模式下，每个行名称旁边有一个 <strong>可见</strong> 复选框。未勾选的行会变暗。这些复选框只是草稿：只有单击 <strong>更新集合</strong>（<strong>全部</strong> 不可用）或 <strong>另存为新集合</strong> 时，集合才会改变。</li>
+<li>如果在复选框有未保存更改时退出编辑模式或切换到其他集合，ScnLauncher 会先询问：<strong>放弃</strong> 丢弃更改，<strong>取消</strong> 保留更改。</li>
+<li>设置行中有窗口背景的颜色块（仅普通模式），以及 <strong>行</strong> 下的透明度滑块和每行背景的颜色块（两种模式）。图标和标签保持不透明。</li>
+<li><strong>退出时询问是否重新显示</strong>（位于 <strong>显示桌面图标</strong> 旁）：勾选时，如果桌面图标已隐藏，ScnLauncher 会在退出时询问；未勾选时，直接退出，图标保持原样。</li>
+</ul>
+<h2>退出询问和行重新排序 (3.2.1)</h2>
+<ul>
+<li>当该询问开启且桌面图标已隐藏时，关闭时会提供 <strong>是</strong>（显示图标后退出）、<strong>否</strong>（保持隐藏后退出）或 <strong>取消</strong>（ScnLauncher 继续运行，<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> 仍然可用）。</li>
+<li>在编辑模式下拖动行的手柄时，会有一条线显示行将放置的位置。</li>
+</ul>
+<h2>其他设置文件、导出和单击启动 (3.3)</h2>
+<ul>
+<li>使用 <code>--config &lt;文件&gt;</code>（或 <code>--config=&lt;文件&gt;</code>）启动 ScnLauncher 可使用其他设置文件，例如 <code>ScnLauncher.exe --config "%USERPROFILE%\Documents\launcher.json"</code>。相对路径以当前文件夹为基准。不存在的文件从默认值开始，并在第一次保存时创建；无法读取的文件会报告且不被更改。不使用 <code>--config</code> 时，使用通常的 <code>%AppData%\ScnLauncher\settings.json</code>。</li>
+<li><strong>语言：</strong>ScnLauncher 跟随 Windows 显示语言，没有对应翻译时使用英语（翻译：英语、法语、德语、意大利语、西班牙语、葡萄牙语、荷兰语、波兰语、日语、中文、俄语）。没有语言设置。<code>ScnLauncher.exe --lang &lt;代码&gt;</code> 可强制使用某种语言，例如 <code>--lang zh</code>；代码：en、fr、de、it、es、pt、zh-Hans、ja、ru、nl、pl、zh（不区分大小写）。未知代码会以英语启动并显示警告。<code>ScnLauncher.Cli.exe</code> 仅提供英语。</li>
+<li><strong>导出配置</strong>（设置行）将当前设置保存到一个只包含屏幕上可见行的 JSON 文件，并在桌面上创建一个同名快捷方式（如果名称已被占用则添加“ (2)”、“ (3)”…），用该文件启动 ScnLauncher。正在运行的 ScnLauncher 继续使用自己的文件。</li>
+<li><strong>单击启动</strong>：在普通模式下单击即可启动图标，图标和行只能在编辑模式下重新排列。关闭时（默认），双击启动，并且可以在普通模式下拖动图标。在编辑模式下单击从不启动任何内容。从资源管理器拖放文件在任何模式下都可用。</li>
+</ul>
+<h2>修复 (3.3.1)</h2>
+<ul>
+<li>获得焦点时的效果（边框脉冲或背景闪烁）会在窗口每次从其他应用程序切换到前台时播放：单击任务栏、Alt+Tab、通知区域图标、启动时，以及 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd>。关闭 ScnLauncher 自己的对话框时不会再次播放。</li>
+<li><strong>行</strong> 的透明度范围为 10&nbsp;% 到 100&nbsp;%。不能更低：完全透明的行无法接收打开编辑模式的右键单击。保存或导入的低于 10&nbsp;% 的值会提高到 10&nbsp;%。新的设置文件从 50&nbsp;% 开始。</li>
+<li>在编辑模式下，删除按钮也会删除空位或目标不存在的条目。没有路径的条目会在加载设置时删除。</li>
+</ul>
+<h2>命令行 (3.4)</h2>
+<ul>
+<li><code>ScnLauncher.Cli.exe</code>（安装在 <code>ScnLauncher.exe</code> 旁边）可从脚本读取和更改设置文件：<code>list</code>、<code>add-app</code>、<code>remove-app</code>、<code>add-row</code>、<code>remove-row</code>、<code>use-set</code> 和 <code>launch</code>。运行 <code>ScnLauncher.Cli.exe --help</code> 或 <code>ScnLauncher.Cli.exe &lt;命令&gt; --help</code> 查看选项（命令行帮助为英语）。</li>
+<li>它使用与 <code>ScnLauncher.exe</code> 相同的 <code>--config &lt;文件&gt;</code> 选项和规则；不指定时使用 <code>%AppData%\ScnLauncher\settings.json</code>。<code>--json</code> 以 JSON 输出结果，<code>--dry-run</code> 显示更改但不写入，<code>--quiet</code> 隐藏警告。</li>
+<li>行通过 ID、名称或位置指定（<code>#1</code> 为第一行）；应用通过名称或路径指定。如果名称匹配多个条目，则不做任何更改并列出候选项（添加 <code>--row</code> 进行选择）。</li>
+<li>安全：删除包含应用的行（<code>remove-row</code>）需要 <code>--confirm</code>；从不写入没有任何图标的文件；第一次更改前会保留副本 <code>&lt;文件&gt;.bak</code>；文件一次性替换；无法读取的文件从不被覆盖。</li>
+<li><strong>正在运行的 ScnLauncher 窗口看不到命令行所做的更改</strong>，其下一次保存会覆盖这些更改。请先关闭窗口，或对窗口未使用的文件使用 <code>--config</code>。</li>
+<li>退出代码：0 成功，1 错误或启动失败，2 用法错误，3 未找到，4 被拒绝，6 设置文件无效或不可写，7 名称不明确，130 已取消。</li>
+</ul>
+<h2>屏幕截图</h2>
+<figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="普通模式" style="max-width:100%;height:auto"><figcaption>普通模式</figcaption></figure>
+<figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="编辑模式" style="max-width:100%;height:auto"><figcaption>编辑模式</figcaption></figure>
+<footer>最后更新：2026-12-01</footer>
+</body></html>

@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="LabelEditMode" xml:space="preserve">
+    <value>编辑模式</value>
+  </data>
+  <data name="LabelEditVersionFormat" xml:space="preserve">
+    <value>编辑 · v{0}</value>
+  </data>
+  <data name="MenuExit" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="MenuHelp" xml:space="preserve">
+    <value>帮助</value>
+  </data>
+  <data name="MsgErrorTitle" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="TooltipAddRow" xml:space="preserve">
+    <value>添加一行</value>
+  </data>
+  <data name="TooltipDeleteRow" xml:space="preserve">
+    <value>删除此行</value>
+  </data>
+  <data name="TooltipDragReorderRow" xml:space="preserve">
+    <value>拖动以重新排序</value>
+  </data>
+  <data name="TooltipExitEditMode" xml:space="preserve">
+    <value>退出编辑模式</value>
+  </data>
+  <data name="LabelOpacity" xml:space="preserve">
+    <value>背景</value>
+  </data>
+  <data name="LabelAlignment" xml:space="preserve">
+    <value>对齐</value>
+  </data>
+  <data name="TooltipAlignLeft" xml:space="preserve">
+    <value>图标左对齐</value>
+  </data>
+  <data name="TooltipAlignCenter" xml:space="preserve">
+    <value>图标居中</value>
+  </data>
+  <data name="TooltipAlignRight" xml:space="preserve">
+    <value>图标右对齐</value>
+  </data>
+  <data name="LabelRaiseEffect" xml:space="preserve">
+    <value>获得焦点时闪烁</value>
+  </data>
+  <data name="RaiseEffectOff" xml:space="preserve">
+    <value>无效果</value>
+  </data>
+  <data name="RaiseEffectPulse" xml:space="preserve">
+    <value>边框闪烁</value>
+  </data>
+  <data name="RaiseEffectFlash" xml:space="preserve">
+    <value>背景闪烁</value>
+  </data>
+  <data name="LabelShowDesktopIcons" xml:space="preserve">
+    <value>显示桌面图标</value>
+  </data>
+  <data name="LabelAskRestoreDesktopIcons" xml:space="preserve">
+    <value>退出时询问是否重新显示</value>
+  </data>
+  <data name="MsgRestoreDesktopIcons" xml:space="preserve">
+    <value>桌面图标已隐藏。要重新显示吗？</value>
+  </data>
+  <data name="PlaceholderRowFormat" xml:space="preserve">
+    <value>第 {0} 行</value>
+  </data>
+  <data name="TooltipRowName" xml:space="preserve">
+    <value>行名称（Enter 确认，Esc 取消）</value>
+  </data>
+  <data name="LabelVisibleRows" xml:space="preserve">
+    <value>可见行</value>
+  </data>
+  <data name="ProfileAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="TooltipNewSet" xml:space="preserve">
+    <value>新建集合</value>
+  </data>
+  <data name="TooltipRenameSet" xml:space="preserve">
+    <value>重命名集合</value>
+  </data>
+  <data name="TooltipDeleteSet" xml:space="preserve">
+    <value>删除集合</value>
+  </data>
+  <data name="TooltipVisibleRows" xml:space="preserve">
+    <value>勾选的行在普通模式下显示（“全部”显示所有行）</value>
+  </data>
+  <data name="LabelSetName" xml:space="preserve">
+    <value>集合名称：</value>
+  </data>
+  <data name="DefaultSetNameFormat" xml:space="preserve">
+    <value>集合 {0}</value>
+  </data>
+  <data name="MsgDeleteSetFormat" xml:space="preserve">
+    <value>删除集合“{0}”？不会删除行和快捷方式。</value>
+  </data>
+  <data name="ButtonOK" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="ButtonCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="TrayShow" xml:space="preserve">
+    <value>显示 ScnLauncher</value>
+  </data>
+  <data name="LabelRowVisible" xml:space="preserve">
+    <value>可见</value>
+  </data>
+  <data name="ButtonUpdateProfile" xml:space="preserve">
+    <value>更新集合</value>
+  </data>
+  <data name="ButtonSaveAsNewProfile" xml:space="preserve">
+    <value>另存为新集合</value>
+  </data>
+  <data name="ButtonDiscard" xml:space="preserve">
+    <value>放弃</value>
+  </data>
+  <data name="MsgUnsavedChangesTitle" xml:space="preserve">
+    <value>未保存的更改</value>
+  </data>
+  <data name="MsgUnsavedVisibility" xml:space="preserve">
+    <value>可见性有未保存的更改。</value>
+  </data>
+  <data name="LabelRowBackground" xml:space="preserve">
+    <value>行</value>
+  </data>
+  <data name="TooltipWindowColor" xml:space="preserve">
+    <value>窗口背景色</value>
+  </data>
+  <data name="TooltipRowColor" xml:space="preserve">
+    <value>行背景色</value>
+  </data>
+  <data name="LabelLaunchSingleClick" xml:space="preserve">
+    <value>单击启动</value>
+  </data>
+  <data name="ButtonExportConfig" xml:space="preserve">
+    <value>导出配置</value>
+  </data>
+  <data name="MsgExportDoneFormat" xml:space="preserve">
+    <value>配置已导出：
+{0}
+
+快捷方式：
+{1}</value>
+  </data>
+  <data name="MsgExportFailedFormat" xml:space="preserve">
+    <value>无法将配置导出到：
+{0}
+
+{1}</value>
+  </data>
+  <data name="MsgShortcutFailedFormat" xml:space="preserve">
+    <value>配置已导出到：
+{0}
+
+但无法创建快捷方式：
+{1}
+
+{2}</value>
+  </data>
+  <data name="MsgConfigLoadErrorFormat" xml:space="preserve">
+    <value>无法读取设置文件：
+{0}
+
+{1}
+
+ScnLauncher 将关闭。文件未被更改。</value>
+  </data>
+  <data name="MsgConfigFolderErrorFormat" xml:space="preserve">
+    <value>无法创建设置文件所在的文件夹：
+{0}
+
+{1}
+
+ScnLauncher 将关闭。</value>
+  </data>
+</root>

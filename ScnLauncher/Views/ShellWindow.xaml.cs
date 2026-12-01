@@ -1,0 +1,630 @@
+using System;
+using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media.Animation;
+using System.Windows.Interop;
+using System.Windows.Media;
+using ScnLauncher.Native;
+using ScnLauncher.Services;
+using ScnLauncher.ViewModels;
+using Lang = ScnLauncher.Properties.Resources;
+using DragEventArgs = System.Windows.DragEventArgs;
+using DataFormats = System.Windows.DataFormats;
+using MouseEventArgs = System.Windows.Input.MouseEventArgs;
+
+namespace ScnLauncher.Views
+{
+
+    public partial class ShellWindow : Window
+    {
+        /// <summary>
+        /// The icon is a character from the font Segoe MDL2 Assets (shipped with Windows 10/11).
+        /// Style Tiny sets that font, so Content="&#xE710;" draws the glyph at Unicode U+E710.
+        /// Show the entire set of characters using charmap or the URL bellow.
+        /// The hex code is "&amp;#xE...;". Replace the three dots with the numbers.
+        /// https://learn.microsoft.com/en-us/windows/apps/design/iconography/segoe-ui-symbol-font
+        /// </summary>
+
+
+        const int HkRaise = 0xC001;
+        const uint ModCtrlAlt = 0x0003;
+        const uint VkSpace = 0x20;
+        const string DragApp = "ScnLauncherApp";
+        const string DragRow = "ScnLauncherRow";
+
+        readonly ShellViewModel _vm;
+        Point _start;
+        AppItemViewModel? _dragApp;
+        GroupViewModel? _dragRow;
+        bool _resizing;
+        string _resizeDir = "";
+        Point _resizeOrigin;
+        Rect _resizeRect;
+        HwndSource? _src;
+
+        public ShellWindow(ShellViewModel vm)
+        {
+            _vm = vm;
+            DataContext = vm;
+            InitializeComponent();
+            Left = vm.Left;
+            Top = vm.Top;
+            vm.RequestName = (title, initial) => InputDialog.Ask(this, title, Lang.LabelSetName, initial);
+            vm.RequestDiscard = () => DiscardDialog.Ask(this);
+            vm.RequestConfirm = msg => MessageBox.Show(this, msg, Title, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+            vm.PropertyChanged += (_, ev) =>
+            {
+                if (ev.PropertyName == nameof(ShellViewModel.IsEditMode)
+                    || ev.PropertyName == nameof(ShellViewModel.BackgroundOpacity)
+                    || ev.PropertyName == nameof(ShellViewModel.BackgroundColor))
+                    ApplyChrome();
+            };
+        }
+
+        void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            var h = new WindowInteropHelper(this).Handle;
+            _src = HwndSource.FromHwnd(h);
+            _src.AddHook(WndProc);
+            Shell32.RegisterHotKey(h, HkRaise, ModCtrlAlt, VkSpace);
+            ApplyChrome();
+        }
+
+        /// <summary>
+        /// 3.2.1: ask the exit question FIRST (Yes / No / Cancel). Cancel aborts the shutdown
+        /// before any teardown, so the raise hotkey and the state stay intact. Only when the
+        /// answer is not Cancel: persist, unregister the hotkey, restore icons on Yes, close.
+        /// </summary>
+        void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            bool restoreIcons = false;
+            if (_vm.AskRestoreDesktopIcons && DesktopIcons.AreVisible() == false)
+            {
+                var answer = MessageBox.Show(this, Lang.MsgRestoreDesktopIcons, Title, MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
+                if (answer == MessageBoxResult.Cancel || answer == MessageBoxResult.None)
+                {
+                    e.Cancel = true;
+                    return;
+                }
+                restoreIcons = answer == MessageBoxResult.Yes;
+            }
+            Persist();
+            Shell32.UnregisterHotKey(new WindowInteropHelper(this).Handle, HkRaise);
+            if (restoreIcons) DesktopIcons.SetVisible(true);
+        }
+
+        void Window_Moved(object sender, EventArgs e)
+        {
+            _vm.Left = Left;
+            _vm.Top = Top;
+            Persist();
+        }
+
+        const int WmActivate = 0x0006;
+        const int WmHotKey = 0x0312;
+        DateTime _lastEffect = DateTime.MinValue;
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint processId);
+
+        IntPtr WndProc(IntPtr hwnd, int msg, IntPtr w, IntPtr l, ref bool handled)
+        {
+            if (msg == WmHotKey && w.ToInt32() == HkRaise)
+            {
+                RaiseWindow();
+                handled = true;
+            }
+            else if (msg == WmActivate && (w.ToInt64() & 0xFFFF) != 0 && !IsOwnProcessWindow(l))
+            {
+                // 3.3.1: the window came to the front from another application (taskbar click,
+                // Alt+Tab, tray, start-up...). Not when focus only returns from one of our own
+                // dialogs (message box, colour dialog, name dialog).
+                Dispatcher.BeginInvoke(new Action(PlayRaiseEffect));
+            }
+            return IntPtr.Zero;
+        }
+
+        /// <summary>True when <paramref name="h"/> (the window losing activation) belongs to this process.</summary>
+        static bool IsOwnProcessWindow(IntPtr h)
+        {
+            if (h == IntPtr.Zero) return false;
+            GetWindowThreadProcessId(h, out var pid);
+            return pid == (uint)System.Diagnostics.Process.GetCurrentProcess().Id;
+        }
+
+        /// <summary>Brings the window to the front and plays the "I am here" effect.</summary>
+        public void RaiseWindow()
+        {
+            var h = new WindowInteropHelper(this).Handle;
+            bool wasForeground = Shell32.GetForegroundWindow() == h;
+            if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+            Show();
+            Topmost = true; Activate(); Topmost = false;
+            if (_vm.RaiseEffect == "Off") return;
+            if (!wasForeground && Shell32.GetForegroundWindow() != h)
+            {
+                var fi = new Shell32.FLASHWINFO
+                {
+                    cbSize = (uint)System.Runtime.InteropServices.Marshal.SizeOf(typeof(Shell32.FLASHWINFO)),
+                    hwnd = h,
+                    dwFlags = Shell32.FLASHW_ALL | Shell32.FLASHW_TIMERNOFG,
+                    uCount = 3
+                };
+                Shell32.FlashWindowEx(ref fi);
+            }
+            PlayRaiseEffect();
+        }
+
+        /// <summary>
+        /// Plays the "I am here" effect (3.3.1: on every activation, not only the hotkey).
+        /// Calls within 600 ms of the previous one are ignored, so the hotkey path, which also
+        /// activates the window, plays it only once.
+        /// </summary>
+        void PlayRaiseEffect()
+        {
+            var fx = _vm.RaiseEffect;
+            if (fx == "Off") return;
+            var now = DateTime.UtcNow;
+            if ((now - _lastEffect).TotalMilliseconds < 600) return;
+            _lastEffect = now;
+            var accent = AccentBrush();
+            if (fx == "Flash")
+            {
+                FlashFill.Background = accent;
+                FlashFill.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 0.6, TimeSpan.FromMilliseconds(300)) { AutoReverse = true });
+            }
+            else
+            {
+                PulseBorder.BorderBrush = accent;
+                PulseBorder.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(150))
+                {
+                    AutoReverse = true,
+                    RepeatBehavior = new RepeatBehavior(2)
+                });
+            }
+        }
+
+        /// <summary>Windows accent colour, opaque.</summary>
+        static Brush AccentBrush()
+        {
+            var c = SystemParameters.WindowGlassColor;
+            var b = new SolidColorBrush(Color.FromRgb(c.R, c.G, c.B));
+            b.Freeze();
+            return b;
+        }
+
+        void Persist() => (System.Windows.Application.Current as App)?.Persist();
+
+        void ApplyChrome()
+        {
+            if (_vm.IsEditMode)
+            {
+                Chrome.Background = new SolidColorBrush(Color.FromArgb(0x55, 0x20, 0x20, 0x20));
+                Chrome.BorderBrush = Brushes.White;
+                Chrome.BorderThickness = new Thickness(2);
+                GroupsHost.Margin = new Thickness(0);
+            }
+            else
+            {
+                // 3.2: window colour and opacity apply in normal mode only.
+                Chrome.Background = ColorText.ToBrush(_vm.BackgroundColor, _vm.BackgroundOpacity);
+                Chrome.BorderBrush = Brushes.Transparent;
+                Chrome.BorderThickness = new Thickness(0);
+            }
+        }
+
+        void WindowColor_Click(object sender, RoutedEventArgs e)
+        {
+            var c = PickColor(_vm.BackgroundColor);
+            if (c != null) _vm.BackgroundColor = c;
+        }
+
+        void RowColor_Click(object sender, RoutedEventArgs e)
+        {
+            var c = PickColor(_vm.RowBackgroundColor);
+            if (c != null) _vm.RowBackgroundColor = c;
+        }
+
+        /// <summary>Standard Windows colour dialog (RGB only). Returns <c>#RRGGBB</c> or null when cancelled.</summary>
+        string? PickColor(string current)
+        {
+            var c = ColorText.ToColor(current);
+            using (var dlg = new System.Windows.Forms.ColorDialog
+            {
+                FullOpen = true,
+                AnyColor = true,
+                Color = System.Drawing.Color.FromArgb(c.R, c.G, c.B)
+            })
+            {
+                var owner = new Win32Owner(new WindowInteropHelper(this).Handle);
+                if (dlg.ShowDialog(owner) != System.Windows.Forms.DialogResult.OK) return null;
+                var r = dlg.Color;
+                return ColorText.Format(Color.FromRgb(r.R, r.G, r.B));
+            }
+        }
+
+        sealed class Win32Owner : System.Windows.Forms.IWin32Window
+        {
+            public Win32Owner(IntPtr handle) => Handle = handle;
+            public IntPtr Handle { get; }
+        }
+
+        /// <summary>
+        /// 3.3 Export config: JSON of the current in-memory settings, only the rows visible on screen
+        /// (visibility draft included, 3.3.1.2)
+        /// plus a .lnk on the desktop (3.3.1) with the same base name that starts ScnLauncher on that file.
+        /// The running process keeps its own settings file.
+        /// </summary>
+        void ExportConfig_Click(object sender, RoutedEventArgs e)
+        {
+            if (!(System.Windows.Application.Current is App app)) return;
+            var activeDir = Path.GetDirectoryName(app.ActiveConfigPath);
+            var dlg = new Microsoft.Win32.SaveFileDialog
+            {
+                Title = Lang.ButtonExportConfig,
+                Filter = "JSON (*.json)|*.json",
+                DefaultExt = ".json",
+                AddExtension = true,
+                OverwritePrompt = true,
+                FileName = ConfigExport.DefaultFileName(_vm.IsProfileEditable ? _vm.SelectedProfile.Name : null)
+            };
+            if (!string.IsNullOrEmpty(activeDir) && Directory.Exists(activeDir)) dlg.InitialDirectory = activeDir;
+            if (dlg.ShowDialog(this) != true) return;
+
+            var file = Path.GetFullPath(dlg.FileName);
+            try
+            {
+                ConfigExport.WriteSettings(file, app.SnapshotForExport());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, string.Format(Lang.MsgExportFailedFormat, file, ex.Message), Title, MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            // 3.3.1: shortcut on the user's desktop, same base name, " (2)", " (3)"... when taken.
+            var lnk = ConfigExport.ShortcutPathFor(file, ConfigExport.ShortcutFolder(Path.GetDirectoryName(file) ?? ""));
+            try
+            {
+                ConfigExport.CreateShortcut(lnk, file);
+            }
+            catch (Exception ex)
+            {
+                var msg = (ex as System.Reflection.TargetInvocationException)?.InnerException?.Message ?? ex.Message;
+                MessageBox.Show(this, string.Format(Lang.MsgShortcutFailedFormat, file, lnk, msg), Title, MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            MessageBox.Show(this, string.Format(Lang.MsgExportDoneFormat, file, lnk), Title, MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (_resizing || _dragRow != null) return;
+            if (FindTag<AppItemViewModel>(e.OriginalSource as DependencyObject) != null) return;
+            if (IsGrip(e.OriginalSource as DependencyObject)) return;
+            DragMove();
+        }
+
+        static bool IsGrip(DependencyObject? d)
+        {
+            while (d != null)
+            {
+                if (d is FrameworkElement fe && (fe.ToolTip as string) == Lang.TooltipDragReorderRow)
+                    return true;
+                d = VisualTreeHelper.GetParent(d);
+            }
+            return false;
+        }
+
+        static T? FindTag<T>(DependencyObject? d) where T : class
+        {
+            while (d != null)
+            {
+                if (d is FrameworkElement fe && fe.Tag is T t) return t;
+                d = VisualTreeHelper.GetParent(d);
+            }
+            return null;
+        }
+
+        void Resize_Down(object sender, MouseButtonEventArgs e)
+        {
+            SizeToContent = SizeToContent.Manual;
+            _resizing = true;
+            _resizeDir = ((FrameworkElement)sender).Tag as string ?? "";
+            _resizeOrigin = PointToScreen(e.GetPosition(this));
+            _resizeRect = new Rect(Left, Top, Width, Height);
+            CaptureMouse();
+            e.Handled = true;
+        }
+
+        void Window_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (!_resizing) return;
+            var now = PointToScreen(e.GetPosition(this));
+            double dx = now.X - _resizeOrigin.X, dy = now.Y - _resizeOrigin.Y;
+            var r = _resizeRect;
+            if (_resizeDir.Contains("L")) { r.X += dx; r.Width -= dx; }
+            if (_resizeDir.Contains("R")) r.Width += dx;
+            if (_resizeDir.Contains("T")) { r.Y += dy; r.Height -= dy; }
+            if (_resizeDir.Contains("B")) r.Height += dy;
+            if (r.Width >= MinWidth) { Left = r.X; Width = r.Width; }
+            if (r.Height >= MinHeight) { Top = r.Y; Height = r.Height; }
+        }
+
+        void Window_MouseUp(object sender, MouseButtonEventArgs e)
+        {
+            if (!_resizing) return;
+            _resizing = false;
+            ReleaseMouseCapture();
+            SizeToContent = SizeToContent.WidthAndHeight;
+            Persist();
+        }
+
+        void Group_RightClick(object sender, MouseButtonEventArgs e)
+        {
+            if (FindTag<AppItemViewModel>(e.OriginalSource as DependencyObject) != null) return;
+            _vm.IsEditMode = true;
+            ApplyChrome();
+            e.Handled = true;
+        }
+
+        /// <summary>
+        /// 3.3: Edit mode never launches (icons can still be dragged). Normal mode launches on a
+        /// double-click (default; icons can be dragged) or, with <see cref="ShellViewModel.LaunchOnSingleClick"/>,
+        /// on the first click only (no drag; the second click of a double-click does nothing).
+        /// </summary>
+        void App_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ChangedButton != MouseButton.Left) return;
+            var app = ((FrameworkElement)sender).Tag as AppItemViewModel;
+            if (app == null || app.IsGap) return;
+            if (_vm.IsEditMode)
+            {
+                if (e.ClickCount == 1)
+                {
+                    _start = e.GetPosition(this);
+                    _dragApp = app;
+                }
+                return;
+            }
+            if (_vm.LaunchOnSingleClick)
+            {
+                _dragApp = null;
+                if (e.ClickCount == 1) Launch(app);
+                e.Handled = true;
+                return;
+            }
+            if (e.ClickCount == 2)
+            {
+                Launch(app);
+                e.Handled = true;
+                return;
+            }
+            _start = e.GetPosition(this);
+            _dragApp = app;
+        }
+
+        static void Launch(AppItemViewModel app)
+        {
+            if (app.IsMissing) return;
+            try { AppLauncher.Launch(app.Path, app.Kind); }
+            catch (Exception ex) { MessageBox.Show(ex.Message, Lang.MsgErrorTitle); }
+        }
+
+        void App_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (e.LeftButton != MouseButtonState.Pressed || _dragApp == null || _dragApp.IsGap) return;
+            if (!_vm.IsEditMode && _vm.LaunchOnSingleClick) { _dragApp = null; return; }
+            var p = e.GetPosition(this);
+            if (Math.Abs(p.X - _start.X) < 8 && Math.Abs(p.Y - _start.Y) < 8) return;
+            var data = new DataObject();
+            data.SetData(DragApp, _dragApp);
+            DragDrop.DoDragDrop((DependencyObject)sender, data, DragDropEffects.Move);
+            _vm.ClearGaps();
+            _dragApp = null;
+        }
+
+        void RowGrip_Down(object sender, MouseButtonEventArgs e)
+        {
+            if (!_vm.IsEditMode) return;
+            _start = e.GetPosition(this);
+            _dragRow = ((FrameworkElement)sender).Tag as GroupViewModel;
+            e.Handled = true;
+        }
+
+        void RowGrip_Move(object sender, MouseEventArgs e)
+        {
+            if (!_vm.IsEditMode || e.LeftButton != MouseButtonState.Pressed || _dragRow == null) return;
+            var p = e.GetPosition(this);
+            if (Math.Abs(p.X - _start.X) < 6 && Math.Abs(p.Y - _start.Y) < 6) return;
+            var data = new DataObject();
+            data.SetData(DragRow, _dragRow);
+            DragDrop.DoDragDrop((DependencyObject)sender, data, DragDropEffects.Move);
+            _vm.ClearRowInsert();
+            _dragRow = null;
+        }
+
+        static bool IsExternal(DragEventArgs e) =>
+            e.Data.GetDataPresent(DataFormats.FileDrop) || e.Data.GetDataPresent(ShellItems.IdListFormat);
+
+        /// <summary>
+        /// Effect for drops from Explorer or the desktop: Copy (or Link) so the source is
+        /// never moved; only a reference is stored.
+        /// </summary>
+        static DragDropEffects ExternalEffect(DragEventArgs e) =>
+            (e.AllowedEffects & DragDropEffects.Copy) != 0 ? DragDropEffects.Copy
+            : (e.AllowedEffects & DragDropEffects.Link) != 0 ? DragDropEffects.Link
+            : DragDropEffects.None;
+
+        void Group_DragOver(object sender, DragEventArgs e)
+        {
+            _dragOverSeq++;
+            if (e.Data.GetDataPresent(DragRow))
+            {
+                RowDragOver((DependencyObject)sender, e);
+                return;
+            }
+            bool external = !e.Data.GetDataPresent(DragApp) && !e.Data.GetDataPresent(DragRow) && IsExternal(e);
+            bool ok = external
+                      || e.Data.GetDataPresent(DragApp)
+                      || (_vm.IsEditMode && e.Data.GetDataPresent(DragRow));
+            e.Effects = !ok ? DragDropEffects.None : external ? ExternalEffect(e) : DragDropEffects.Move;
+            if (e.Data.GetDataPresent(DragApp) || external)
+            {
+                var fe = (FrameworkElement)sender;
+                var overApp = fe.Tag as AppItemViewModel;
+                var g = fe.Tag as GroupViewModel ?? _vm.HostOf(overApp);
+                if (g != null)
+                {
+                    int idx;
+                    if (overApp is { IsGap: false })
+                    {
+                        idx = g.Apps.IndexOf(overApp);
+                        if (e.GetPosition(fe).X > fe.ActualWidth / 2) idx++;
+                    }
+                    else idx = _vm.GapIndex(g);
+                    _vm.ShowGap(g, idx);
+                }
+            }
+            e.Handled = true;
+        }
+
+        /// <summary>3.2.1: insertion line at the drop index (upper half = before the row, lower half = after).</summary>
+        void RowDragOver(DependencyObject sender, DragEventArgs e)
+        {
+            e.Handled = true;
+            var row = FindTagElement<GroupViewModel>(sender);
+            if (!_vm.IsEditMode || row == null || !(row.Tag is GroupViewModel g))
+            {
+                e.Effects = DragDropEffects.None;
+                _vm.ClearRowInsert();
+                return;
+            }
+            e.Effects = DragDropEffects.Move;
+            int idx = _vm.Groups.IndexOf(g);
+            if (e.GetPosition(row).Y > row.ActualHeight / 2) idx++;
+            _vm.ShowRowInsert(idx);
+        }
+
+        int _dragOverSeq;
+        System.Windows.Threading.DispatcherTimer? _dragLeaveTimer;
+
+        /// <summary>
+        /// 3.3.1: a drag that leaves a row (to another part of the window, outside the window,
+        /// or cancelled with Esc) must not leave the drop-position gap or the row insertion line
+        /// behind. DragLeave also fires when moving onto a child element, so the cleanup waits
+        /// a moment and runs only if no DragOver arrived since.
+        /// </summary>
+        void Group_DragLeave(object sender, DragEventArgs e)
+        {
+            int seq = _dragOverSeq;
+            if (_dragLeaveTimer == null)
+            {
+                _dragLeaveTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
+                _dragLeaveTimer.Tick += (_, __) =>
+                {
+                    _dragLeaveTimer!.Stop();
+                    if (_dragOverSeq == (int)_dragLeaveTimer.Tag!)
+                    {
+                        _vm.ClearGaps();
+                        _vm.ClearRowInsert();
+                    }
+                };
+            }
+            _dragLeaveTimer.Stop();
+            _dragLeaveTimer.Tag = seq;
+            _dragLeaveTimer.Start();
+        }
+
+        /// <summary>3.3.1: no drag is in progress on a mouse press, so a leftover gap is removed.</summary>
+        void Window_PreviewMouseDown(object sender, MouseButtonEventArgs e) => _vm.ClearGaps();
+
+        static FrameworkElement? FindTagElement<T>(DependencyObject? d) where T : class
+        {
+            while (d != null)
+            {
+                if (d is FrameworkElement fe && fe.Tag is T) return fe;
+                d = VisualTreeHelper.GetParent(d);
+            }
+            return null;
+        }
+
+        void Group_Drop(object sender, DragEventArgs e)
+        {
+            var g = ((FrameworkElement)sender).Tag as GroupViewModel;
+            if (g != null) Place(g, null, e);
+            e.Handled = true;
+        }
+
+        void Icon_Drop(object sender, DragEventArgs e)
+        {
+            var over = ((FrameworkElement)sender).Tag as AppItemViewModel;
+            var g = _vm.HostOf(over);
+            if (g != null) Place(g, over, e);
+            e.Handled = true;
+        }
+
+        void Place(GroupViewModel target, AppItemViewModel? before, DragEventArgs e)
+        {
+            if (e.Data.GetDataPresent(DragRow))
+            {
+                if (_vm.IsEditMode && e.Data.GetData(DragRow) is GroupViewModel row)
+                {
+                    int at = _vm.RowInsertIndex >= 0 ? _vm.RowInsertIndex : _vm.Groups.IndexOf(target);
+                    _vm.ClearRowInsert();
+                    _vm.MoveGroupTo(row, at);
+                }
+                _vm.ClearRowInsert();
+                _vm.ClearGaps();
+                return;
+            }
+
+            int i = _vm.GapIndex(target);
+
+            if (!e.Data.GetDataPresent(DragApp) && IsExternal(e))
+            {
+                e.Effects = ExternalEffect(e);
+                if (e.Data.GetDataPresent(DataFormats.FileDrop) && e.Data.GetData(DataFormats.FileDrop) is string[] files && files.Length > 0)
+                    _vm.PlaceFiles(target, files, i);
+                else
+                {
+                    var items = ShellItems.Parse(e.Data.GetData(ShellItems.IdListFormat) as MemoryStream);
+                    if (items.Count > 0) _vm.PlaceShellItems(target, items, i);
+                    else _vm.ClearGaps();
+                }
+                return;
+            }
+            if (e.Data.GetData(DragApp) is AppItemViewModel moving)
+                _vm.PlaceApp(target, moving, i);
+        }
+        void RowName_KeyDown(object sender, KeyEventArgs e)
+        {
+            var tb = (TextBox)sender;
+            if (e.Key == Key.Enter)
+            {
+                CommitRowName(tb);
+                Keyboard.ClearFocus();
+                e.Handled = true;
+            }
+            else if (e.Key == Key.Escape)
+            {
+                tb.GetBindingExpression(TextBox.TextProperty)?.UpdateTarget();
+                Keyboard.ClearFocus();
+                e.Handled = true;
+            }
+        }
+
+        void RowName_LostFocus(object sender, KeyboardFocusChangedEventArgs e) => CommitRowName((TextBox)sender);
+
+        void CommitRowName(TextBox tb)
+        {
+            if (!(tb.DataContext is GroupViewModel g)) return;
+            var before = g.Name;
+            tb.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+            if (g.Name != before) _vm.NotifyChanged();
+        }
+    }
+}
+

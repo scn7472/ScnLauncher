@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aide de ScnLauncher</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: "Segoe UI", "Noto Sans", "Hiragino Sans", "Microsoft YaHei", sans-serif;
+       line-height: 1.45; max-width: 42rem; margin: 2rem auto; padding: 0 1.2rem;
+       color: #222; }
+h1 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+.help-title { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.3rem 0; }
+.help-title img { width: 48px; height: 48px; flex-shrink: 0; }
+.help-title h1 { margin: 0; font-size: 1.6rem; }
+
+h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid #ccc; padding-bottom: 0.2rem; }
+ul { padding-left: 1.3rem; }
+code, kbd { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.9em;
+            background: #eee; padding: 0.05em 0.35em; border-radius: 3px; }
+kbd { border: 1px solid #bbb; }
+footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e8e8; background: #1c1c1c; }
+  h2 { border-bottom-color: #444; }
+  code, kbd { background: #333; }
+  kbd { border-color: #555; }
+  footer { color: #999; }
+}
+</style>
+</head>
+<body>
+<div class="help-title">
+<img src="images/app-icon.png" width="48" height="48" alt="ScnLauncher">
+<h1>Aide de ScnLauncher</h1>
+</div>
+<p class="dev-by" style="margin:0 0 0.8rem 0; font-size:0.8rem; color:#888;">Développé par S. CROCHON avec Grok &bull; <a href="help.de.html">DE</a> &bull; <a href="help.en.html">EN</a> &bull; <a href="help.es.html">ES</a> &bull; <a href="help.it.html">IT</a> &bull; <a href="help.ja.html">JA</a> &bull; <a href="help.nl.html">NL</a> &bull; <a href="help.pl.html">PL</a> &bull; <a href="help.pt.html">PT</a> &bull; <a href="help.ru.html">RU</a> &bull; <a href="help.zh.html">ZH</a></p>
+<h2>À quoi ça sert</h2>
+<p>ScnLauncher est un petit lanceur de bureau. Il affiche une fenêtre compacte, sans bordure, avec vos raccourcis rangés en lignes, pour démarrer des programmes sans encombrer le bureau d’icônes.</p>
+<h2>Ajouter et lancer des raccourcis</h2>
+<ul>
+<li>Glissez des fichiers ou des raccourcis Windows (<code>.lnk</code>) sur une ligne pour les ajouter. Un raccourci simple vers un <code>.exe</code> (sans arguments et sans dossier de travail personnalisé) est enregistré comme le programme cible lui-même.</li>
+<li>Double-cliquez sur une icône pour lancer le programme.</li>
+<li>Si le fichier cible est introuvable, un cercle rouge avec « ! » apparaît sur l’icône, et le double-clic ne fait rien.</li>
+</ul>
+<h2>Organiser les lignes</h2>
+<ul>
+<li>Clic droit sur une ligne (pas sur une icône) pour passer en mode édition. La barre du haut affiche le libellé du mode édition et la version. Utilisez le bouton pour quitter ce mode.</li>
+<li>En mode édition, vous pouvez ajouter une ligne, supprimer un raccourci ou une ligne (la fenêtre conserve toujours au moins une ligne), faire glisser la poignée d’une ligne pour les réordonner, redimensionner la fenêtre par les bords ou le coin inférieur droit, et quitter l’application avec le bouton Quitter.</li>
+<li>Glissez une icône pour la déplacer dans la même ligne ou vers une autre. Un mince espace indique l’emplacement de dépôt. Vous pouvez réorganiser les icônes hors du mode édition.</li>
+<li>Cliquez dans une zone vide de la fenêtre et glissez pour la déplacer à l’écran.</li>
+</ul>
+<h2>Emplacement des paramètres</h2>
+<p>La disposition et les raccourcis sont enregistrés automatiquement lorsque vous déplacez une fenêtre, la fermez, ou modifiez la disposition.</p>
+<p>Fichier : <code>%AppData%\ScnLauncher\settings.json</code> (dossier de données d’application de l’utilisateur Windows actuel). Il n’y a pas de fichier de paramètres partagé ou pour toute la machine.</p>
+<h2>Clavier et souris</h2>
+<ul>
+<li><strong>Double-clic</strong> sur une icône : lancer</li>
+<li><strong>Clic droit</strong> sur une ligne : mode édition</li>
+<li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd> : ramener cette fenêtre au premier plan</li>
+<li><kbd>F1</kbd> : ouvrir cette aide (en mode édition, le bouton Aide est aussi disponible)</li>
+<li><strong>Glisser</strong> une zone vide : déplacer la fenêtre</li>
+<li><strong>Glisser-déposer</strong> des fichiers ou des icônes : ajouter ou réorganiser des raccourcis</li>
+</ul>
+<h2>Réglages du mode Édition (3.0)</h2>
+<ul>
+<li>En mode Édition, une ligne de réglages apparaît sous la barre du haut : opacité du <strong>fond</strong> (0&nbsp;% = transparent, comme avant), <strong>alignement</strong> des icônes (gauche, centre, droite) et effet joué quand <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd> ramène la fenêtre au premier plan (aucun, bordure clignotante dans la couleur d’accentuation de Windows, ou flash du fond ; le bouton de la barre des tâches clignote aussi si la fenêtre n’a pas pu prendre le focus).</li>
+<li><strong>Afficher les icônes du bureau</strong> agit comme clic droit sur le bureau &gt; Affichage &gt; Afficher les icônes du bureau. Les icônes masquées ne sont pas réaffichées à la sortie, sauf si <strong>Demander à la sortie</strong> est coché.</li>
+<li>Au-dessus de chaque ligne, une zone de texte permet de la nommer (Entrée valide, Échap annule). Un nom vide affiche « Ligne n ».</li>
+<li>Vous pouvez aussi déposer des <strong>dossiers</strong> et des éléments spéciaux comme la <strong>Corbeille</strong> ou <strong>Ce PC</strong>. Seule une référence est mémorisée ; l’original n’est jamais déplacé.</li>
+</ul>
+<h2>Lignes visibles et icône de notification (3.1)</h2>
+<ul>
+<li>Dans la ligne de réglages, <strong>Lignes visibles</strong> choisit un ensemble de lignes à afficher, par exemple pour une session de streaming. L’ensemble intégré <strong>Toutes</strong> affiche toutes les lignes et ne peut pas être modifié. Les boutons permettent de créer, renommer ou supprimer un ensemble ; cochez les lignes qu’il affiche. Les nouvelles lignes sont visibles dans tous les ensembles.</li>
+<li>En mode normal, seules les lignes de l’ensemble actif sont affichées ; en mode Édition, les lignes masquées sont estompées pour rester modifiables.</li>
+<li>L’icône ScnLauncher de la zone de notification ramène la fenêtre au premier plan (double-clic), change d’ensemble de lignes visibles, ouvre cette aide ou quitte l’application.</li>
+</ul>
+<h2>Lignes visibles et couleurs (3.2)</h2>
+<ul>
+<li>En mode Édition, une case <strong>Visible</strong> se trouve à côté du nom de chaque ligne. Les lignes décochées sont estompées. Les cases sont un brouillon : l’ensemble n’est modifié que par <strong>Mettre à jour le profil</strong> (indisponible pour <strong>Toutes</strong>) ou <strong>Enregistrer comme nouveau profil</strong>.</li>
+<li>Si vous quittez le mode Édition ou changez d’ensemble avec des cases modifiées non enregistrées, ScnLauncher demande d’abord : <strong>Abandonner</strong> annule les modifications, <strong>Annuler</strong> les conserve.</li>
+<li>La ligne de réglages propose une pastille de couleur pour le fond de la fenêtre (mode normal uniquement) et, sous <strong>Lignes</strong>, un curseur d’opacité et une pastille de couleur pour le fond de chaque ligne (dans les deux modes). Les icônes et les libellés restent opaques.</li>
+<li><strong>Demander à réafficher les icônes du bureau à la fermeture</strong> (anciennement « Demander à la sortie ») : coché, ScnLauncher pose la question à la sortie si les icônes du bureau sont masquées ; décoché, il quitte sans rien demander et laisse les icônes telles quelles.</li>
+</ul>
+<h2>Question à la sortie et réorganisation des lignes (3.2.1)</h2>
+<ul>
+<li>Quand <strong>Demander à réafficher les icônes du bureau à la fermeture</strong> est coché et que les icônes du bureau sont masquées, la fermeture propose <strong>Oui</strong> (réafficher les icônes puis quitter), <strong>Non</strong> (les laisser masquées puis quitter) ou <strong>Annuler</strong> (ScnLauncher reste ouvert et <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd> fonctionne toujours).</li>
+<li>Quand vous faites glisser une ligne par sa poignée en mode Édition, un trait dans la couleur d’accentuation de Windows indique où elle sera déposée.</li>
+</ul>
+<h2>Autre fichier de paramètres, export et simple clic (3.3)</h2>
+<ul>
+<li>Lancez ScnLauncher avec <code>--config &lt;fichier&gt;</code> (ou <code>--config=&lt;fichier&gt;</code>) pour utiliser un autre fichier de paramètres, par exemple <code>ScnLauncher.exe --config "%USERPROFILE%\Documents\launcher.json"</code>. Un chemin relatif est résolu depuis le dossier courant. Un fichier absent démarre avec les valeurs par défaut et est créé au premier enregistrement ; un fichier illisible est signalé et laissé intact. Sans <code>--config</code>, le fichier habituel <code>%AppData%\ScnLauncher\settings.json</code> est utilisé.</li>
+<li><strong>Langue (3.4.2, russe 3.5.0.0) :</strong> ScnLauncher suit la langue d’affichage de Windows et passe en anglais s’il n’a pas de traduction pour celle-ci (traductions : anglais, français, allemand, italien, espagnol, portugais, néerlandais, polonais, japonais, chinois, russe). Il n’y a pas de réglage de langue. <code>ScnLauncher.exe --lang &lt;code&gt;</code> impose une langue, par exemple <code>--lang fr</code> ; codes : en, fr, de, it, es, pt, zh-Hans, ja, ru, nl, pl, zh (majuscules ou minuscules). Un code inconnu démarre en anglais avec un avertissement. <code>ScnLauncher.Cli.exe</code> reste en anglais.</li>
+<li><strong>Exporter la config</strong> (ligne de réglages) enregistre les paramètres actuels dans un fichier JSON avec uniquement les lignes visibles à l’écran (cases Visible telles qu’affichées) : le nouveau fichier n’affiche aucune autre ligne, même en mode édition, et crée sur le bureau un raccourci du même nom (avec « (2) », « (3) »… si ce nom existe déjà) qui lance ScnLauncher sur ce fichier. Le ScnLauncher en cours garde son propre fichier.</li>
+<li><strong>Lancer avec un simple clic</strong> : en mode normal, un clic lance l’icône, et les icônes et lignes ne se réorganisent qu’en mode Édition. Décoché (par défaut), le double-clic lance et vous pouvez glisser les icônes en mode normal. En mode Édition, un clic ne lance jamais rien. Le dépôt de fichiers depuis l’Explorateur fonctionne dans tous les modes.</li>
+</ul>
+<h2>Corrections (3.3.1)</h2>
+<ul>
+<li>L’effet de mise au premier plan (bordure ou flash du fond) est joué chaque fois que la fenêtre passe au premier plan depuis une autre application : clic dans la barre des tâches, Alt+Tab, icône de notification, démarrage, ainsi que <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd>. Il n’est pas rejoué à la fermeture d’une boîte de dialogue de ScnLauncher.</li>
+<li>L’opacité des <strong>Lignes</strong> va de 10&nbsp;% à 100&nbsp;% et affiche la couleur choisie. Elle ne descend pas plus bas : une ligne totalement transparente ne reçoit pas le clic droit qui ouvre le mode édition. Une valeur enregistrée ou importée inférieure à 10&nbsp;% est remontée à 10&nbsp;%. Un nouveau fichier de paramètres (premier démarrage sur un nouveau PC, ou fichier <code>--config</code> pas encore créé) démarre à 50&nbsp;%, pour que la première ligne vide soit bien visible.</li>
+<li>En mode Édition, le bouton de suppression retire aussi un emplacement vide ou une entrée dont la cible est introuvable. Les entrées sans chemin sont retirées au chargement des paramètres.</li>
+</ul>
+<h2>Ligne de commande (3.4)</h2>
+<ul>
+<li><code>ScnLauncher.Cli.exe</code> (installé à côté de <code>ScnLauncher.exe</code>) lit et modifie le fichier de paramètres depuis un script : <code>list</code>, <code>add-app</code>, <code>remove-app</code>, <code>add-row</code>, <code>remove-row</code>, <code>use-set</code> et <code>launch</code>. <code>ScnLauncher.Cli.exe --help</code> ou <code>ScnLauncher.Cli.exe &lt;commande&gt; --help</code> affiche les options (l’aide de la ligne de commande est en anglais).</li>
+<li>Elle utilise la même option <code>--config &lt;fichier&gt;</code> que <code>ScnLauncher.exe</code>, avec les mêmes règles ; sans elle, <code>%AppData%\ScnLauncher\settings.json</code>. <code>--json</code> écrit le résultat en JSON, <code>--dry-run</code> montre une modification sans l’écrire, <code>--quiet</code> masque les avertissements.</li>
+<li>Une ligne se désigne par son identifiant, son nom ou sa position (<code>#1</code> = première ligne) ; une application par son nom ou son chemin. Si un nom correspond à plusieurs entrées, rien n’est modifié et les candidats sont listés (ajoutez <code>--row</code> pour choisir).</li>
+<li>Sécurité : <code>remove-row</code> sur une ligne qui contient des applications demande <code>--confirm</code> ; un fichier sans aucune icône n’est jamais écrit ; avant la première modification, une copie du fichier est gardée sous <code>&lt;fichier&gt;.bak</code> ; le fichier est remplacé en une seule fois ; un fichier illisible n’est jamais écrasé.</li>
+<li><strong>Une fenêtre ScnLauncher ouverte ne voit pas les modifications faites en ligne de commande</strong>, et son prochain enregistrement les écrase. Fermez-la d’abord, ou utilisez <code>--config</code> sur un fichier que la fenêtre n’utilise pas.</li>
+<li>Codes de sortie : 0 OK, 1 erreur ou échec du lancement, 2 erreur d’usage, 3 introuvable, 4 refusé, 6 fichier de paramètres invalide ou non inscriptible, 7 nom ambigu, 130 annulé.</li>
+</ul>
+<h2>Captures d’écran</h2>
+<figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Mode normal" style="max-width:100%;height:auto"><figcaption>Mode normal</figcaption></figure>
+<figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Mode édition" style="max-width:100%;height:auto"><figcaption>Mode édition</figcaption></figure>
+<footer>Dernière mise à jour : 2026-12-01</footer>
+</body></html>

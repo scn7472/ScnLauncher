@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajuda do ScnLauncher</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: "Segoe UI", "Noto Sans", "Hiragino Sans", "Microsoft YaHei", sans-serif;
+       line-height: 1.45; max-width: 42rem; margin: 2rem auto; padding: 0 1.2rem;
+       color: #222; }
+h1 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+.help-title { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.3rem 0; }
+.help-title img { width: 48px; height: 48px; flex-shrink: 0; }
+.help-title h1 { margin: 0; font-size: 1.6rem; }
+
+h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid #ccc; padding-bottom: 0.2rem; }
+ul { padding-left: 1.3rem; }
+code, kbd { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.9em;
+            background: #eee; padding: 0.05em 0.35em; border-radius: 3px; }
+kbd { border: 1px solid #bbb; }
+footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e8e8; background: #1c1c1c; }
+  h2 { border-bottom-color: #444; }
+  code, kbd { background: #333; }
+  kbd { border-color: #555; }
+  footer { color: #999; }
+}
+</style>
+</head>
+<body>
+<div class="help-title">
+<img src="images/app-icon.png" width="48" height="48" alt="ScnLauncher">
+<h1>Ajuda do ScnLauncher</h1>
+</div>
+<p class="dev-by" style="margin:0 0 0.8rem 0; font-size:0.8rem; color:#888;">Desenvolvido por S. CROCHON com Grok &bull; <a href="help.de.html">DE</a> &bull; <a href="help.en.html">EN</a> &bull; <a href="help.es.html">ES</a> &bull; <a href="help.fr.html">FR</a> &bull; <a href="help.it.html">IT</a> &bull; <a href="help.ja.html">JA</a> &bull; <a href="help.nl.html">NL</a> &bull; <a href="help.pl.html">PL</a> &bull; <a href="help.ru.html">RU</a> &bull; <a href="help.zh.html">ZH</a></p>
+<h2>O que faz</h2>
+<p>O ScnLauncher é um pequeno iniciador para o ambiente de trabalho. Mostra uma janela compacta, sem moldura, com os atalhos organizados em linhas, para iniciar programas sem encher o ambiente de trabalho de ícones.</p>
+<h2>Adicionar e iniciar atalhos</h2>
+<ul>
+<li>Arraste ficheiros ou atalhos do Windows (<code>.lnk</code>) para uma linha para os adicionar. Um atalho simples para um <code>.exe</code> (sem argumentos e sem pasta de trabalho personalizada) é guardado como o próprio programa de destino.</li>
+<li>Faça duplo clique num ícone para o iniciar.</li>
+<li>Se o ficheiro de destino estiver em falta, aparece um círculo vermelho com “!” no ícone, e o duplo clique não faz nada.</li>
+</ul>
+<h2>Organizar linhas</h2>
+<ul>
+<li>Clique com o botão direito numa linha (não num ícone) para entrar no modo de edição. A barra superior mostra o rótulo do modo de edição e a versão. Use o botão para sair.</li>
+<li>No modo de edição pode adicionar uma linha, eliminar um atalho ou uma linha (a janela conserva sempre pelo menos uma linha), arrastar a pega de uma linha para as reordenar, redimensionar a janela pelas margens ou pelo canto inferior direito, e sair da aplicação com o botão Sair.</li>
+<li>Arraste um ícone para o mover na mesma linha ou para outra. Um espaço estreito indica a posição de largada. Pode reorganizar ícones sem estar no modo de edição.</li>
+<li>Clique numa área vazia da janela e arraste para a mover no ecrã.</li>
+</ul>
+<h2>Onde as definições são guardadas</h2>
+<p>A disposição e os atalhos são guardados automaticamente quando move uma janela, a fecha ou altera a disposição.</p>
+<p>Ficheiro: <code>%AppData%\ScnLauncher\settings.json</code> (pasta de dados de aplicação do utilizador Windows atual). Não existe um ficheiro de definições partilhado ou para todo o computador.</p>
+<h2>Teclado e rato</h2>
+<ul>
+<li><strong>Duplo clique</strong> num ícone: iniciar</li>
+<li><strong>Clique direito</strong> numa linha: modo de edição</li>
+<li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espaço</kbd>: trazer esta janela para a frente</li>
+<li><kbd>F1</kbd>: abrir esta ajuda (no modo de edição também existe o botão Ajuda)</li>
+<li><strong>Arrastar</strong> uma área vazia: mover a janela</li>
+<li><strong>Arrastar e largar</strong> ficheiros ou ícones: adicionar ou reorganizar atalhos</li>
+</ul>
+<h2>Definições do modo Edição (3.0)</h2>
+<ul>
+<li>No modo Edição aparece uma linha de definições sob a barra superior: opacidade do <strong>fundo</strong> (0&nbsp;% = transparente, como antes), <strong>alinhamento</strong> dos ícones (esquerda, centro, direita) e o efeito quando <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espaço</kbd> traz a janela para a frente (nenhum, borda pulsante na cor de destaque do Windows ou flash do fundo; o botão da barra de tarefas também pisca se a janela não obteve o foco).</li>
+<li><strong>Mostrar ícones da área de trabalho</strong> equivale a clique direito na área de trabalho &gt; Ver &gt; Mostrar ícones. Os ícones ocultos não são repostos ao sair, salvo se <strong>Perguntar ao sair</strong> estiver marcado.</li>
+<li>Acima de cada linha, uma caixa de texto permite dar-lhe um nome (Enter confirma, Esc cancela). Um nome vazio mostra «Linha n».</li>
+<li>Também pode largar <strong>pastas</strong> e elementos especiais como a <strong>Reciclagem</strong> ou <strong>Este PC</strong>. Só é guardada uma referência; o original nunca é movido.</li>
+</ul>
+<h2>Linhas visíveis e ícone de notificação (3.1)</h2>
+<ul>
+<li>Na linha de definições, <strong>Linhas visíveis</strong> escolhe um conjunto de linhas a mostrar, por exemplo para uma sessão de streaming. O conjunto integrado <strong>Todas</strong> mostra todas as linhas e não pode ser alterado. Com os botões pode criar, mudar o nome ou eliminar um conjunto; marque as linhas que ele mostra. As linhas novas são visíveis em todos os conjuntos.</li>
+<li>No modo normal só são mostradas as linhas do conjunto ativo; no modo Edição as linhas ocultas aparecem esbatidas e continuam editáveis.</li>
+<li>O ícone do ScnLauncher na área de notificação traz a janela para a frente (duplo clique), muda o conjunto de linhas visíveis, abre esta ajuda ou sai.</li>
+</ul>
+<h2>Linhas visíveis e cores (3.2)</h2>
+<ul>
+<li>No modo de edição há uma caixa <strong>Visível</strong> ao lado do nome de cada linha. As linhas desmarcadas ficam esmaecidas. As caixas são um rascunho: o conjunto só muda quando você clica em <strong>Atualizar conjunto</strong> (indisponível para <strong>Todas</strong>) ou <strong>Salvar como novo conjunto</strong>.</li>
+<li>Se você sair do modo de edição ou mudar de conjunto com alterações não salvas nas caixas, o ScnLauncher pergunta antes: <strong>Descartar</strong> elimina as alterações, <strong>Cancelar</strong> as mantém.</li>
+<li>A linha de configurações tem uma amostra de cor para o fundo da janela (só no modo normal) e, em <strong>Linhas</strong>, um controle de opacidade e uma amostra de cor para o fundo de cada linha (nos dois modos). Ícones e rótulos continuam opacos.</li>
+<li><strong>Perguntar ao sair se devem ser mostrados de novo</strong> (ao lado de <strong>Mostrar ícones da área de trabalho</strong>): marcada, o ScnLauncher pergunta ao sair quando os ícones da área de trabalho estão ocultos; desmarcada, sai sem perguntar e deixa os ícones como estão.</li>
+</ul>
+<h2>Pergunta ao sair e reordenação de linhas (3.2.1)</h2>
+<ul>
+<li>Quando essa pergunta está ativada e os ícones da área de trabalho estão ocultos, ao fechar são oferecidos <strong>Sim</strong> (mostrar os ícones e sair), <strong>Não</strong> (deixá-los ocultos e sair) ou <strong>Cancelar</strong> (o ScnLauncher continua em execução e <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espaço</kbd> continua funcionando).</li>
+<li>Ao arrastar uma linha pela alça no modo de edição, uma linha indica onde ela será solta.</li>
+</ul>
+<h2>Outro arquivo de configurações, exportação e clique único (3.3)</h2>
+<ul>
+<li>Inicie o ScnLauncher com <code>--config &lt;arquivo&gt;</code> (ou <code>--config=&lt;arquivo&gt;</code>) para usar outro arquivo de configurações, por exemplo <code>ScnLauncher.exe --config "%USERPROFILE%\Documents\launcher.json"</code>. Um caminho relativo é resolvido a partir da pasta atual. Um arquivo inexistente começa com os valores padrão e é criado no primeiro salvamento; um arquivo ilegível é informado e não é alterado. Sem <code>--config</code> é usado o habitual <code>%AppData%\ScnLauncher\settings.json</code>.</li>
+<li><strong>Idioma:</strong> o ScnLauncher segue o idioma de exibição do Windows e usa o inglês quando não tem tradução (traduções: inglês, francês, alemão, italiano, espanhol, português, holandês, polonês, japonês, chinês, russo). Não há configuração de idioma. <code>ScnLauncher.exe --lang &lt;código&gt;</code> impõe um, por exemplo <code>--lang pt</code>; códigos: en, fr, de, it, es, pt, zh-Hans, ja, ru, nl, pl, zh (maiúsculas ou minúsculas). Um código desconhecido inicia em inglês com um aviso. <code>ScnLauncher.Cli.exe</code> é só em inglês.</li>
+<li><strong>Exportar configuração</strong> (linha de configurações) salva as configurações atuais num arquivo JSON apenas com as linhas visíveis na tela e cria na área de trabalho um atalho com o mesmo nome (acrescentando " (2)", " (3)"… se o nome já existir) que inicia o ScnLauncher com esse arquivo. O ScnLauncher em execução mantém o seu próprio arquivo.</li>
+<li><strong>Iniciar com um clique</strong>: no modo normal um clique inicia um ícone, e ícones e linhas só podem ser reorganizados no modo de edição. Desativado (padrão), o clique duplo inicia e você pode arrastar ícones no modo normal. No modo de edição os cliques nunca iniciam nada. Soltar arquivos do Explorador funciona em todos os modos.</li>
+</ul>
+<h2>Correções (3.3.1)</h2>
+<ul>
+<li>O efeito ao focar (pulso da borda ou flash do fundo) é exibido sempre que a janela vem para a frente a partir de outro aplicativo: clique na barra de tarefas, Alt+Tab, ícone de notificação, inicialização, e também <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espaço</kbd>. Não se repete ao fechar uma das caixas de diálogo do ScnLauncher.</li>
+<li>A opacidade das <strong>Linhas</strong> vai de 10&nbsp;% a 100&nbsp;%. Não pode ser menor: uma linha totalmente transparente não recebe o clique direito que abre o modo de edição. Um valor salvo ou importado abaixo de 10&nbsp;% passa para 10&nbsp;%. Um novo arquivo de configurações começa em 50&nbsp;%.</li>
+<li>No modo de edição o botão de excluir também remove um espaço vazio ou uma entrada cujo destino não existe. Entradas sem caminho são removidas ao carregar as configurações.</li>
+</ul>
+<h2>Linha de comando (3.4)</h2>
+<ul>
+<li><code>ScnLauncher.Cli.exe</code> (instalado ao lado de <code>ScnLauncher.exe</code>) lê e altera o arquivo de configurações a partir de um script: <code>list</code>, <code>add-app</code>, <code>remove-app</code>, <code>add-row</code>, <code>remove-row</code>, <code>use-set</code> e <code>launch</code>. Execute <code>ScnLauncher.Cli.exe --help</code> ou <code>ScnLauncher.Cli.exe &lt;comando&gt; --help</code> para ver as opções (a ajuda da linha de comando é em inglês).</li>
+<li>Usa a mesma opção <code>--config &lt;arquivo&gt;</code> que <code>ScnLauncher.exe</code>, com as mesmas regras; sem ela, <code>%AppData%\ScnLauncher\settings.json</code>. <code>--json</code> escreve o resultado em JSON, <code>--dry-run</code> mostra uma alteração sem gravá-la, <code>--quiet</code> oculta os avisos.</li>
+<li>As linhas são indicadas por id, nome ou posição (<code>#1</code> é a primeira linha); os aplicativos por nome ou caminho. Se um nome corresponder a várias entradas, nada é alterado e os candidatos são listados (acrescente <code>--row</code> para escolher).</li>
+<li>Segurança: <code>remove-row</code> de uma linha com aplicativos exige <code>--confirm</code>; um arquivo sem ícones nunca é gravado; antes da primeira alteração é mantida uma cópia como <code>&lt;arquivo&gt;.bak</code>; o arquivo é substituído numa só etapa; um arquivo ilegível nunca é sobrescrito.</li>
+<li><strong>Uma janela do ScnLauncher aberta não vê as alterações feitas pela linha de comando</strong>, e o próximo salvamento dela as sobrescreve. Feche-a antes ou use <code>--config</code> com um arquivo que a janela não usa.</li>
+<li>Códigos de saída: 0 OK, 1 erro ou falha ao iniciar, 2 erro de uso, 3 não encontrado, 4 recusado, 6 arquivo de configurações inválido ou não gravável, 7 nome ambíguo, 130 cancelado.</li>
+</ul>
+<h2>Capturas de tela</h2>
+<figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Modo normal" style="max-width:100%;height:auto"><figcaption>Modo normal</figcaption></figure>
+<figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Modo de edição" style="max-width:100%;height:auto"><figcaption>Modo de edição</figcaption></figure>
+<footer>Última atualização: 2026-12-01</footer>
+</body></html>

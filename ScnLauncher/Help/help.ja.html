@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScnLauncher ヘルプ</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: "Segoe UI", "Noto Sans", "Hiragino Sans", "Microsoft YaHei", sans-serif;
+       line-height: 1.45; max-width: 42rem; margin: 2rem auto; padding: 0 1.2rem;
+       color: #222; }
+h1 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+.help-title { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.3rem 0; }
+.help-title img { width: 48px; height: 48px; flex-shrink: 0; }
+.help-title h1 { margin: 0; font-size: 1.6rem; }
+
+h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid #ccc; padding-bottom: 0.2rem; }
+ul { padding-left: 1.3rem; }
+code, kbd { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.9em;
+            background: #eee; padding: 0.05em 0.35em; border-radius: 3px; }
+kbd { border: 1px solid #bbb; }
+footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e8e8; background: #1c1c1c; }
+  h2 { border-bottom-color: #444; }
+  code, kbd { background: #333; }
+  kbd { border-color: #555; }
+  footer { color: #999; }
+}
+</style>
+</head>
+<body>
+<div class="help-title">
+<img src="images/app-icon.png" width="48" height="48" alt="ScnLauncher">
+<h1>ScnLauncher ヘルプ</h1>
+</div>
+<p class="dev-by" style="margin:0 0 0.8rem 0; font-size:0.8rem; color:#888;">S. CROCHON と Grok によって開発 &bull; <a href="help.de.html">DE</a> &bull; <a href="help.en.html">EN</a> &bull; <a href="help.es.html">ES</a> &bull; <a href="help.fr.html">FR</a> &bull; <a href="help.it.html">IT</a> &bull; <a href="help.nl.html">NL</a> &bull; <a href="help.pl.html">PL</a> &bull; <a href="help.pt.html">PT</a> &bull; <a href="help.ru.html">RU</a> &bull; <a href="help.zh.html">ZH</a></p>
+<h2>できること</h2>
+<p>ScnLauncher は小さなデスクトップランチャーです。枠のないコンパクトなウィンドウを1つ表示し、ショートカットを行に並べます。デスクトップをアイコンで埋めずにプログラムを起動できます。</p>
+<h2>ショートカットの追加と起動</h2>
+<ul>
+<li>ファイルや Windows のショートカット（<code>.lnk</code>）を行にドラッグすると追加されます。引数も作業フォルダーの指定もない単純な <code>.exe</code> へのショートカットは、リンク先のプログラム自体として保存されます。</li>
+<li>アイコンをダブルクリックすると起動します。</li>
+<li>リンク先のファイルがない場合、アイコンに赤い円と「!」が表示され、ダブルクリックしても何も起こりません。</li>
+</ul>
+<h2>行の配置</h2>
+<ul>
+<li>行を（アイコン以外の場所で）右クリックすると編集モードになります。上部のバーに編集モードの表示とバージョンが出ます。終了ボタンで編集モードを閉じます。</li>
+<li>編集モードでは、行の追加、ショートカットや行の削除（ウィンドウには常に少なくとも1行残ります）、行のグリップをドラッグして並べ替え、端または右下隅でのサイズ変更、および終了ボタンでのアプリの終了ができます。</li>
+<li>アイコンをドラッグすると、同じ行の中や別の行へ移動できます。細いすき間がドロップ位置を示します。編集モードでなくてもアイコンの並べ替えはできます。</li>
+<li>ウィンドウの空いている部分をクリックしてドラッグすると、画面上でウィンドウを移動できます。</li>
+</ul>
+<h2>設定の保存場所</h2>
+<p>レイアウトとショートカットは、ウィンドウを移動・閉じるとき、または配置を変更したときに自動保存されます。</p>
+<p>ファイル: <code>%AppData%\ScnLauncher\settings.json</code>（現在の Windows ユーザーの Application Data フォルダー）。共有またはマシン全体の設定ファイルはありません。</p>
+<h2>キーボードとマウス</h2>
+<ul>
+<li>アイコンを<strong>ダブルクリック</strong>: 起動</li>
+<li>行を<strong>右クリック</strong>: 編集モード</li>
+<li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd>: このウィンドウを手前に表示</li>
+<li><kbd>F1</kbd>: このヘルプを開く（編集モードではヘルプボタンも使えます）</li>
+<li>空き領域を<strong>ドラッグ</strong>: ウィンドウを移動</li>
+<li>ファイルやアイコンを<strong>ドラッグ＆ドロップ</strong>: ショートカットの追加や並べ替え</li>
+</ul>
+<h2>編集モードの設定 (3.0)</h2>
+<ul>
+<li>編集モードでは上部バーの下に設定行が表示されます: <strong>背景</strong>の不透明度 (0&nbsp;% = 従来どおり透明)、アイコンの<strong>配置</strong> (左・中央・右)、<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> でウィンドウを前面に出したときの効果 (なし、Windows のアクセント カラーで枠が点滅、背景のフラッシュ。フォーカスを取得できなかった場合はタスクバー ボタンも点滅)。</li>
+<li><strong>デスクトップ アイコンを表示</strong> は、デスクトップを右クリック &gt; 表示 &gt; デスクトップ アイコンの表示 と同じです。<strong>終了時に確認</strong> がオフの場合、非表示のアイコンは終了時に元に戻りません。</li>
+<li>各行の上のテキスト ボックスで行に名前を付けられます (Enter で確定、Esc で取消)。空の場合は「行 n」と表示されます。</li>
+<li><strong>フォルダー</strong>や<strong>ごみ箱</strong>・<strong>PC</strong> などの特殊な項目もドロップできます。保存されるのは参照だけで、元の項目は移動しません。</li>
+</ul>
+<h2>表示する行と通知領域アイコン (3.1)</h2>
+<ul>
+<li>設定行の<strong>表示する行</strong>で、表示する行のセットを選びます (例: ストリーミング用)。組み込みの<strong>すべて</strong>はすべての行を表示し、変更できません。ボタンでセットの作成・名前の変更・削除を行い、表示する行にチェックを付けます。新しい行はすべてのセットで表示されます。</li>
+<li>通常モードではアクティブなセットの行だけが表示されます。編集モードでは非表示の行が薄く表示され、編集できます。</li>
+<li>通知領域の ScnLauncher アイコンから、ウィンドウを前面に表示 (ダブルクリック)、表示する行のセットの切り替え、このヘルプの表示、終了ができます。</li>
+</ul>
+<h2>表示する行と色 (3.2)</h2>
+<ul>
+<li>編集モードでは、各行の名前の横に <strong>表示</strong> チェック ボックスがあります。チェックのない行は淡色表示になります。チェック ボックスは下書きです。<strong>セットを更新</strong>（<strong>すべて</strong> では使用不可）または <strong>新しいセットとして保存</strong> をクリックしたときだけセットが変わります。</li>
+<li>チェック ボックスの変更を保存しないまま編集モードを終了したり別のセットに切り替えたりすると、ScnLauncher は確認します。<strong>破棄</strong> は変更を捨て、<strong>キャンセル</strong> は変更を残します。</li>
+<li>設定行には、ウィンドウ背景の色見本（通常モードのみ）と、<strong>行</strong> の下に各行の背景の不透明度スライダーと色見本（両モード）があります。アイコンとラベルは不透明のままです。</li>
+<li><strong>終了時に再表示するか確認</strong>（<strong>デスクトップ アイコンを表示</strong> の横）: オンの場合、デスクトップ アイコンが非表示なら終了時に確認します。オフの場合は確認せずに終了し、アイコンはそのままです。</li>
+</ul>
+<h2>終了時の確認と行の並べ替え (3.2.1)</h2>
+<ul>
+<li>この確認がオンでデスクトップ アイコンが非表示のとき、閉じると <strong>はい</strong>（アイコンを表示して終了）、<strong>いいえ</strong>（非表示のまま終了）、<strong>キャンセル</strong>（ScnLauncher は実行を続け、<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> も引き続き使えます）を選べます。</li>
+<li>編集モードで行のつまみをドラッグすると、行のドロップ位置が線で示されます。</li>
+</ul>
+<h2>別の設定ファイル、エクスポート、シングル クリック (3.3)</h2>
+<ul>
+<li>別の設定ファイルを使うには、ScnLauncher を <code>--config &lt;ファイル&gt;</code>（または <code>--config=&lt;ファイル&gt;</code>）付きで起動します。例: <code>ScnLauncher.exe --config "%USERPROFILE%\Documents\launcher.json"</code>。相対パスは現在のフォルダーを基準にします。存在しないファイルは既定値で始まり、最初の保存時に作成されます。読み込めないファイルは報告され、変更されません。<code>--config</code> がない場合は通常の <code>%AppData%\ScnLauncher\settings.json</code> を使います。</li>
+<li><strong>言語:</strong> ScnLauncher は Windows の表示言語に従い、翻訳がない場合は英語を使います（翻訳: 英語、フランス語、ドイツ語、イタリア語、スペイン語、ポルトガル語、オランダ語、ポーランド語、日本語、中国語、ロシア語）。言語の設定はありません。<code>ScnLauncher.exe --lang &lt;コード&gt;</code> で言語を指定できます。例: <code>--lang ja</code>。コード: en, fr, de, it, es, pt, zh-Hans, ja, ru, nl, pl, zh（大文字・小文字は区別しません）。不明なコードの場合は英語で起動し、警告を表示します。<code>ScnLauncher.Cli.exe</code> は英語のみです。</li>
+<li><strong>設定をエクスポート</strong>（設定行）は、画面に表示されている行だけを含む JSON ファイルに現在の設定を保存し、そのファイルで ScnLauncher を起動する同じ名前のショートカットをデスクトップに作成します（名前が使われている場合は「 (2)」「 (3)」… を付けます）。実行中の ScnLauncher は自分のファイルを使い続けます。</li>
+<li><strong>シングルクリックで起動</strong>: 通常モードでは 1 回のクリックでアイコンが起動し、アイコンと行の並べ替えは編集モードでのみ行えます。オフ（既定）の場合はダブルクリックで起動し、通常モードでもアイコンをドラッグできます。編集モードではクリックで起動することはありません。エクスプローラーからのファイルのドロップはどのモードでも使えます。</li>
+</ul>
+<h2>修正 (3.3.1)</h2>
+<ul>
+<li>フォーカス時の効果（枠のパルスまたは背景のフラッシュ）は、ほかのアプリからウィンドウが前面に来るたびに再生されます: タスク バーのクリック、Alt+Tab、通知領域アイコン、起動時、<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd>。ScnLauncher 自身のダイアログを閉じたときは再生されません。</li>
+<li><strong>行</strong> の不透明度は 10&nbsp;% から 100&nbsp;% です。これより低くはできません。完全に透明な行は、編集モードを開く右クリックを受け取れないためです。保存またはインポートされた 10&nbsp;% 未満の値は 10&nbsp;% に引き上げられます。新しい設定ファイルは 50&nbsp;% で始まります。</li>
+<li>編集モードの削除ボタンは、空いた場所やリンク先がない項目も削除します。パスのない項目は設定の読み込み時に削除されます。</li>
+</ul>
+<h2>コマンド ライン (3.4)</h2>
+<ul>
+<li><code>ScnLauncher.Cli.exe</code>（<code>ScnLauncher.exe</code> と同じ場所にインストール）は、スクリプトから設定ファイルを読み取り・変更します: <code>list</code>、<code>add-app</code>、<code>remove-app</code>、<code>add-row</code>、<code>remove-row</code>、<code>use-set</code>、<code>launch</code>。オプションは <code>ScnLauncher.Cli.exe --help</code> または <code>ScnLauncher.Cli.exe &lt;コマンド&gt; --help</code> で確認できます（コマンド ラインのヘルプは英語です）。</li>
+<li><code>ScnLauncher.exe</code> と同じ <code>--config &lt;ファイル&gt;</code> オプションを同じ規則で使います。指定しない場合は <code>%AppData%\ScnLauncher\settings.json</code> です。<code>--json</code> は結果を JSON で出力し、<code>--dry-run</code> は書き込まずに変更内容を表示し、<code>--quiet</code> は警告を表示しません。</li>
+<li>行は ID、名前、位置（<code>#1</code> が最初の行）で、アプリは名前またはパスで指定します。名前が複数の項目に一致する場合は何も変更せず、候補を一覧表示します（<code>--row</code> を追加して選びます）。</li>
+<li>安全対策: アプリを含む行の <code>remove-row</code> には <code>--confirm</code> が必要です。アイコンが 1 つもないファイルは書き込みません。最初の変更の前にファイルのコピーを <code>&lt;ファイル&gt;.bak</code> として残します。ファイルは 1 回の操作で置き換えます。読み込めないファイルは上書きしません。</li>
+<li><strong>実行中の ScnLauncher ウィンドウはコマンド ラインでの変更を認識せず</strong>、次の保存で上書きします。先にウィンドウを閉じるか、ウィンドウが使っていないファイルに <code>--config</code> を使ってください。</li>
+<li>終了コード: 0 正常、1 エラーまたは起動失敗、2 使用法エラー、3 見つからない、4 拒否、6 設定ファイルが無効または書き込み不可、7 名前があいまい、130 キャンセル。</li>
+</ul>
+<h2>スクリーンショット</h2>
+<figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="通常モード" style="max-width:100%;height:auto"><figcaption>通常モード</figcaption></figure>
+<figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="編集モード" style="max-width:100%;height:auto"><figcaption>編集モード</figcaption></figure>
+<footer>最終更新: 2026-12-01</footer>
+</body></html>

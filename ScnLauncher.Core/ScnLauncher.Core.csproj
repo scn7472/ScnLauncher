@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- UI-free code shared by ScnLauncher.exe (WPF) and ScnLauncher.Cli.exe (3.4): settings DTOs and store, the config option, start logic. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>ScnLauncher</RootNamespace>
+    <AssemblyName>ScnLauncher.Core</AssemblyName>
+    <Title>ScnLauncher shared settings and launch logic</Title>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- MIT, build-time only: builds net48 without a targeting pack (CI / non-Windows). -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ScnLauncher" />
+    <InternalsVisibleTo Include="ScnLauncher.Cli" />
+    <InternalsVisibleTo Include="ScnLauncher.Tests" />
+  </ItemGroup>
+
+</Project>

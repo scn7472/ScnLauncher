@@ -1,0 +1,206 @@
+# ScnLauncher — changelog
+
+Developer changelog (newest first). The user-facing summary shown by the installer is `Setup/history.txt`. ScnLauncher started as a refactored copy of an older personal project, CactusLauncher.
+
+## 3.5.0.0 — first public release, Russian UI, help in 11 languages, GitHub Pages
+
+- **Russian UI:** new `Properties/Resources.ru.resx` (all strings). `UiLanguage` now translates `ru` (Windows display language or `--lang ru`); it no longer falls back to English.
+- **Translations completed:** the 16 strings added since 3.2 (Visible, Update/Save as new profile, Discard, unsaved changes, row colours, single click, export, error messages) are now translated in de, es, it, pt, nl, pl, ja and zh, so every language has every string.
+- **Help in 11 languages:** new `help.ru.html`; de, es, it, pt, nl, pl, ja and zh now have the full content of EN/FR (sections 3.2 to 3.4, translated screenshot captions). The credit line links to every other language with UPPERCASE labels (`EN • FR • …`); footer "Last updated: 2026-12-01". The `--config` example uses `%USERPROFILE%\Documents\launcher.json`.
+- **GitHub Pages:** `docs/` is an exact copy of `ScnLauncher/Help` (pages and images) plus `docs/index.html` (redirects to `help.en.html`) and `docs/.nojekyll`. Test `HelpFileTests.Docs_folder_is_an_exact_copy_of_Help_for_GitHub_Pages` keeps them in sync.
+- **Installer:** Russian setup language; `OutputDir` is `Setup\output` (relative, ignored by git; override with `ISCC /O"<folder>"`); `Setup/history.txt` rewritten as a user-facing history.
+- **Copy scripts:** `copy-debug-to-run-folder.bat` / `copy-release-to-run-folder.bat` take the destination folder as their first argument or from the `SCNLAUNCHER_RUN_DIR` environment variable (no built-in path).
+- **First-start row opacity 50 %** (unchanged since 3.4.1.0, now confirmed and documented): a missing or unreadable settings file gives `SettingsStore.NewFile()` = 50 %; existing files keep their value (minimum 10 %). Help EN/FR now state it (the 9 other languages already did); test also covers the unreadable-file fallback.
+- **Repo:** the raw icon sources `CactusIcon.pdn`, `CactusIcon256.pdn`, `CactusIconV2.pdn`, `CactusIconV2.bmp` and `CactusIconV2.jpg` were removed from the root.
+- Tests: `LanguageTests` (ru translated), `HelpFileTests` (ru page, uppercase labels, one page per language, docs copy).
+
+
+## 3.4.2.1 — `&bull;` after the help credit line
+
+- Every help file (10 languages): the credit line now reads "Developed by S. CROCHON with Grok &bull; de &bull; es ..." (a `&bull;` between the credit and the first language link, same line). New test `HelpFileTests` checks the credit, the bullet, the links, the "Last updated" footer and that no image is embedded.
+
+## 3.4.2.0 — UI language from Windows, `--lang`
+
+- No in-app language picker (there was none; no setting is added). New `UiLanguage` (Core): the window follows the Windows display language (`CurrentUICulture`, parent chain) when ScnLauncher has a translation (en, fr, de, it, es, pt, zh, ja, nl, pl), otherwise English.
+- `ScnLauncher.exe --lang <code>` / `--lang=<code>` (once, option and code case-insensitive, `_` accepted for `-`): en, fr, de, it, es, pt, zh-Hans, ja, ru plus the shipped extras nl, pl, zh. `ru` is accepted but has no translation (English). An unknown code starts in English with a warning (stderr when started from a console, otherwise a warning box). Usage line: `ScnLauncher.exe [--config <file>] [--lang <code>]`.
+- `ScnLauncher.Cli.exe` stays English and has no `--lang` (usage error); its root help says so. Help EN/FR: "Language (3.4.2)" item.
+- Tests: `LanguageTests` (new) + CLI help/usage checks.
+## 3.4.1.0 — help links and images, 50 % first-run rows, "Flash on focus", brighter row-drop line
+
+- **Help (all 10 languages):** the `dev-by` line under the title is translated and followed, on the same line, by links to the other languages' help files (ISO codes, alphabetical, `&bull;`). Footer = translated "Last updated: 2026-11-30" (ISO date, not a culture format). Images moved to `Help\images\`: `app-icon.png` (extracted from the former base64 data URI, same file for every language; no `data:image` left), `help-normal-mode.png` and `help-edit-mode.png` (`git mv`, same files, no new screenshots). The csproj `Help\**\*.png` content item and the `.iss` `recursesubdirs` already copy and install the subfolder.
+- **Row opacity of a new settings file = 50 %:** `AppSettings.DefaultRowBackgroundOpacity = 50`, applied only by `SettingsStore.NewFile()` (used by `Load`, `TryLoadStrict` and `TryLoadReadOnly` when the file does not exist, so the GUI first run, a new `--config` file and a CLI-created file all start at 50). Not in `SetDefaults`/`OnDeserializing`: a stored file without the field (or 0, or under 10) is still raised to 10 by `Normalize`; stored values 10-100 are kept.
+- **`LabelRaiseEffect`** = "Flash on focus" in the 10 resx (FR « Flash à l'activation », DE, ES, IT, JA, NL, PL, PT, ZH). Combo items and the Ctrl+Alt+Space hotkey unchanged.
+- **Row-drag insertion line** uses the icon-gap look: shared resources `InsertMarkerBrush` (`#EEFFFFFF`) and `InsertMarkerThickness` (4 DIP) in `ShellWindow.xaml`, used by the icon gap (unchanged look) and both row insertion rectangles (were 3 px in the accent colour). `ShellViewModel.InsertLineBrush` removed. Drop logic unchanged.
+- Test: `CoreTests.New_settings_file_starts_at_50_percent_row_opacity_existing_files_keep_their_value`.
+
+## 3.4.0.0 — command line
+
+- **Projects:** new `ScnLauncher.Core` (net48 library: `Models/Dtos.cs`, `Models/AppKind.cs`, `Services/SettingsStore.cs`, `Services/AppLauncher.cs`, `Services/StartupOptions.cs` moved with `git mv`, namespaces unchanged; new `Services/SettingsEditor.cs`), new `ScnLauncher.Cli` (net48 console exe, System.CommandLine 3.0.0, MIT), first test project `tests/ScnLauncher.Tests` (net48, xUnit). Root `Directory.Build.props` holds Version/AssemblyVersion/FileVersion 3.4.0.0 and the owner fields for all projects.
+- **One `--config` implementation:** `StartupOptions.TryParse` (GUI, contract and messages unchanged) and the new `StartupOptions.TryExtract` (CLI: removes `--config` and returns the remaining arguments) share `TryAccept`. In the CLI `--config` is also declared on the root command for `--help` only. GUI usage error gets the hint line `StartupOptions.CliHint` ("For commands (list, add-app, …), use ScnLauncher.Cli.exe."); exit codes 2/3 unchanged (LC-5).
+- **Commands:** `list` (`--rows`/`--apps`/`--sets`), `add-app`, `remove-app`, `add-row`, `remove-row` (`--confirm` when the row has apps; removes its id from every set's `HiddenRowIds`), `use-set` (`All` = built-in = `ActiveProfile` null), `launch` (`AppLauncher.StartInfo` = the GUI's click path; returns once started; JSON `fileName`, `pid` when known). References: row = GUID, name or "Row n" label (case-insensitive), `#n`; app = name pass then path pass, optional `--row`; ambiguity = exit 7 with candidates, never a guess.
+- **Writes:** `SettingsStore.TryLoadReadOnly` (missing file = defaults, nothing created; invalid = exit 6, never overwritten); before the first write `<file>.bak` is (re)written; `SettingsStore.WriteAtomic` = temp file + `File.Replace` (or `File.Move` for a new file). A save that would leave no icons is refused (exit 4). Warning on stderr when the GUI is running and no `--config` was given.
+- **GUI save** goes through the same atomic write.
+- **JSON:** hand-written invariant writer (no System.Text.Json on net48), UTF-8 without BOM, `schemaVersion` 1, errors `{ "error": { "code", "message", "candidates"? } }`.
+- **Installer:** `ScnLauncher.Cli.exe`, `.exe.config`, `ScnLauncher.Core.dll`, `System.CommandLine.dll` and its `System.*` dependencies installed in `{app}`.
+- **Help** EN/FR "Command line (3.4)"; other help languages unchanged (EN/FR rule).
+
+## 3.3.1.3 — row opacity minimum 10 %
+
+- **Row opacity minimum 10 %:** `AppSettings.MinRowBackgroundOpacity = 10`. Row slider `Minimum="10"`; `ShellViewModel.RowBackgroundOpacity` setter and `FromSettings` clamp to 10-100; `SettingsStore.Normalize` raises any value below 10 (or missing/NaN) to 10 for every file loaded (default settings, `--config`, import). Upper bound unchanged. Reason: in the layered (AllowsTransparency) window a 0 % row is fully transparent, so it is not hit-testable and the right-click that opens Edit mode never reached it. Help EN/FR updated; no new screenshots.
+
+## 3.3.1.2 — export visible rows only, new help screenshots
+
+- **Export config, visible rows only:** `App.SnapshotForExport` now calls `ConfigExport.KeepOnlyRows(settings, ids of rows with IsShown)`. Hidden rows are dropped from `Groups`; only the active user set is kept, with an empty `HiddenRowIds`; a built-in active set (All) exports no user set. Opening the file shows the same rows in normal and edit mode.
+- **Help screenshots:** `help-normal-mode.png` and `help-edit-mode.png` retaken from `test.json` (3 rows), shared by all help languages.
+
+## 3.3.1.1 — export shortcut name, culture rule
+
+- **Export shortcut name:** `ConfigExport.ShortcutBaseName(file)` = file name without extension and `ShortcutPathFor(file, folder)` = `UniqueShortcutPath(folder, base)`, so `MyConfig.json` → `MyConfig.lnk`, then `MyConfig (2).lnk`, `MyConfig (3).lnk`… The 3.3.1.0 code already produced this name; the helper makes it explicit and testable.
+- **Culture audit (rule: UI = CurrentCulture, storage/JSON/CLI = InvariantCulture, tests set their culture):**
+  - Fixed: opacity labels used binding `StringFormat` (WPF formats with the element `Language`, en-US by default, not the user's culture) → `BackgroundOpacityText` / `RowBackgroundOpacityText` formatted with `CultureInfo.CurrentCulture`.
+  - Fixed: `ColorText.Format` (`#RRGGBB`, stored) → `ToString("X2", CultureInfo.InvariantCulture)`.
+  - Fixed: `StartsWith("::")` in `AppKinds.Resolve` and `AppItemViewModel.FromShell` was culture-sensitive → `StringComparison.Ordinal`.
+  - OK as is: settings JSON (`DataContractJsonSerializer`, invariant by design), colour parsing (`NumberStyles.HexNumber` + `InvariantCulture`), `--config` parsing (ordinal), UI `string.Format` of localized messages (CurrentCulture, string/int arguments only), `Guid`/`Version`/enum `ToString`.
+
+## 3.3.1.0 — empty slot fix, raise effect on activation, transparent rows, desktop shortcut, owner
+
+- **Empty slot fix (root cause):** the "empty entry" was the drop-position gap (`AppItemViewModel.Gap()`), not a saved entry: the real settings.json has no empty entry, and gaps are filtered out by `GroupViewModel.ToDto`. `ShowGap` inserts it on `DragOver`; it was removed only on drop, at the end of an internal icon drag, or when the gap moved. An Explorer drag that left a row without dropping (moved off the row, dropped on a non-drop area, or Esc) left it in place, and `RemoveAppCommand` ignored gaps. Now: row `DragLeave` clears the gap and the row insertion line after 250 ms unless a new `DragOver` arrived; any mouse press clears a leftover gap; the trash button clears a gap. `SettingsStore.Normalize` drops entries with a blank `Path` on load; missing-target entries are kept and the trash button deletes them (as before).
+- **Raise effect on every activation:** `WM_ACTIVATE` (active/click-active) plays the effect unless the window losing activation belongs to this process (own dialogs). `PlayRaiseEffect` is shared with the hotkey path and ignores calls within 600 ms, so Ctrl+Alt+Space plays it once. The taskbar `FlashWindowEx` stays on the hotkey/tray path only.
+- **Wording:** `LabelAskRestoreDesktopIcons` = "Ask to show desktop icons again when closing" / « Demander à réafficher les icônes du bureau à la fermeture »; same `AskRestoreDesktopIcons` key and behaviour (3.2.1 `Window_Closing` order unchanged).
+- **Export config:** `.lnk` on `Environment.SpecialFolder.Desktop` (`ConfigExport.ShortcutFolder`, falls back to the JSON folder), unique name via `ConfigExport.UniqueShortcutPath` (` (2)`, ` (3)`…). JSON location unchanged.
+- **Rows:** `RowChrome` background is `Transparent` (was `#99282828`, hover `#BB333333`); hover is a light `#1FFFFFFF`. Opacity 0 = fully transparent; above 0 = `RowTint`.
+- **Owner:** `Copyright (c) 2026 Stéphane CROCHON` in `LICENSE`, csproj `Authors`/`Company`/`Copyright` = `Stéphane CROCHON`, installer `MyAppPublisher`. Every help page shows "Developed by S. CROCHON with Grok" in small text under the title.
+- Help: 3.3.1 section (EN/FR); no help page ever mentioned Enter to launch, so nothing to remove.
+
+## 3.3.0.0 — --config, export config, single-click launch
+
+- **`--config <file>`:** `StartupOptions.TryParse(args, out options, out error)` (isolated, so a later version can swap in System.CommandLine) accepts `--config PATH` and `--config=PATH` (case-insensitive) and resolves relative paths against the current directory. A missing value, a repeated `--config`, a value starting with `--` or any unknown argument → usage line `Usage: ScnLauncher.exe [--config <file>]` on the console (`ConsoleOutput`: redirected stderr, else the parent console via `AttachConsole`), else a message box; exit code 2, no UI.
+- **`SettingsStore(path)`:** `ActivePath` is per process (`DefaultPath` when no `--config`). `TryLoadStrict` for `--config`: valid file → loaded; invalid/unreadable file → error message, exit code 3, file untouched; missing file → defaults, parent folder created at startup (error + exit 3 if impossible), file created on the first successful save. `Save` keeps the "no icons, no write" safety. The default path keeps the silent fallback. No single-instance lock (unchanged).
+- **Export config** (settings row): `SaveFileDialog` (JSON filter, folder of the active config, name = active set or `settings.json`), writes `App.SnapshotForExport()` (visibility draft included, via `WriteTo(s, includeDraft: true)`) with the same JSON format, then `ConfigExport.CreateShortcut` creates `<same base name>.lnk` in the same folder (target = `ScnLauncher.exe`, arguments `--config "<full path>"`, working directory = exe folder, icon = exe). Shortcut failure is reported and the JSON is kept. The running process does not switch files.
+- **Single-click launch:** `AppSettings.LaunchOnSingleClick` (bool, default false, `EmitDefaultValue = false`) + check box "Launch with a single click" / « Lancer avec un simple clic ». Single-click mode: first click launches in normal mode, no icon drag in normal mode, the second click of a double-click does nothing. Double-click mode: unchanged. Edit mode: clicks never launch (fix). Explorer drops work in every mode.
+- New UI strings in English and French only.
+
+## 3.2.1.0 — exit question Yes/No/Cancel, row-drag insertion line
+
+- **Exit question Yes / No / Cancel:** `MsgRestoreDesktopIcons` now uses `MessageBoxButton.YesNoCancel` (owner = the launcher window). Yes = show desktop icons then exit; No = exit, icons stay hidden; Cancel = `e.Cancel = true`, the app keeps running.
+- **Fix `Window_Closing`:** the question is asked FIRST, before any teardown. Previously the raise hotkey was unregistered and `Persist` ran before the question, so a Cancel would have left the app without Ctrl+Alt+Space. Now only a non-Cancel answer persists, unregisters the hotkey, restores icons on Yes and lets the window close.
+- **Row-drag insertion line:** dragging a row grip in Edit mode shows a 3-px line in the Windows accent colour before the row under the mouse (upper half) or after it (lower half; after the last row too). Cleared on drop, `DragLeave` and when the drag ends or is cancelled. `MoveGroup` is replaced by `MoveGroupTo(row, index)` which inserts at that index (`ObservableCollection.Move`).
+
+## 3.2.0.0 — visibility draft, profile buttons, background colours
+
+- **Visible check boxes:** a `Visible` check box beside each row name (Edit mode only) replaces the settings-row check list. The check boxes are a draft: unchecked rows are dimmed (0.45) and `HiddenRowIds` change only with **Update profile** (disabled for *All* or when nothing changed) or **Save as new profile** (name dialog, trimmed empty names rejected, duplicates get ` (2)`, ` (3)`…, case-insensitive, *All* included). **New** is replaced by these buttons; Rename and Delete stay.
+- **Unsaved changes prompt:** leaving Edit mode or switching the set (combo or tray) with a dirty draft asks *Discard* / *Cancel* (`DiscardDialog`). Discard reverts to the saved set; Cancel keeps the set and the draft. `Persist` writes saved sets only, never the draft.
+- **Colours:** window background colour (normal mode only; Edit mode keeps `#55202020` + white border) and row background colour + **row opacity** slider (both modes, drawn between the row chrome and the icons). Standard Windows colour dialog, RGB only. New optional fields `BackgroundColor`, `RowBackgroundColor` (`#RRGGBB`, default `#202020`) and `RowBackgroundOpacity` (default 0), all `EmitDefaultValue = false`.
+- **Wording:** `LabelAskRestoreDesktopIcons` = "Restore desktop icons when closing" / « Réafficher les icônes du bureau à la fermeture » (still ask-on-exit).
+- **Help:** `Help/help-normal-mode.png` and `Help/help-edit-mode.png` shown in all help pages (captions in French for `help.fr.html`, English elsewhere); new 3.2 section in `help.en.html` and `help.fr.html`.
+
+## 3.1.0.2 — MIT license and owner fields
+
+- Added an MIT license (`LICENSE` at the solution root, shown by the installer): Copyright (c) 2026 Stéphane CROCHON + Grok.
+- Owner fields set to `Stéphane CROCHON + Grok`: assembly `Authors`, `Company` and `Copyright`; installer `AppPublisher`, `AppCopyright`, `VersionInfoCompany` and `VersionInfoCopyright`.
+- No functional change (tray icon and everything else unchanged).
+
+## 3.1.0.1 — new application icon and installer change history
+
+- Replaced the application icon with `CactusIconV2` (sources at the solution root: `.ico`, `.png`, `.bmp`, `.jpg`, `.pdn`). `ScnLauncher.ico` — used by the exe, the window, the tray icon (taken from the exe) and the installer (`SetupIconFile`) — was updated from that `.ico`.
+- The help pages (all 10 languages) now show the icon next to the title, embedded as a PNG data URI, so no extra file is needed.
+- The installer shows a change-history page before the destination folder (`InfoBeforeFile`), generated from this file as `Setup\history.txt`.
+
+## 3.1.0.0 — visible-row selector and tray icon
+
+Visible-row selector only (full per-icon profiles are out of scope). All new fields are optional; 3.0 and 2.x files load unchanged.
+
+- **Row ids:** `GroupDto.Id` (GUID string), generated on load when missing and saved from then on.
+- **Named sets:** `AppSettings.Profiles` = list of `{Name, HiddenRowIds}` and `AppSettings.ActiveProfile` (name). Sets store the HIDDEN row ids, so rows added later are visible in every set. Built-in "All" set (localized, not stored) shows every row and cannot be renamed, deleted or edited. Hidden ids of deleted rows are dropped on save.
+- **Settings row:** set combo + New / Rename / Delete buttons (name dialog, duplicate names get a " (2)" suffix, delete asks for confirmation) and a check list of row names (checked = visible; uses the row name or "Row n").
+- **Normal mode** shows only the rows of the active set; **Edit mode** shows all rows, with hidden ones dimmed, so they stay editable.
+- **Tray icon (new):** the app had no notification-area icon, so one was added to switch sets from the tray (WinForms `NotifyIcon`, part of .NET Framework, no extra DLL): Show ScnLauncher (also double-click, with the 3.0 raise effect), the list of sets (checked = active), Help, Exit. No hotkeys for sets (user decision).
+- 12 new UI strings localized in the 10 languages; help files (10 languages) gained a "Visible rows and tray icon (3.1)" section.
+## 3.0.0.0 — settings row, raise effect, desktop icons, folders and shell items, row names
+
+All new settings fields are optional: 2.x files load unchanged (missing values = previous behaviour), and new files stay readable.
+
+- **Raise effect:** when `Ctrl+Alt+Space` brings the window to the front, a ~600 ms effect plays in the Windows accent colour: border pulse (default, 2 pulses), background flash, or off. If the window could not take the focus, the taskbar button also flashes (`FlashWindowEx`). Setting `AppSettings.RaiseEffect` = `Pulse` / `Flash` / `Off`. No always-on outline was added.
+- **Settings row:** a row under the edit bar, visible only in Edit mode; the normal compact look is unchanged.
+- **Background opacity:** slider 0-100 % (step 5) for the window background in normal mode; icons and labels stay opaque. `AppSettings.BackgroundOpacity`, default 0 = previous fully transparent look.
+- **Icon alignment:** left / center / right buttons, applied to every row. `AppSettings.Alignment`, default Left.
+- **Desktop icons:** "Show desktop icons" check box toggles Windows desktop icons (`WM_COMMAND 0x7402` to `SHELLDLL_DefView`, state read from the `SysListView32` visibility; the window is found again on every call, so it survives an Explorer restart). Not restored on exit; optional "Ask on exit" (`AppSettings.AskRestoreDesktopIcons`) asks whether to show them again when they are hidden. The check box state is Windows state and is not saved.
+- **Folders and shell items:** folders can be dropped (opened with Explorer, folder icon). Virtual items such as Recycle Bin or This PC are read from the "Shell IDList Array" drop format and stored as `shell:::{CLSID}`; launched with `explorer.exe`, icon from the PIDL. `AppDto.Kind` (`Folder` / `Shell`, omitted for files) is optional and inferred from the path when absent.
+- **Drop effect:** drops from Explorer or the desktop now report Copy (or Link) instead of Move, so the source is never moved; only a reference is stored.
+- **Row names:** in Edit mode a text box above each row edits `GroupDto.Name` (Enter or focus loss commits, Esc cancels; placeholder "Row n" when empty). New rows start with an empty name.
+- 15 new UI strings localized in the 10 languages; help files (10 languages) gained a "Edit-mode settings (3.0)" section.
+## 2.2.0.0 — .NET Framework 4.8 (no runtime download)
+
+- Target framework `net9.0-windows` → `net48` (built into Windows 10 1903+ and every Windows 11), `LangVersion` latest, `ImplicitUsings` disabled (all files already had explicit usings).
+- `SettingsStore` now uses `DataContractJsonSerializer` (built in, no extra DLL) instead of System.Text.Json. DTOs carry `[DataContract]`/`[DataMember]`; defaults are set in `[OnDeserializing]` because the serializer does not run constructors. Missing members are normalized (no null lists or strings).
+- Settings compatibility verified with a 2.0.1.3 `settings.json` and with a legacy file containing a `Windows` array and a `Store` field (migrated as before: first window's position, all windows' rows appended). Unknown fields are still ignored. The legacy array is read into an internal member and never written back. Note: property names are matched case-sensitively (2.0.x always wrote PascalCase names).
+- `AppLauncher` and `HelpService` already set `UseShellExecute = true` explicitly (default differs between .NET and .NET Framework): unchanged.
+- Installer: source folder `bin\Release\net48`; the .NET 9 Desktop Runtime check and download prompt were removed. A light check for .NET Framework 4.8 (registry `Release` ≥ 528040) only shows a message on very old Windows 10.
+- Batch copy scripts and READMEs point to `net48`.
+## UI localization and 2.0.1.3
+
+All user-visible UI strings are now in resource files, so the interface follows the Windows UI language (English fallback).
+
+- Moved hardcoded tooltips and labels out of `ShellWindow.xaml`: Add row, Exit Edit mode, Delete row, Drag to reorder row, and the edit-bar version format (`EDIT · v{0}`).
+- The grip-hit test in `ShellWindow.xaml.cs` now compares against `Resources.TooltipDragReorderRow` instead of the English literal. Launch errors use a localized message-box title (`MsgErrorTitle`).
+- Existing keys (`LabelEditMode`, `MenuHelp`, `MenuExit`) are unchanged in meaning. New satellite `.resx` files: `de`, `es`, `it`, `pt`, `nl`, `pl`, `ja`, `zh` (`zh` is the parent culture, so `zh-CN` and `zh-TW` fall back to it). French remains in `Resources.fr.resx`.
+- `Resources` stays `public` (`PublicResXFileCodeGenerator`). Version bumped to 2.0.1.3.
+
+
+## Single window (follow-up)
+
+The app now has exactly one launcher window.
+
+- Removed `AddWindowCommand`, the "New window" edit-bar button, `RequestAddWindow`, `App.OpenWindow` as a multi-window API, and the `_windows` list.
+- The former "Close this window" command is now `ExitCommand` (localized tooltip `MenuExit`: Exit / Quitter). It closes the window and shuts the application down. **Alt+F4** and the taskbar close still work, as before.
+- Removed window ids (`Id` on the view-model and on the old window DTO) and `WindowDto` as a persisted type.
+- `AppSettings` now holds `Left`, `Top`, `LeftRatio`, `TopRatio`, `Groups`, `ScreenWidth`, and `ScreenHeight` directly. Saves no longer write a `Windows` array.
+- **Backward compatibility:** on load, if the JSON still has a `Windows` array, the first window supplies the position, and the groups of every window are appended in order so no shortcut is lost. The next save writes the new flat format. Unknown fields such as a legacy `Store` property are still ignored. A `LegacyWindowDto` exists only inside `SettingsStore` for this migration.
+- Help files (all 10 languages) and both README copies no longer describe multiple windows.
+- `Resources` stays `public` (`PublicResXFileCodeGenerator`) so XAML `{x:Static}` bindings keep working.
+
+
+## Origin — refactored copy of CactusLauncher
+
+The original CactusLauncher project was not modified.
+
+## Renames
+
+- Solution / project: `CactusLauncher` → `ScnLauncher` (paths `ScnLauncher.sln` and `ScnLauncher\ScnLauncher.csproj`).
+- Namespaces, `x:Class`, resource manager name (`ScnLauncher.Properties.Resources`), window title, and assembly name: all `ScnLauncher`.
+- Settings folder: `%AppData%\ScnLauncher\settings.json`.
+- Application icon: `Cactus.ico` → `ScnLauncher.ico` (project and csproj references updated). Paint.NET sources `CactusIcon.pdn` and `CactusIcon256.pdn` were kept at the solution root with their original names.
+- In-memory drag-and-drop format names: `CactusApp` / `CactusRow` → `ScnLauncherApp` / `ScnLauncherRow`.
+- Batch scripts now point at `ScnLauncher\bin\{Debug|Release}\net9.0-windows` (relative to the solution folder) and copy to a portable run folder. The echo line no longer refers to the undefined `%CFG%` / `%SRC%` variables.
+- Solution and project GUIDs were kept.
+
+The dumped sources already used `namespace ScnLauncher.*` in most `.cs` files while usings, XAML, the resource manager, and the `.sln` project path still said `CactusLauncher`. Those references are now consistent.
+
+## Removed features and code
+
+- User / shared (machine) settings switch was removed entirely:
+  - `StoreKind` enum and the `Store` property on `AppSettings`
+  - `%ProgramData%` / admin write path, `SettingsStore.SwitchTo`, `LoadFrom`, `PathFor`, `Current`, and the unused `StoreSwitchResult` enum
+  - `SwitchStoreCommand`, `RequestSwitchStore`, `App.SwitchStore`, and the edit-bar button ("User / machine settings")
+  - Resource strings: `MsgSettingsAlreadyExistAt`, `MsgSettingsAlreadyExists`, `MsgSettingsNoWritePermission`, `MsgSwitchedTo`, `MsgSwitchSettings`, `MsgSwitchSettingsLocation`
+- Unused Visual Studio application-settings files: `Properties/Settings.settings` and `Properties/Settings.Designer.cs` (and their csproj entries). Nothing referenced `Settings.Default`.
+- Unused usings, including several leftover ones in `ShellViewModel` (`System.Diagnostics.Metrics`, `System.Runtime.Intrinsics.X86`, `System.Security.Policy`, `System.Threading`, `System.Windows.Media.Media3D`, and an unused `Views` import) and unused `System.Configuration` / `System.Data` usings in `App.xaml.cs`.
+- Settings-related `using Lang = ...` aliases that only served the removed store-switch UI.
+
+JSON loading still uses `System.Text.Json` with `PropertyNameCaseInsensitive = true`. Unknown properties are ignored by default, so older `settings.json` files that still contain a `Store` field load normally.
+
+Existing CactusLauncher settings under `%AppData%\CactusLauncher` or `%ProgramData%\CactusLauncher` are **not** copied automatically. Copy `settings.json` into `%AppData%\ScnLauncher` if you want to keep a previous layout.
+
+## Additions
+
+- `Help\help.{lang}.html` for: `fr`, `en`, `de`, `es`, `it`, `pt`, `nl`, `pl`, `ja`, `zh`. Copied to the output directory (`CopyToOutputDirectory` = `PreserveNewest`).
+- Help describes only features present in the code: adding and launching shortcuts, arranging rows and windows, where settings are stored, and keyboard/mouse tips (`Ctrl+Alt+Space`, double-click, right-click to edit, drag-and-drop, F1).
+- **F1** (always) and a Help button in the edit bar open the help file matching `CultureInfo.CurrentUICulture.TwoLetterISOLanguageName`, falling back to English. There was no existing context menu (right-click on a row enters Edit mode); Help was added as F1 plus the edit-bar button.
+- Localized menu/tooltip label `MenuHelp` in `Resources.resx` (Help) and `Resources.fr.resx` (Aide), plus `Resources.Designer.cs`.
+- The existing `LabelEditMode` resource is now bound in the edit bar (so the French UI shows "Mode éditeur" instead of the hardcoded English "Edit Mode").
+- `Services/HelpService.cs` opens the HTML file with the default browser.
+
+## What was left unchanged
+
+- Version `2.0.1.2`, target `net9.0-windows`, MVVM structure, launch/icon/shortcut behavior, auto-save rules, and the screen-size TODO in `ShellViewModel`.
+- DTO fields `LeftRatio`, `TopRatio`, `ScreenWidth`, and `ScreenHeight` (used by that planned placement logic, not wired yet).

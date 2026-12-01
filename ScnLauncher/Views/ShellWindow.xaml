@@ -1,0 +1,249 @@
+<Window x:Class="ScnLauncher.Views.ShellWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:props="clr-namespace:ScnLauncher.Properties"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        Title="ScnLauncher"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="True"
+        MinWidth="200" MinHeight="80"
+        SizeToContent="WidthAndHeight"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown"
+        PreviewMouseDown="Window_PreviewMouseDown"
+        MouseMove="Window_MouseMove"
+        MouseLeftButtonUp="Window_MouseUp"
+        Loaded="Window_Loaded"
+        Closing="Window_Closing"
+        LocationChanged="Window_Moved">
+
+    <Window.InputBindings>
+        <KeyBinding Key="F1" Command="{Binding OpenHelpCommand}"/>
+    </Window.InputBindings>
+
+    <Window.Resources>
+        <!-- Drop marker shared by the icon gap and the row insertion line (3.4.1): near-white, 4 DIP. -->
+        <SolidColorBrush x:Key="InsertMarkerBrush" Color="#EEFFFFFF"/>
+        <sys:Double x:Key="InsertMarkerThickness">4</sys:Double>
+        <Style x:Key="SetLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+        </Style>
+        <Style x:Key="SetCheck" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,14,0"/>
+        </Style>
+        <Style x:Key="AlignBtn" TargetType="RadioButton" BasedOn="{StaticResource {x:Type ToggleButton}}">
+            <Setter Property="Width" Value="26"/>
+            <Setter Property="Height" Value="22"/>
+            <Setter Property="Margin" Value="0,0,2,0"/>
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style x:Key="TextBtn" TargetType="Button">
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="Margin" Value="3,0"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#55FFFFFF"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="Swatch" TargetType="Button">
+            <Setter Property="Width" Value="22"/>
+            <Setter Property="Height" Value="18"/>
+            <Setter Property="Margin" Value="0,0,12,0"/>
+            <Setter Property="BorderBrush" Value="White"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="3"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <DataTemplate x:Key="IconTile">
+            <Border Style="{StaticResource IconChrome}"
+                    Width="{Binding TileWidth}" Height="68" Margin="3,3,1,3"
+                    AllowDrop="True" Drop="Icon_Drop" DragOver="Group_DragOver"
+                    Tag="{Binding}" ToolTip="{Binding Name}"
+                    PreviewMouseLeftButtonDown="App_PreviewMouseDown"
+                    MouseMove="App_MouseMove">
+                <Grid>
+                    <Rectangle Width="{StaticResource InsertMarkerThickness}" RadiusX="1" Fill="{StaticResource InsertMarkerBrush}"
+                               Visibility="{Binding IsGap, Converter={StaticResource BoolVis}}"/>
+                    <StackPanel VerticalAlignment="Center"
+                                Visibility="{Binding IsGap, Converter={StaticResource InverseBoolVis}}">
+                        <Grid Width="40" Height="40" HorizontalAlignment="Center">
+                            <Image Source="{Binding Icon}" Width="40" Height="40"
+                                   RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <Grid Visibility="{Binding IsMissing, Converter={StaticResource BoolVis}}">
+                                <Ellipse Fill="#CCAA2020" Stroke="#EEFF6666" StrokeThickness="2"/>
+                                <TextBlock Text="!" Foreground="White" FontWeight="Bold"
+                                           FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Grid>
+                        <TextBlock Text="{Binding Name}" Foreground="White" FontSize="10"
+                                   TextAlignment="Center" TextTrimming="CharacterEllipsis"
+                                   Width="72" Margin="0,3,0,0"/>
+                    </StackPanel>
+                    <Button Content="&#xE74D;" Width="16" Height="16"
+                            HorizontalAlignment="Right" VerticalAlignment="Top"
+                            FontFamily="Segoe MDL2 Assets" FontSize="10"
+                            Background="#AA000000" Foreground="White" BorderThickness="0"
+                            Command="{Binding DataContext.RemoveAppCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                            CommandParameter="{Binding}"
+                            Visibility="{Binding DataContext.EditVisibility, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Border x:Name="Chrome" CornerRadius="6" Background="Transparent">
+        <Grid>
+            <DockPanel Margin="10">
+                <Border x:Name="EditBar" DockPanel.Dock="Top" Margin="0,0,0,8" Padding="8,6"
+                        CornerRadius="8" Background="#CC1E3A5F"
+                        Visibility="{Binding EditVisibility}">
+                    <DockPanel>
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                            <Button Style="{StaticResource Tiny}" Content="&#xE710;" Command="{Binding AddGroupCommand}" ToolTip="{x:Static props:Resources.TooltipAddRow}" Margin="8,0,0,0"/>
+                            <Button Style="{StaticResource Tiny}" Content="&#xE897;" Command="{Binding OpenHelpCommand}" ToolTip="{x:Static props:Resources.MenuHelp}" Margin="8,0,0,0"/>
+                            <Button Style="{StaticResource Tiny}" Content="&#xE65F;" Command="{Binding ExitEditCommand}" ToolTip="{x:Static props:Resources.TooltipExitEditMode}"/>
+                            <Button Style="{StaticResource Tiny}" Content="&#xE7E8;" Command="{Binding ExitCommand}" ToolTip="{x:Static props:Resources.MenuExit}" Margin="8,0,0,0"/>
+                        </StackPanel>
+                        <TextBlock VerticalAlignment="Center" Foreground="White" FontSize="11" Text="{Binding Version, StringFormat={x:Static props:Resources.LabelEditVersionFormat}}" Margin="8,0,8,0"/>
+                        <TextBlock VerticalAlignment="Center" Foreground="White" FontSize="11" Text="{x:Static props:Resources.LabelEditMode}"/>
+                    </DockPanel>
+                </Border>
+
+                <Border x:Name="SettingsRow" DockPanel.Dock="Top" Margin="0,0,0,8" Padding="8,6"
+                        CornerRadius="8" Background="#CC2A2A2A"
+                        Visibility="{Binding EditVisibility}">
+                    <StackPanel>
+                        <WrapPanel>
+                            <TextBlock Style="{StaticResource SetLabel}" Text="{x:Static props:Resources.LabelOpacity}"/>
+                            <Slider Width="110" Minimum="0" Maximum="100" VerticalAlignment="Center"
+                                    IsSnapToTickEnabled="True" TickFrequency="5"
+                                    Value="{Binding BackgroundOpacity}"/>
+                            <TextBlock Style="{StaticResource SetLabel}" Width="38" Margin="4,0,4,0"
+                                       Text="{Binding BackgroundOpacityText}"/>
+                            <Button Style="{StaticResource Swatch}" Background="{Binding BackgroundSwatch}"
+                                    ToolTip="{x:Static props:Resources.TooltipWindowColor}" Click="WindowColor_Click"/>
+                            <TextBlock Style="{StaticResource SetLabel}" Text="{x:Static props:Resources.LabelRowBackground}"/>
+                            <Slider Width="110" Minimum="10" Maximum="100" VerticalAlignment="Center"
+                                    IsSnapToTickEnabled="True" TickFrequency="5"
+                                    Value="{Binding RowBackgroundOpacity}"/>
+                            <TextBlock Style="{StaticResource SetLabel}" Width="38" Margin="4,0,4,0"
+                                       Text="{Binding RowBackgroundOpacityText}"/>
+                            <Button Style="{StaticResource Swatch}" Background="{Binding RowBackgroundSwatch}"
+                                    ToolTip="{x:Static props:Resources.TooltipRowColor}" Click="RowColor_Click"/>
+                            <TextBlock Style="{StaticResource SetLabel}" Text="{x:Static props:Resources.LabelAlignment}"/>
+                            <RadioButton Style="{StaticResource AlignBtn}" GroupName="Align" Content="&#xE8E4;" IsChecked="{Binding AlignLeft}" ToolTip="{x:Static props:Resources.TooltipAlignLeft}"/>
+                            <RadioButton Style="{StaticResource AlignBtn}" GroupName="Align" Content="&#xE8E3;" IsChecked="{Binding AlignCenter}" ToolTip="{x:Static props:Resources.TooltipAlignCenter}"/>
+                            <RadioButton Style="{StaticResource AlignBtn}" GroupName="Align" Content="&#xE8E2;" IsChecked="{Binding AlignRight}" ToolTip="{x:Static props:Resources.TooltipAlignRight}" Margin="0,0,12,0"/>
+                            <TextBlock Style="{StaticResource SetLabel}" Text="{x:Static props:Resources.LabelRaiseEffect}"/>
+                            <ComboBox Width="130" VerticalAlignment="Center" FontSize="11"
+                                      ItemsSource="{Binding RaiseEffectNames}" SelectedIndex="{Binding RaiseEffectIndex}"/>
+                        </WrapPanel>
+                        <WrapPanel Margin="0,6,0,0">
+                            <CheckBox Style="{StaticResource SetCheck}" Content="{x:Static props:Resources.LabelShowDesktopIcons}" IsChecked="{Binding DesktopIconsVisible}"/>
+                            <CheckBox Style="{StaticResource SetCheck}" Content="{x:Static props:Resources.LabelAskRestoreDesktopIcons}" IsChecked="{Binding AskRestoreDesktopIcons}"/>
+                            <CheckBox Style="{StaticResource SetCheck}" Content="{x:Static props:Resources.LabelLaunchSingleClick}" IsChecked="{Binding LaunchOnSingleClick}"/>
+                            <Button Style="{StaticResource TextBtn}" Content="{x:Static props:Resources.ButtonExportConfig}" Click="ExportConfig_Click"/>
+                        </WrapPanel>
+                        <WrapPanel Margin="0,6,0,0">
+                            <TextBlock Style="{StaticResource SetLabel}" Text="{x:Static props:Resources.LabelVisibleRows}"/>
+                            <ComboBox Width="140" VerticalAlignment="Center" FontSize="11"
+                                      ItemsSource="{Binding Profiles}" DisplayMemberPath="Name"
+                                      SelectedItem="{Binding SelectedProfile}"/>
+                            <Button Style="{StaticResource Tiny}" Content="&#xE8AC;" Command="{Binding RenameProfileCommand}" ToolTip="{x:Static props:Resources.TooltipRenameSet}" IsEnabled="{Binding IsProfileEditable}"/>
+                            <Button Style="{StaticResource Tiny}" Content="&#xE74D;" Command="{Binding DeleteProfileCommand}" ToolTip="{x:Static props:Resources.TooltipDeleteSet}" IsEnabled="{Binding IsProfileEditable}" Margin="3,0,12,0"/>
+                            <Button Style="{StaticResource TextBtn}" Content="{x:Static props:Resources.ButtonUpdateProfile}" Command="{Binding UpdateProfileCommand}" IsEnabled="{Binding CanUpdateProfile}"/>
+                            <Button Style="{StaticResource TextBtn}" Content="{x:Static props:Resources.ButtonSaveAsNewProfile}" Command="{Binding SaveAsNewProfileCommand}"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <ItemsControl x:Name="GroupsHost" ItemsSource="{Binding Groups}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Visibility="{Binding RowVisibility}" Opacity="{Binding RowOpacity}">
+                            <Rectangle Height="{StaticResource InsertMarkerThickness}" Margin="0,-5,0,1" RadiusX="1" RadiusY="1" IsHitTestVisible="False"
+                                       Fill="{StaticResource InsertMarkerBrush}"
+                                       Visibility="{Binding InsertBeforeVisibility}"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="4,0,0,3"
+                                        Visibility="{Binding DataContext.EditVisibility, RelativeSource={RelativeSource AncestorType=Window}}">
+                            <Grid>
+                                <TextBox Width="170" FontSize="11" Padding="2,1"
+                                         Background="#66000000" Foreground="White" CaretBrush="White" BorderBrush="#55FFFFFF"
+                                         Text="{Binding Name, UpdateSourceTrigger=Explicit}"
+                                         ToolTip="{x:Static props:Resources.TooltipRowName}"
+                                         KeyDown="RowName_KeyDown" LostKeyboardFocus="RowName_LostFocus"/>
+                                <TextBlock Text="{Binding Placeholder}" IsHitTestVisible="False" FontSize="11"
+                                           Foreground="#88FFFFFF" Margin="5,2,0,0"
+                                           Visibility="{Binding PlaceholderVisibility}"/>
+                            </Grid>
+                            <CheckBox Style="{StaticResource SetCheck}" Margin="8,0,0,0"
+                                      Content="{x:Static props:Resources.LabelRowVisible}" IsChecked="{Binding IsShown}"/>
+                            </StackPanel>
+                            <Border Style="{StaticResource RowChrome}"
+                                    Margin="0,0,0,8" Padding="8,10" MinHeight="56"
+                                    AllowDrop="True" Drop="Group_Drop" DragOver="Group_DragOver" DragLeave="Group_DragLeave"
+                                    MouseRightButtonUp="Group_RightClick" Tag="{Binding}">
+                                <Grid>
+                                <Border CornerRadius="8" Margin="-8,-10" IsHitTestVisible="False"
+                                        Background="{Binding DataContext.RowTint, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Right" VerticalAlignment="Top">
+                                        <Button Style="{StaticResource Tiny}" Content="&#xE74D;"
+                                                Command="{Binding DataContext.RemoveGroupCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                CommandParameter="{Binding}" ToolTip="{x:Static props:Resources.TooltipDeleteRow}"
+                                                Visibility="{Binding DataContext.EditVisibility, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                        <TextBlock Text="&#xE700;" Style="{StaticResource Glyph}" Margin="3,6,3,0"
+                                                   Cursor="SizeAll" ToolTip="{x:Static props:Resources.TooltipDragReorderRow}"
+                                                   PreviewMouseLeftButtonDown="RowGrip_Down" MouseMove="RowGrip_Move"
+                                                   Tag="{Binding}"
+                                                   Visibility="{Binding DataContext.EditVisibility, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                    </StackPanel>
+                                    <ItemsControl ItemsSource="{Binding Apps}" ItemTemplate="{StaticResource IconTile}"
+                                                  HorizontalAlignment="{Binding DataContext.HorizontalAlign, RelativeSource={RelativeSource AncestorType=Window}}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                    </ItemsControl>
+                                </DockPanel>
+                                </Grid>
+                            </Border>
+                            <Rectangle Height="{StaticResource InsertMarkerThickness}" Margin="0,-6,0,2" RadiusX="1" RadiusY="1" IsHitTestVisible="False"
+                                       Fill="{StaticResource InsertMarkerBrush}"
+                                       Visibility="{Binding InsertAfterVisibility}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </DockPanel>
+
+            <Border x:Name="FlashFill" CornerRadius="6" Opacity="0" IsHitTestVisible="False"/>
+            <Border x:Name="PulseBorder" CornerRadius="6" BorderThickness="3" Opacity="0" IsHitTestVisible="False"/>
+
+            <Rectangle Width="8" HorizontalAlignment="Left" Fill="#0000" Cursor="SizeWE" PreviewMouseLeftButtonDown="Resize_Down" Tag="L" Visibility="{Binding EditVisibility}"/>
+            <Rectangle Width="8" HorizontalAlignment="Right" Fill="#0000" Cursor="SizeWE" PreviewMouseLeftButtonDown="Resize_Down" Tag="R" Visibility="{Binding EditVisibility}"/>
+            <Rectangle Height="8" VerticalAlignment="Top" Fill="#0000" Cursor="SizeNS" PreviewMouseLeftButtonDown="Resize_Down" Tag="T" Visibility="{Binding EditVisibility}"/>
+            <Rectangle Height="8" VerticalAlignment="Bottom" Fill="#0000" Cursor="SizeNS" PreviewMouseLeftButtonDown="Resize_Down" Tag="B" Visibility="{Binding EditVisibility}"/>
+            <Rectangle Width="14" Height="14" HorizontalAlignment="Right" VerticalAlignment="Bottom" Fill="#88FFFFFF" Cursor="SizeNWSE" PreviewMouseLeftButtonDown="Resize_Down" Tag="BR" Visibility="{Binding EditVisibility}"/>
+        </Grid>
+    </Border>
+</Window>
