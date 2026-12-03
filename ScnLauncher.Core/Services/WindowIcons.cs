@@ -38,7 +38,10 @@ namespace ScnLauncher.Services
         /// <summary>Folder next to ScnLauncher.exe that holds the bundled icons.</summary>
         public const string FolderName = "Icons";
 
-        /// <summary>The Standard icon (same artwork as the exe icon); stored as no <c>WindowIcon</c> field.</summary>
+        /// <summary>
+        /// The Standard icon (same artwork as the exe icon). Since 3.6.0.1 it is stored like the other icons
+        /// (<c>"WindowIcon": "Cactus_Standard.ico"</c>); no <c>WindowIcon</c> still means the embedded exe icon.
+        /// </summary>
         public const string StandardFile = "Cactus_Standard.ico";
 
         /// <summary>Largest icon file accepted (2 MB).</summary>
@@ -130,12 +133,16 @@ namespace ScnLauncher.Services
             return list;
         }
 
-        /// <summary>Value to store in <c>WindowIcon</c> for a picked bundled file: Standard (or nothing) = null.</summary>
-        public static string? ToSettingsValue(string? file)
+        /// <summary>
+        /// Value to store in <c>WindowIcon</c> for a picked bundled file (3.6.0.1): the bundled file name with
+        /// its table spelling, Standard included (<see cref="StandardFile"/>); nothing picked = Standard.
+        /// </summary>
+        public static string ToSettingsValue(string? file)
         {
-            if (string.IsNullOrWhiteSpace(file)) return null;
+            if (string.IsNullOrWhiteSpace(file)) return StandardFile;
             var name = file!.Trim();
-            return string.Equals(name, StandardFile, StringComparison.OrdinalIgnoreCase) ? null : name;
+            var hit = Table.FirstOrDefault(kv => string.Equals(kv.Key, name, StringComparison.OrdinalIgnoreCase));
+            return hit.Key ?? name;
         }
 
         /// <summary>

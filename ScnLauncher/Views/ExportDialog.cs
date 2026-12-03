@@ -12,7 +12,7 @@ namespace ScnLauncher.Views
     /// <summary>Choices made in the Export config window (3.6).</summary>
     public sealed class ExportChoice
     {
-        internal ExportChoice(string path, string? iconFile, bool removeRows)
+        internal ExportChoice(string path, string iconFile, bool removeRows)
         {
             Path = path;
             IconFile = iconFile;
@@ -22,8 +22,8 @@ namespace ScnLauncher.Views
         /// <summary>Full path of the JSON file to write.</summary>
         public string Path { get; }
 
-        /// <summary>Bundled icon file name (for example <c>Cactus_Blue.ico</c>), or null for Standard (exe icon).</summary>
-        public string? IconFile { get; }
+        /// <summary>Bundled icon file name (for example <c>Cactus_Blue.ico</c>); Standard = <c>Cactus_Standard.ico</c> (3.6.0.1).</summary>
+        public string IconFile { get; }
 
         /// <summary>Remove the visible rows from the current configuration after a successful export.</summary>
         public bool RemoveRows { get; }

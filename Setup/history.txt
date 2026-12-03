@@ -4,6 +4,11 @@
 ScnLauncher is a small desktop launcher for Windows: a compact, borderless window with your shortcuts arranged in rows.
 Settings are stored per user in %AppData%\ScnLauncher\settings.json and are kept when you uninstall or upgrade.
 
+3.6.0.1 - Standard icon
+-----------------------
+
+- Exporting with the Standard icon now saves it in the new file like the other colours, so its shortcut, window, taskbar button and notification-area icon all use the bundled Standard cactus icon. Older settings files without an icon still use the ScnLauncher icon.
+
 3.6.0.0 - export window, launcher icons, own taskbar button
 -----------------------------------------------------------
 

@@ -108,10 +108,12 @@ namespace ScnLauncher.Tests
         [Fact]
         public void Settings_value_shortcut_location_and_picker_default()
         {
-            Assert.Null(WindowIcons.ToSettingsValue(null));
-            Assert.Null(WindowIcons.ToSettingsValue(WindowIcons.StandardFile));
-            Assert.Null(WindowIcons.ToSettingsValue("cactus_standard.ico"));
+            // 3.6.0.1: Standard is stored like the other icons.
+            Assert.Equal("Cactus_Standard.ico", WindowIcons.ToSettingsValue(null));
+            Assert.Equal("Cactus_Standard.ico", WindowIcons.ToSettingsValue(WindowIcons.StandardFile));
+            Assert.Equal("Cactus_Standard.ico", WindowIcons.ToSettingsValue(" cactus_standard.ICO "));
             Assert.Equal("Cactus_Gold.ico", WindowIcons.ToSettingsValue("Cactus_Gold.ico"));
+            Assert.Equal("Cactus_Gold.ico", WindowIcons.ToSettingsValue("CACTUS_GOLD.ICO"));
 
             Assert.Equal(@"C:\App\ScnLauncher.exe,0", WindowIcons.ShortcutIconLocation(@"C:\App\ScnLauncher.exe", null));
             Assert.Equal(@"C:\App\Icons\Cactus_Red.ico,0", WindowIcons.ShortcutIconLocation(@"C:\App\ScnLauncher.exe", @"C:\App\Icons\Cactus_Red.ico"));
@@ -121,6 +123,33 @@ namespace ScnLauncher.Tests
             Assert.Equal("Cactus_Red.ico", WindowIcons.BundledFileFor(red, _exeDir));
             Assert.Equal(WindowIcons.StandardFile, WindowIcons.BundledFileFor(own, _exeDir));
             Assert.Equal(WindowIcons.StandardFile, WindowIcons.BundledFileFor(null, _exeDir));
+        }
+
+        [Fact]
+        public void Standard_is_stored_and_resolves_to_its_bundled_file_with_exe_icon_fallback()
+        {
+            // 3.6.0.1 (D150): picking Standard writes "Cactus_Standard.ico" and uses Icons\Cactus_Standard.ico.
+            var value = WindowIcons.ToSettingsValue(WindowIcons.StandardFile);
+            var s = SettingsStore.NewFile();
+            s.WindowIcon = value;
+            var json = SettingsStore.ToJson(s);
+            Assert.Contains("\"WindowIcon\":\"Cactus_Standard.ico\"", json.Replace(" ", ""));
+            var loaded = SettingsStore.Parse(json).WindowIcon;
+
+            Assert.Null(WindowIcons.Resolve(loaded, _exeDir)); // file missing: exe icon
+            var std = Icon(@"Icons\Cactus_Standard.ico");
+            var resolved = WindowIcons.Resolve(loaded, _exeDir);
+            Assert.Equal(std, resolved);
+            Assert.Equal(std + ",0", WindowIcons.ShortcutIconLocation(@"C:\App\ScnLauncher.exe", resolved));
+            Assert.Equal(WindowIcons.StandardFile, WindowIcons.BundledFileFor(resolved, _exeDir)); // picker default
+
+            // Older configs: no / empty WindowIcon = embedded exe icon, picker defaults to Standard.
+            foreach (var old in new string?[] { null, "", "  " })
+            {
+                Assert.Null(WindowIcons.Resolve(old, _exeDir));
+                Assert.Equal(WindowIcons.StandardFile, WindowIcons.BundledFileFor(WindowIcons.Resolve(old, _exeDir), _exeDir));
+                Assert.Equal(@"C:\App\ScnLauncher.exe,0", WindowIcons.ShortcutIconLocation(@"C:\App\ScnLauncher.exe", WindowIcons.Resolve(old, _exeDir)));
+            }
         }
 
         // ---- AppUserModelIds ----

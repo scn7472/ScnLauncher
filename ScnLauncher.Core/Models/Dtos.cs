@@ -102,8 +102,8 @@ namespace ScnLauncher.Models
 
         /// <summary>
         /// Icon of this configuration (3.6): a file name inside the <c>Icons\</c> folder next to the exe
-        /// (for example <c>Cactus_Blue.ico</c>), or a full local path to an <c>.ico</c>. Null = the exe icon
-        /// (Standard). Resolved by <see cref="ScnLauncher.Services.WindowIcons.Resolve"/>; never a network path.
+        /// (for example <c>Cactus_Blue.ico</c>), or a full local path to an <c>.ico</c>. Exports write the picked icon, Standard included
+        /// (<c>Cactus_Standard.ico</c>, 3.6.0.1). Null, or a missing/invalid file = the embedded exe icon. Resolved by <see cref="ScnLauncher.Services.WindowIcons.Resolve"/>; never a network path.
         /// </summary>
         [DataMember(Order = 17, EmitDefaultValue = false)] public string? WindowIcon { get; set; }
 
