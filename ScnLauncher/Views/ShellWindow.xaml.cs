@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -31,13 +32,19 @@ namespace ScnLauncher.Views
         const int HkRaise = 0xC001;
         const uint ModCtrlAlt = 0x0003;
         const uint VkSpace = 0x20;
-        const string DragApp = "ScnLauncherApp";
-        const string DragRow = "ScnLauncherRow";
+        // 3.6.1: drag formats carry UTF-8 bytes only (never a .NET object), so another ScnLauncher
+        // process can read them and nothing has to be serialized by the source during a drop.
+        const string DragApp = AppDragPayload.Format;
+        const string DragRow = AppDragPayload.RowFormat;
 
         readonly ShellViewModel _vm;
         Point _start;
         AppItemViewModel? _dragApp;
         GroupViewModel? _dragRow;
+        bool _appDragActive;      // this window started the icon drag now in progress (3.6.1)
+        bool _rowDragActive;      // this window started the row drag now in progress (3.6.1)
+        bool _localDropDone;      // the icon was dropped in this window (moved here, nothing to remove)
+        readonly DropMarkerTracker _marker = new DropMarkerTracker();
         bool _resizing;
         string _resizeDir = "";
         Point _resizeOrigin;
@@ -54,6 +61,9 @@ namespace ScnLauncher.Views
             vm.RequestName = (title, initial) => InputDialog.Ask(this, title, Lang.LabelSetName, initial);
             vm.RequestDiscard = () => DiscardDialog.Ask(this);
             vm.RequestConfirm = msg => MessageBox.Show(this, msg, Title, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+            // 3.6.1: a drop-position marker never survives a deactivation or a plain mouse move.
+            Deactivated += (_, __) => { if (_marker.Deactivated()) ClearMarkers(); };
+            PreviewMouseMove += (_, __) => { if (_marker.MouseMove(_appDragActive || _rowDragActive)) ClearMarkers(); };
             vm.PropertyChanged += (_, ev) =>
             {
                 if (ev.PropertyName == nameof(ShellViewModel.IsEditMode)
@@ -263,8 +273,9 @@ namespace ScnLauncher.Views
         {
             if (!(System.Windows.Application.Current is App app)) return;
             var exeDir = Path.GetDirectoryName(ConfigExport.ExePath) ?? AppDomain.CurrentDomain.BaseDirectory;
+            var firstVisible = _vm.Groups.FirstOrDefault(g => g.IsShown);
             var choice = ExportDialog.Show(this, app.ActiveConfigPath, _vm.IsProfileEditable ? _vm.SelectedProfile.Name : null,
-                exeDir, app.ActiveIconPath, _vm.CanRemoveVisibleRows);
+                firstVisible?.Name, exeDir, app.ActiveIconPath, _vm.CanRemoveVisibleRows);
             if (choice == null) return;
 
             var file = choice.Path;
@@ -306,6 +317,23 @@ namespace ScnLauncher.Views
                     MessageBox.Show(this, string.Format(Lang.MsgExportFailedFormat, app.ActiveConfigPath, ex.Message), Title, MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
+            }
+            if (choice.Start)
+            {
+                // 3.6.1: "Start the new configuration": same exe, --config on the new file, not waited for.
+                try
+                {
+                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(ConfigExport.ExePath, ExportRules.LaunchArguments(file))
+                    {
+                        UseShellExecute = false,
+                        WorkingDirectory = exeDir
+                    })?.Dispose();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(this, string.Format(Lang.MsgStartNewConfigFailedFormat, file, ex.Message), Lang.MsgErrorTitle, MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                return;
             }
             MessageBox.Show(this, string.Format(Lang.MsgExportDoneFormat, file, lnk), Title, MessageBoxButton.OK, MessageBoxImage.Information);
         }
@@ -430,11 +458,31 @@ namespace ScnLauncher.Views
             if (!_vm.IsEditMode && _vm.LaunchOnSingleClick) { _dragApp = null; return; }
             var p = e.GetPosition(this);
             if (Math.Abs(p.X - _start.X) < 8 && Math.Abs(p.Y - _start.Y) < 8) return;
+            var app = _dragApp;
             var data = new DataObject();
-            data.SetData(DragApp, _dragApp);
-            DragDrop.DoDragDrop((DependencyObject)sender, data, DragDropEffects.Move);
-            _vm.ClearGaps();
-            _dragApp = null;
+            data.SetData(DragApp, new MemoryStream(AppDragPayload.ToUtf8(app.ToDto(), AppDragPayload.ProcessInstance)), false);
+            var result = DragDropEffects.None;
+            _appDragActive = true;
+            _localDropDone = false;
+            try
+            {
+                // Move inside this window; Move (default) or Copy (Ctrl) into another ScnLauncher window.
+                result = DragDrop.DoDragDrop((DependencyObject)sender, data, DragDropEffects.Move | DragDropEffects.Copy);
+            }
+            catch (Exception)
+            {
+                result = DragDropEffects.None; // a failed drag never removes anything
+            }
+            finally
+            {
+                _appDragActive = false;
+                _dragApp = null;
+                if (_marker.DragSourceEnded()) ClearMarkers();
+            }
+            // 3.6.1: another ScnLauncher window confirmed a Move: remove the icon here (once, if still present).
+            if (result == DragDropEffects.Move && !_localDropDone)
+                _vm.RemoveApp(app);
+            _localDropDone = false;
         }
 
         void RowGrip_Down(object sender, MouseButtonEventArgs e)
@@ -451,10 +499,41 @@ namespace ScnLauncher.Views
             var p = e.GetPosition(this);
             if (Math.Abs(p.X - _start.X) < 6 && Math.Abs(p.Y - _start.Y) < 6) return;
             var data = new DataObject();
-            data.SetData(DragRow, _dragRow);
-            DragDrop.DoDragDrop((DependencyObject)sender, data, DragDropEffects.Move);
+            data.SetData(DragRow, new MemoryStream(AppDragPayload.RowMarker(AppDragPayload.ProcessInstance)), false);
+            _rowDragActive = true;
+            try
+            {
+                DragDrop.DoDragDrop((DependencyObject)sender, data, DragDropEffects.Move);
+            }
+            catch (Exception)
+            {
+                // nothing to undo: a row only moves when it is dropped in its own window
+            }
+            finally
+            {
+                _rowDragActive = false;
+                _dragRow = null;
+                if (_marker.DragSourceEnded()) ClearMarkers();
+            }
+        }
+
+        /// <summary>3.6.1: hides the icon gap and the row insertion line.</summary>
+        void ClearMarkers()
+        {
+            _vm.ClearGaps();
             _vm.ClearRowInsert();
-            _dragRow = null;
+        }
+
+        /// <summary>True when an icon drag from this window is over it (in-window move).</summary>
+        bool IsLocalAppDrag(DragEventArgs e) => _appDragActive && _dragApp != null && e.Data.GetDataPresent(DragApp);
+
+        /// <summary>Effect of an icon dragged from another ScnLauncher window: Copy with Ctrl, else Move.</summary>
+        static DragDropEffects ForeignAppEffect(DragEventArgs e)
+        {
+            bool ctrl = (e.KeyStates & DragDropKeyStates.ControlKey) != 0;
+            if (ctrl && (e.AllowedEffects & DragDropEffects.Copy) != 0) return DragDropEffects.Copy;
+            if ((e.AllowedEffects & DragDropEffects.Move) != 0) return DragDropEffects.Move;
+            return (e.AllowedEffects & DragDropEffects.Copy) != 0 ? DragDropEffects.Copy : DragDropEffects.None;
         }
 
         static bool IsExternal(DragEventArgs e) =>
@@ -471,18 +550,20 @@ namespace ScnLauncher.Views
 
         void Group_DragOver(object sender, DragEventArgs e)
         {
-            _dragOverSeq++;
+            _marker.DragOver();
             if (e.Data.GetDataPresent(DragRow))
             {
                 RowDragOver((DependencyObject)sender, e);
                 return;
             }
-            bool external = !e.Data.GetDataPresent(DragApp) && !e.Data.GetDataPresent(DragRow) && IsExternal(e);
-            bool ok = external
-                      || e.Data.GetDataPresent(DragApp)
-                      || (_vm.IsEditMode && e.Data.GetDataPresent(DragRow));
-            e.Effects = !ok ? DragDropEffects.None : external ? ExternalEffect(e) : DragDropEffects.Move;
-            if (e.Data.GetDataPresent(DragApp) || external)
+            bool appDrag = e.Data.GetDataPresent(DragApp);
+            bool local = appDrag && IsLocalAppDrag(e);
+            bool external = !appDrag && IsExternal(e);
+            e.Effects = local ? DragDropEffects.Move
+                      : appDrag ? ForeignAppEffect(e)
+                      : external ? ExternalEffect(e)
+                      : DragDropEffects.None;
+            if (e.Effects != DragDropEffects.None)
             {
                 var fe = (FrameworkElement)sender;
                 var overApp = fe.Tag as AppItemViewModel;
@@ -497,6 +578,7 @@ namespace ScnLauncher.Views
                     }
                     else idx = _vm.GapIndex(g);
                     _vm.ShowGap(g, idx);
+                    _marker.Shown();
                 }
             }
             e.Handled = true;
@@ -507,7 +589,8 @@ namespace ScnLauncher.Views
         {
             e.Handled = true;
             var row = FindTagElement<GroupViewModel>(sender);
-            if (!_vm.IsEditMode || row == null || !(row.Tag is GroupViewModel g))
+            // 3.6.1: rows only move inside their own window (a row from another window is refused).
+            if (!_vm.IsEditMode || !_rowDragActive || _dragRow == null || row == null || !(row.Tag is GroupViewModel g))
             {
                 e.Effects = DragDropEffects.None;
                 _vm.ClearRowInsert();
@@ -517,9 +600,9 @@ namespace ScnLauncher.Views
             int idx = _vm.Groups.IndexOf(g);
             if (e.GetPosition(row).Y > row.ActualHeight / 2) idx++;
             _vm.ShowRowInsert(idx);
+            _marker.Shown();
         }
 
-        int _dragOverSeq;
         System.Windows.Threading.DispatcherTimer? _dragLeaveTimer;
 
         /// <summary>
@@ -530,18 +613,14 @@ namespace ScnLauncher.Views
         /// </summary>
         void Group_DragLeave(object sender, DragEventArgs e)
         {
-            int seq = _dragOverSeq;
+            int seq = _marker.DragLeave();
             if (_dragLeaveTimer == null)
             {
                 _dragLeaveTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
                 _dragLeaveTimer.Tick += (_, __) =>
                 {
                     _dragLeaveTimer!.Stop();
-                    if (_dragOverSeq == (int)_dragLeaveTimer.Tag!)
-                    {
-                        _vm.ClearGaps();
-                        _vm.ClearRowInsert();
-                    }
+                    if (_marker.LeaveElapsed((int)_dragLeaveTimer.Tag!)) ClearMarkers();
                 };
             }
             _dragLeaveTimer.Stop();
@@ -550,7 +629,7 @@ namespace ScnLauncher.Views
         }
 
         /// <summary>3.3.1: no drag is in progress on a mouse press, so a leftover gap is removed.</summary>
-        void Window_PreviewMouseDown(object sender, MouseButtonEventArgs e) => _vm.ClearGaps();
+        void Window_PreviewMouseDown(object sender, MouseButtonEventArgs e) => ClearMarkers();
 
         static FrameworkElement? FindTagElement<T>(DependencyObject? d) where T : class
         {
@@ -565,36 +644,78 @@ namespace ScnLauncher.Views
         void Group_Drop(object sender, DragEventArgs e)
         {
             var g = ((FrameworkElement)sender).Tag as GroupViewModel;
-            if (g != null) Place(g, null, e);
-            e.Handled = true;
+            SafePlace(g, e);
         }
 
         void Icon_Drop(object sender, DragEventArgs e)
         {
             var over = ((FrameworkElement)sender).Tag as AppItemViewModel;
-            var g = _vm.HostOf(over);
-            if (g != null) Place(g, over, e);
-            e.Handled = true;
+            SafePlace(_vm.HostOf(over), e);
         }
 
-        void Place(GroupViewModel target, AppItemViewModel? before, DragEventArgs e)
+        /// <summary>
+        /// 3.6.1: a drop never throws (foreign or broken data is refused) and always clears the
+        /// drop-position markers, whatever happened.
+        /// </summary>
+        void SafePlace(GroupViewModel? target, DragEventArgs e)
+        {
+            e.Handled = true;
+            try
+            {
+                if (target != null) Place(target, e);
+                else e.Effects = DragDropEffects.None;
+            }
+            catch (Exception)
+            {
+                e.Effects = DragDropEffects.None;
+            }
+            finally
+            {
+                if (_marker.Drop()) ClearMarkers();
+            }
+        }
+
+        void Place(GroupViewModel target, DragEventArgs e)
         {
             if (e.Data.GetDataPresent(DragRow))
             {
-                if (_vm.IsEditMode && e.Data.GetData(DragRow) is GroupViewModel row)
+                var row = _dragRow;
+                if (_vm.IsEditMode && _rowDragActive && row != null && AppDragPayload.IsOwnRowMarker(e.Data.GetData(DragRow)))
                 {
                     int at = _vm.RowInsertIndex >= 0 ? _vm.RowInsertIndex : _vm.Groups.IndexOf(target);
                     _vm.ClearRowInsert();
                     _vm.MoveGroupTo(row, at);
+                    e.Effects = DragDropEffects.Move;
                 }
-                _vm.ClearRowInsert();
-                _vm.ClearGaps();
+                else e.Effects = DragDropEffects.None;
                 return;
             }
 
             int i = _vm.GapIndex(target);
 
-            if (!e.Data.GetDataPresent(DragApp) && IsExternal(e))
+            if (e.Data.GetDataPresent(DragApp))
+            {
+                if (IsLocalAppDrag(e))
+                {
+                    // In-window move: the dragged object itself, nothing to read from the data.
+                    _localDropDone = true;
+                    _vm.PlaceApp(target, _dragApp!, i);
+                    e.Effects = DragDropEffects.Move;
+                    return;
+                }
+                var effect = ForeignAppEffect(e);
+                if (effect != DragDropEffects.None
+                    && AppDragPayload.TryRead(e.Data.GetData(DragApp), out var payload)
+                    && !payload.IsFromThisProcess)
+                {
+                    _vm.PlaceDto(target, payload.App!, i);
+                    e.Effects = effect; // Move: the source window removes its icon; Copy: it keeps it
+                }
+                else e.Effects = DragDropEffects.None;
+                return;
+            }
+
+            if (IsExternal(e))
             {
                 e.Effects = ExternalEffect(e);
                 if (e.Data.GetDataPresent(DataFormats.FileDrop) && e.Data.GetData(DataFormats.FileDrop) is string[] files && files.Length > 0)
@@ -607,8 +728,7 @@ namespace ScnLauncher.Views
                 }
                 return;
             }
-            if (e.Data.GetData(DragApp) is AppItemViewModel moving)
-                _vm.PlaceApp(target, moving, i);
+            e.Effects = DragDropEffects.None;
         }
         void RowName_KeyDown(object sender, KeyEventArgs e)
         {

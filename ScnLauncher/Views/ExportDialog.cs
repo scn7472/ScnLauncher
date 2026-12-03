@@ -12,12 +12,16 @@ namespace ScnLauncher.Views
     /// <summary>Choices made in the Export config window (3.6).</summary>
     public sealed class ExportChoice
     {
-        internal ExportChoice(string path, string iconFile, bool removeRows)
+        internal ExportChoice(string path, string iconFile, bool removeRows, bool start)
         {
             Path = path;
             IconFile = iconFile;
             RemoveRows = removeRows;
+            Start = start;
         }
+
+        /// <summary>3.6.1: "Start the new configuration" was clicked: start it once the export succeeded.</summary>
+        public bool Start { get; }
 
         /// <summary>Full path of the JSON file to write.</summary>
         public string Path { get; }
@@ -46,18 +50,19 @@ namespace ScnLauncher.Views
         /// <summary>Shows the window; returns the choices, or null when cancelled.</summary>
         /// <param name="owner">Owner window (centered on it).</param>
         /// <param name="activeConfigPath">Settings file used by this process (refused as target).</param>
-        /// <param name="setName">Active user set name, or null (default file name).</param>
+        /// <param name="setName">Active user set name, or null (default file name when no row name is usable).</param>
+        /// <param name="firstVisibleRowName">3.6.1: name of the first visible row, proposed as the file name.</param>
         /// <param name="exeDir">Folder of ScnLauncher.exe (bundled icons).</param>
         /// <param name="currentIconPath">Resolved icon of the running config, or null (selects Standard).</param>
         /// <param name="canRemoveRows">False when every row is visible: the check box is disabled.</param>
-        public static ExportChoice? Show(Window owner, string activeConfigPath, string? setName, string exeDir, string? currentIconPath, bool canRemoveRows)
+        public static ExportChoice? Show(Window owner, string activeConfigPath, string? setName, string? firstVisibleRowName, string exeDir, string? currentIconPath, bool canRemoveRows)
         {
             // File
             string folder = "";
             try { folder = Path.GetDirectoryName(activeConfigPath) ?? ""; } catch (Exception) { folder = ""; }
             if (string.IsNullOrEmpty(folder) || !Directory.Exists(folder))
                 folder = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-            var initial = ExportRules.FreeFilePath(folder, ConfigExport.DefaultFileName(setName));
+            var initial = ExportRules.SuggestedExportPath(folder, firstVisibleRowName, ConfigExport.DefaultFileName(setName));
 
             var fileBox = new TextBox { Text = initial, MinWidth = 340, Margin = new Thickness(0, 0, 6, 8), VerticalContentAlignment = VerticalAlignment.Center };
             var browse = new Button { Content = "...", MinWidth = 32, Margin = new Thickness(0, 0, 0, 8), ToolTip = Lang.ButtonExportConfig };
@@ -105,9 +110,11 @@ namespace ScnLauncher.Views
                 };
             }
 
+            var start = new Button { Content = Lang.ButtonStartNewConfig, MinWidth = 80, Padding = new Thickness(8, 1, 8, 1), Margin = new Thickness(0, 0, 8, 0) };
             var ok = new Button { Content = Lang.ButtonOK, IsDefault = true, MinWidth = 80, Margin = new Thickness(0, 0, 8, 0) };
             var cancel = new Button { Content = Lang.ButtonCancel, IsCancel = true, MinWidth = 80 };
             var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 8, 0, 0) };
+            buttons.Children.Add(start);
             buttons.Children.Add(ok);
             buttons.Children.Add(cancel);
 
@@ -162,7 +169,8 @@ namespace ScnLauncher.Views
             };
 
             string? resultPath = null;
-            ok.Click += (_, __) =>
+            bool startAfter = false;
+            void Accept(bool startIt)
             {
                 if (!ExportRules.TryNormalizePath(fileBox.Text, out var full) || Directory.Exists(full))
                 {
@@ -185,13 +193,16 @@ namespace ScnLauncher.Views
                         MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
                     return;
                 resultPath = full;
+                startAfter = startIt;
                 w.DialogResult = true;
-            };
+            }
+            ok.Click += (_, __) => Accept(false);
+            start.Click += (_, __) => Accept(true);
             w.Loaded += (_, __) => { fileBox.Focus(); fileBox.SelectAll(); };
 
             if (w.ShowDialog() != true || resultPath == null) return null;
             var picked = (combo.SelectedItem as ComboBoxItem)?.Tag as IconItem;
-            return new ExportChoice(resultPath, WindowIcons.ToSettingsValue(picked?.Entry.File), canRemoveRows && remove.IsChecked == true);
+            return new ExportChoice(resultPath, WindowIcons.ToSettingsValue(picked?.Entry.File), canRemoveRows && remove.IsChecked == true, startAfter);
         }
 
         static void Place(Grid grid, UIElement e, int row, int col, int span = 1)

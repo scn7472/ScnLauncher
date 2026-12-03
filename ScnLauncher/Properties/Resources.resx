@@ -347,4 +347,11 @@ ScnLauncher will close.</value>
   <data name="IconNameSlate" xml:space="preserve">
     <value>Slate</value>
   </data>
+  <data name="ButtonStartNewConfig" xml:space="preserve">
+    <value>Start the new configuration</value>
+  </data>
+  <data name="MsgStartNewConfigFailedFormat" xml:space="preserve">
+    <value>The new configuration could not be started: {0}
+{1}</value>
+  </data>
 </root>

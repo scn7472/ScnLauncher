@@ -347,4 +347,11 @@ ScnLauncher будет закрыт.</value>
   <data name="IconNameSlate" xml:space="preserve">
     <value>Сланцевый</value>
   </data>
+  <data name="ButtonStartNewConfig" xml:space="preserve">
+    <value>Запустить новую конфигурацию</value>
+  </data>
+  <data name="MsgStartNewConfigFailedFormat" xml:space="preserve">
+    <value>Не удалось запустить новую конфигурацию: {0}
+{1}</value>
+  </data>
 </root>

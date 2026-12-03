@@ -347,4 +347,11 @@ ScnLauncher verrà chiuso.</value>
   <data name="IconNameSlate" xml:space="preserve">
     <value>Ardesia</value>
   </data>
+  <data name="ButtonStartNewConfig" xml:space="preserve">
+    <value>Avvia la nuova configurazione</value>
+  </data>
+  <data name="MsgStartNewConfigFailedFormat" xml:space="preserve">
+    <value>Impossibile avviare la nuova configurazione: {0}
+{1}</value>
+  </data>
 </root>

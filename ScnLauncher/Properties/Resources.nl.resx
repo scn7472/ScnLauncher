@@ -347,4 +347,11 @@ ScnLauncher wordt gesloten.</value>
   <data name="IconNameSlate" xml:space="preserve">
     <value>Leisteen</value>
   </data>
+  <data name="ButtonStartNewConfig" xml:space="preserve">
+    <value>Nieuwe configuratie starten</value>
+  </data>
+  <data name="MsgStartNewConfigFailedFormat" xml:space="preserve">
+    <value>De nieuwe configuratie kon niet worden gestart: {0}
+{1}</value>
+  </data>
 </root>

@@ -347,4 +347,11 @@ ScnLauncher zostanie zamknięty.</value>
   <data name="IconNameSlate" xml:space="preserve">
     <value>Grafitowa</value>
   </data>
+  <data name="ButtonStartNewConfig" xml:space="preserve">
+    <value>Uruchom nową konfigurację</value>
+  </data>
+  <data name="MsgStartNewConfigFailedFormat" xml:space="preserve">
+    <value>Nie można uruchomić nowej konfiguracji: {0}
+{1}</value>
+  </data>
 </root>

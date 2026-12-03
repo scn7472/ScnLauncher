@@ -612,5 +612,21 @@ namespace ScnLauncher.Properties {
                 return ResourceManager.GetString("IconNameSlate", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Start the new configuration
+        /// </summary>
+        public static string ButtonStartNewConfig {
+            get {
+                return ResourceManager.GetString("ButtonStartNewConfig", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   The new configuration could not be started: {0} {1}
+        /// </summary>
+        public static string MsgStartNewConfigFailedFormat {
+            get {
+                return ResourceManager.GetString("MsgStartNewConfigFailedFormat", resourceCulture);
+            }
+        }
     }
 }

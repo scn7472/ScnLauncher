@@ -393,6 +393,33 @@ namespace ScnLauncher.ViewModels
             Changed?.Invoke();
         }
 
+        /// <summary>
+        /// 3.6.1: inserts an icon dropped from another ScnLauncher window (read from the drag payload)
+        /// at <paramref name="index"/> (-1 = end), then clears the drop-position gap.
+        /// </summary>
+        public void PlaceDto(GroupViewModel target, AppDto dto, int index)
+        {
+            ClearGaps();
+            if (index < 0 || index > target.Apps.Count) index = target.Apps.Count;
+            target.Apps.Insert(index, AppItemViewModel.FromDto(dto));
+            Changed?.Invoke();
+        }
+
+        /// <summary>
+        /// 3.6.1: removes an icon after another ScnLauncher window accepted it with a Move.
+        /// False (nothing changed) when it is no longer in any row.
+        /// </summary>
+        public bool RemoveApp(AppItemViewModel app)
+        {
+            foreach (var g in Groups)
+            {
+                if (!g.Apps.Remove(app)) continue;
+                Changed?.Invoke();
+                return true;
+            }
+            return false;
+        }
+
         public void PlaceFiles(GroupViewModel target, string[] files, int index)
         {
             ClearGaps();

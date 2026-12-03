@@ -347,4 +347,11 @@ ScnLauncher wird beendet.</value>
   <data name="IconNameSlate" xml:space="preserve">
     <value>Schiefergrau</value>
   </data>
+  <data name="ButtonStartNewConfig" xml:space="preserve">
+    <value>Neue Konfiguration starten</value>
+  </data>
+  <data name="MsgStartNewConfigFailedFormat" xml:space="preserve">
+    <value>Die neue Konfiguration konnte nicht gestartet werden: {0}
+{1}</value>
+  </data>
 </root>

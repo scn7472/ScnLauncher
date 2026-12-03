@@ -347,4 +347,11 @@ ScnLauncher を終了します。</value>
   <data name="IconNameSlate" xml:space="preserve">
     <value>スレート</value>
   </data>
+  <data name="ButtonStartNewConfig" xml:space="preserve">
+    <value>新しい設定を開始</value>
+  </data>
+  <data name="MsgStartNewConfigFailedFormat" xml:space="preserve">
+    <value>新しい設定を開始できませんでした: {0}
+{1}</value>
+  </data>
 </root>

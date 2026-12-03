@@ -86,7 +86,7 @@ namespace ScnLauncher.Services
         public static string ExePath => Assembly.GetEntryAssembly()?.Location ?? Assembly.GetExecutingAssembly().Location;
 
         /// <summary>Arguments for a shortcut on <paramref name="configPath"/> (path always quoted).</summary>
-        public static string ShortcutArguments(string configPath) => "--config \"" + configPath + "\"";
+        public static string ShortcutArguments(string configPath) => ExportRules.LaunchArguments(configPath);
 
         /// <summary>
         /// Creates (or replaces) <paramref name="lnkPath"/>: target = ScnLauncher.exe,

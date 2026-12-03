@@ -347,4 +347,11 @@ ScnLauncher va se fermer.</value>
   <data name="IconNameSlate" xml:space="preserve">
     <value>Ardoise</value>
   </data>
+  <data name="ButtonStartNewConfig" xml:space="preserve">
+    <value>Démarrer la nouvelle configuration</value>
+  </data>
+  <data name="MsgStartNewConfigFailedFormat" xml:space="preserve">
+    <value>Impossible de démarrer la nouvelle configuration : {0}
+{1}</value>
+  </data>
 </root>

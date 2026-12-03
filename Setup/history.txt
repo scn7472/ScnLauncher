@@ -4,6 +4,14 @@
 ScnLauncher is a small desktop launcher for Windows: a compact, borderless window with your shortcuts arranged in rows.
 Settings are stored per user in %AppData%\ScnLauncher\settings.json and are kept when you uninstall or upgrade.
 
+3.6.1.0 - drag between windows, start the new configuration
+------------------------------------------------------------
+
+- Fixed: dragging an icon from one ScnLauncher window to another closed the window the icon came from and left a white insertion bar in the other window. You can now drag an icon between two ScnLauncher windows: it is moved, or copied if you hold Ctrl when you release it.
+- A drop-position marker can no longer stay on screen after a cancelled or failed drag.
+- Export config proposes the name of the first visible row as the file name (with " (2)" if that file exists).
+- New "Start the new configuration" button in the Export config window: exports, then starts the new configuration right away.
+
 3.6.0.1 - Standard icon
 -----------------------
 

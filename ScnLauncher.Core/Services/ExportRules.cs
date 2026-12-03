@@ -30,6 +30,50 @@ namespace ScnLauncher.Services
             return path;
         }
 
+        static readonly string[] ReservedNames =
+        {
+            "CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$",
+            "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
+            "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9",
+        };
+
+        /// <summary>Longest base name proposed (characters).</summary>
+        public const int MaxSuggestedNameLength = 100;
+
+        /// <summary>
+        /// 3.6.1: export file name proposed from a row name (the first visible row): invalid file-name and
+        /// control characters become <c>_</c>, leading/trailing dots and spaces are trimmed, a Windows
+        /// device name (CON, PRN, AUX, NUL, COM1–9, LPT1–9, also before an extension) gets a trailing
+        /// <c>_</c>, long names are cut, and <c>.json</c> is appended. Null when nothing usable is left
+        /// (no name, or no letter or digit), so the caller falls back to the usual name.
+        /// </summary>
+        public static string? SuggestedFileName(string? rowName)
+        {
+            if (string.IsNullOrWhiteSpace(rowName)) return null;
+            var bad = Path.GetInvalidFileNameChars();
+            var sb = new System.Text.StringBuilder(rowName!.Length);
+            foreach (var c in rowName!.Trim())
+                sb.Append(char.IsControl(c) || Array.IndexOf(bad, c) >= 0 ? '_' : c);
+            var name = sb.ToString().Trim(' ', '.');
+            if (name.Length > MaxSuggestedNameLength) name = name.Substring(0, MaxSuggestedNameLength).TrimEnd(' ', '.');
+            if (!name.Any(char.IsLetterOrDigit)) return null;
+            var stem = name.Split('.')[0].TrimEnd(' ');
+            if (ReservedNames.Any(r => string.Equals(r, stem, StringComparison.OrdinalIgnoreCase)))
+                name = stem + "_" + name.Substring(name.Split('.')[0].Length);
+            return name + ".json";
+        }
+
+        /// <summary>
+        /// 3.6.1: full path proposed in the Export config window: the first visible row's name
+        /// (<see cref="SuggestedFileName"/>), else <paramref name="fallbackFileName"/>, made free with
+        /// <see cref="FreeFilePath"/> (" (2)", " (3)"... when the file exists).
+        /// </summary>
+        public static string SuggestedExportPath(string folder, string? firstVisibleRowName, string fallbackFileName) =>
+            FreeFilePath(folder, SuggestedFileName(firstVisibleRowName) ?? fallbackFileName);
+
+        /// <summary>Command-line arguments that start ScnLauncher on <paramref name="configPath"/> (path always quoted).</summary>
+        public static string LaunchArguments(string configPath) => "--config \"" + configPath + "\"";
+
         /// <summary>True when both paths name the same file (full path, case-insensitive). Never throws.</summary>
         public static bool SameFile(string? a, string? b)
         {

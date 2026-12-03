@@ -347,4 +347,11 @@ ScnLauncher 将关闭。</value>
   <data name="IconNameSlate" xml:space="preserve">
     <value>石板灰</value>
   </data>
+  <data name="ButtonStartNewConfig" xml:space="preserve">
+    <value>启动新配置</value>
+  </data>
+  <data name="MsgStartNewConfigFailedFormat" xml:space="preserve">
+    <value>无法启动新配置：{0}
+{1}</value>
+  </data>
 </root>

@@ -347,4 +347,11 @@ ScnLauncher se cerrará.</value>
   <data name="IconNameSlate" xml:space="preserve">
     <value>Pizarra</value>
   </data>
+  <data name="ButtonStartNewConfig" xml:space="preserve">
+    <value>Iniciar la nueva configuración</value>
+  </data>
+  <data name="MsgStartNewConfigFailedFormat" xml:space="preserve">
+    <value>No se pudo iniciar la nueva configuración: {0}
+{1}</value>
+  </data>
 </root>
