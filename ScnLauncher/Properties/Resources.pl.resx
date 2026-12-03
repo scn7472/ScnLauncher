@@ -293,4 +293,58 @@ ScnLauncher zostanie zamknięty. Plik nie został zmieniony.</value>
 
 ScnLauncher zostanie zamknięty.</value>
   </data>
+  <data name="LabelExportFile" xml:space="preserve">
+    <value>Plik:</value>
+  </data>
+  <data name="LabelExportIcon" xml:space="preserve">
+    <value>Ikona:</value>
+  </data>
+  <data name="CheckExportRemoveRows" xml:space="preserve">
+    <value>Usuń widoczne wiersze z bieżącej konfiguracji</value>
+  </data>
+  <data name="TipExportRemoveRowsBlocked" xml:space="preserve">
+    <value>Ta opcja jest niedostępna, gdy wszystkie wiersze są widoczne, ponieważ opróżniłaby bieżącą konfigurację.</value>
+  </data>
+  <data name="MsgExportFolderMissingFormat" xml:space="preserve">
+    <value>Folder nie istnieje: {0}</value>
+  </data>
+  <data name="MsgExportSameFile" xml:space="preserve">
+    <value>Tego pliku ScnLauncher używa teraz. Wybierz inny plik.</value>
+  </data>
+  <data name="MsgExportOverwriteFormat" xml:space="preserve">
+    <value>{0} już istnieje. Zastąpić?</value>
+  </data>
+  <data name="MsgExportInvalidPathFormat" xml:space="preserve">
+    <value>To nie jest prawidłowa nazwa pliku: {0}</value>
+  </data>
+  <data name="IconNameStandard" xml:space="preserve">
+    <value>Standardowa</value>
+  </data>
+  <data name="IconNameBlue" xml:space="preserve">
+    <value>Niebieska</value>
+  </data>
+  <data name="IconNameTeal" xml:space="preserve">
+    <value>Turkusowa</value>
+  </data>
+  <data name="IconNamePurple" xml:space="preserve">
+    <value>Fioletowa</value>
+  </data>
+  <data name="IconNameRed" xml:space="preserve">
+    <value>Czerwona</value>
+  </data>
+  <data name="IconNameOrange" xml:space="preserve">
+    <value>Pomarańczowa</value>
+  </data>
+  <data name="IconNameGold" xml:space="preserve">
+    <value>Złota</value>
+  </data>
+  <data name="IconNamePink" xml:space="preserve">
+    <value>Różowa</value>
+  </data>
+  <data name="IconNameBrown" xml:space="preserve">
+    <value>Brązowa</value>
+  </data>
+  <data name="IconNameSlate" xml:space="preserve">
+    <value>Grafitowa</value>
+  </data>
 </root>

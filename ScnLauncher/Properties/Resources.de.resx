@@ -293,4 +293,58 @@ ScnLauncher wird beendet. Die Datei wurde nicht geändert.</value>
 
 ScnLauncher wird beendet.</value>
   </data>
+  <data name="LabelExportFile" xml:space="preserve">
+    <value>Datei:</value>
+  </data>
+  <data name="LabelExportIcon" xml:space="preserve">
+    <value>Symbol:</value>
+  </data>
+  <data name="CheckExportRemoveRows" xml:space="preserve">
+    <value>Sichtbare Zeilen aus der aktuellen Konfiguration entfernen</value>
+  </data>
+  <data name="TipExportRemoveRowsBlocked" xml:space="preserve">
+    <value>Diese Option ist nicht verfügbar, wenn alle Zeilen sichtbar sind, da sie die aktuelle Konfiguration leeren würde.</value>
+  </data>
+  <data name="MsgExportFolderMissingFormat" xml:space="preserve">
+    <value>Der Ordner existiert nicht: {0}</value>
+  </data>
+  <data name="MsgExportSameFile" xml:space="preserve">
+    <value>ScnLauncher verwendet diese Datei gerade. Wählen Sie eine andere Datei.</value>
+  </data>
+  <data name="MsgExportOverwriteFormat" xml:space="preserve">
+    <value>{0} ist bereits vorhanden. Ersetzen?</value>
+  </data>
+  <data name="MsgExportInvalidPathFormat" xml:space="preserve">
+    <value>Dies ist kein gültiger Dateiname: {0}</value>
+  </data>
+  <data name="IconNameStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="IconNameBlue" xml:space="preserve">
+    <value>Blau</value>
+  </data>
+  <data name="IconNameTeal" xml:space="preserve">
+    <value>Türkis</value>
+  </data>
+  <data name="IconNamePurple" xml:space="preserve">
+    <value>Violett</value>
+  </data>
+  <data name="IconNameRed" xml:space="preserve">
+    <value>Rot</value>
+  </data>
+  <data name="IconNameOrange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="IconNameGold" xml:space="preserve">
+    <value>Gold</value>
+  </data>
+  <data name="IconNamePink" xml:space="preserve">
+    <value>Rosa</value>
+  </data>
+  <data name="IconNameBrown" xml:space="preserve">
+    <value>Braun</value>
+  </data>
+  <data name="IconNameSlate" xml:space="preserve">
+    <value>Schiefergrau</value>
+  </data>
 </root>

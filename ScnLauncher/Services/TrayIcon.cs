@@ -16,23 +16,38 @@ namespace ScnLauncher.Services
         readonly WinForms.NotifyIcon _icon;
         readonly ShellWindow _window;
         readonly ShellViewModel _vm;
+        readonly System.Drawing.Icon _image;
 
-        /// <summary>Creates and shows the icon.</summary>
-        public TrayIcon(ShellWindow window, ShellViewModel vm)
+        /// <summary>
+        /// Creates and shows the icon: the config's <c>WindowIcon</c> file (3.6, <paramref name="iconPath"/>,
+        /// already resolved) at the small system icon size, else the exe icon.
+        /// </summary>
+        public TrayIcon(ShellWindow window, ShellViewModel vm, string? iconPath = null)
         {
             _window = window;
             _vm = vm;
             var menu = new WinForms.ContextMenuStrip();
             menu.Opening += (_, __) => Build(menu);
+            _image = LoadIcon(iconPath);
             _icon = new WinForms.NotifyIcon
             {
                 Text = "ScnLauncher",
-                Icon = System.Drawing.Icon.ExtractAssociatedIcon(Assembly.GetEntryAssembly()!.Location),
+                Icon = _image,
                 ContextMenuStrip = menu,
                 Visible = true
             };
             _icon.DoubleClick += (_, __) => _window.RaiseWindow();
             Build(menu);
+        }
+
+        static System.Drawing.Icon LoadIcon(string? iconPath)
+        {
+            if (!string.IsNullOrEmpty(iconPath))
+            {
+                try { return new System.Drawing.Icon(iconPath, WinForms.SystemInformation.SmallIconSize); }
+                catch (Exception) { /* keep the exe icon */ }
+            }
+            return System.Drawing.Icon.ExtractAssociatedIcon(Assembly.GetEntryAssembly()!.Location)!;
         }
 
         void Build(WinForms.ContextMenuStrip menu)
@@ -65,6 +80,7 @@ namespace ScnLauncher.Services
         {
             _icon.Visible = false;
             _icon.Dispose();
+            _image.Dispose();
         }
     }
 }

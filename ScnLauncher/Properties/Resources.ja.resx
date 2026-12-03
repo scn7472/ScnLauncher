@@ -293,4 +293,58 @@ ScnLauncher を終了します。ファイルは変更されていません。</
 
 ScnLauncher を終了します。</value>
   </data>
+  <data name="LabelExportFile" xml:space="preserve">
+    <value>ファイル:</value>
+  </data>
+  <data name="LabelExportIcon" xml:space="preserve">
+    <value>アイコン:</value>
+  </data>
+  <data name="CheckExportRemoveRows" xml:space="preserve">
+    <value>表示されている行を現在の設定から削除する</value>
+  </data>
+  <data name="TipExportRemoveRowsBlocked" xml:space="preserve">
+    <value>すべての行が表示されているときは、現在の設定が空になるため、このオプションは使用できません。</value>
+  </data>
+  <data name="MsgExportFolderMissingFormat" xml:space="preserve">
+    <value>フォルダーが存在しません: {0}</value>
+  </data>
+  <data name="MsgExportSameFile" xml:space="preserve">
+    <value>これは ScnLauncher が現在使用しているファイルです。別のファイルを選択してください。</value>
+  </data>
+  <data name="MsgExportOverwriteFormat" xml:space="preserve">
+    <value>{0} は既に存在します。上書きしますか?</value>
+  </data>
+  <data name="MsgExportInvalidPathFormat" xml:space="preserve">
+    <value>有効なファイル名ではありません: {0}</value>
+  </data>
+  <data name="IconNameStandard" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="IconNameBlue" xml:space="preserve">
+    <value>青</value>
+  </data>
+  <data name="IconNameTeal" xml:space="preserve">
+    <value>ティール</value>
+  </data>
+  <data name="IconNamePurple" xml:space="preserve">
+    <value>紫</value>
+  </data>
+  <data name="IconNameRed" xml:space="preserve">
+    <value>赤</value>
+  </data>
+  <data name="IconNameOrange" xml:space="preserve">
+    <value>オレンジ</value>
+  </data>
+  <data name="IconNameGold" xml:space="preserve">
+    <value>ゴールド</value>
+  </data>
+  <data name="IconNamePink" xml:space="preserve">
+    <value>ピンク</value>
+  </data>
+  <data name="IconNameBrown" xml:space="preserve">
+    <value>茶</value>
+  </data>
+  <data name="IconNameSlate" xml:space="preserve">
+    <value>スレート</value>
+  </data>
 </root>

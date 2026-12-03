@@ -6,6 +6,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using ScnLauncher.Models;
+using ScnLauncher.Services;
 using Lang = ScnLauncher.Properties.Resources;
 
 namespace ScnLauncher.ViewModels
@@ -127,6 +128,25 @@ namespace ScnLauncher.ViewModels
             try { SelectedProfile = p; }
             finally { _selectingInternally = false; }
             if (_selected == p) DraftChanged();
+        }
+
+        /// <summary>True when Export config may remove the visible rows: at least one row is hidden (3.6).</summary>
+        public bool CanRemoveVisibleRows => ExportRules.CanRemoveVisibleRows(Groups.Select(g => g.IsShown));
+
+        /// <summary>
+        /// 3.6 Export config, "Remove the visible rows": deletes the rows shown on screen (the rows just
+        /// exported, visibility draft included). Refused (returns 0) when every row is visible, so the
+        /// configuration is never emptied. A user set is replaced by the built-in All set, so every
+        /// remaining row is shown. The caller then writes the file (atomic write, even when no icon is left).
+        /// </summary>
+        public int RemoveShownRows()
+        {
+            if (!CanRemoveVisibleRows) return 0;
+            var shown = Groups.Where(g => g.IsShown).ToList();
+            foreach (var g in shown) Groups.Remove(g);
+            if (_selected != null && !_selected.IsBuiltIn) SelectInternally(Profiles[0]);
+            ApplyProfile();
+            return shown.Count;
         }
 
         /// <summary>

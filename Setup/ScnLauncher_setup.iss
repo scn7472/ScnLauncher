@@ -14,9 +14,13 @@
 ; Version read from the compiled exe (AssemblyVersion/FileVersion in the .csproj)
 #define MyAppVersion GetVersionNumbersString(MyAppSourceDir + "\" + MyAppExeName)
 ; Expected version (keep in sync with the .csproj): compilation stops if the Release exe has another version
-#define MyAppExpectedVersion "3.5.0.0"
+#define MyAppExpectedVersion "3.6.0.0"
 #if MyAppVersion != MyAppExpectedVersion
   #error ScnLauncher.exe version does not match MyAppExpectedVersion - rebuild Release first
+#endif
+; 3.6: the bundled icons (Icons\*.ico) are copied with the Release output; stop if they are missing
+#if !FileExists(MyAppSourceDir + "\Icons\Cactus_Standard.ico")
+  #error Icons folder missing from the Release output - rebuild Release first
 #endif
 
 [Setup]
@@ -82,9 +86,10 @@ Source: "{#MyAppSourceDir}\*"; Excludes: "*.pdb,*.xml"; DestDir: "{app}"; Flags:
 Source: "{#MyCliSourceDir}\*"; Excludes: "*.pdb,*.xml"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
-Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
-Name: "{userstartup}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: startup
+; 3.6: same AppUserModelID as the running default instance, so a pinned shortcut and the window share one taskbar button
+Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; AppUserModelID: "StephaneCROCHON.ScnLauncher"
+Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; AppUserModelID: "StephaneCROCHON.ScnLauncher"; Tasks: desktopicon
+Name: "{userstartup}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; AppUserModelID: "StephaneCROCHON.ScnLauncher"; Tasks: startup
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#MyAppName}}"; Flags: nowait postinstall skipifsilent

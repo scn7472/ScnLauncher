@@ -24,6 +24,10 @@ Saved automatically to:
 
 Only the current Windows user store is used. The file stores the position and rows of the single window. Older files that still contain a `Windows` array (from CactusLauncher / an earlier ScnLauncher) are migrated on load: the position is taken from the first window, and the groups of every window are appended in order, then saved in the new format.
 
+## Export config (3.6)
+
+Edit mode settings row → **Export config**: pick the file, the icon of the new launcher (stored as `WindowIcon` in the exported JSON) and, optionally, remove the exported rows from the current configuration (disabled when every row is visible). A desktop shortcut starts ScnLauncher with `--config` on the new file; each settings file gets its own taskbar button.
+
 ## Layout
 
 - `App.xaml` — resources and startup
@@ -31,7 +35,9 @@ Only the current Windows user store is used. The file stores the position and ro
 - `ViewModels/` — state and commands
 - `Services/` — persist, icons, launch, shortcuts, help
 - `Models/Dtos.cs` — JSON only
-- `Native/Shell32.cs` — P/Invoke
+- `Native/Shell32.cs` — P/Invoke; `Native/ShellProperties.cs` — shell links and AppUserModel properties (3.6)
+- `Views/ExportDialog.cs` — Export config window (file, icon, remove the visible rows) (3.6)
+- `Icons/` — bundled cactus icons, copied to `Icons\` next to the exe (3.6)
 - `Help/` — localized HTML help (11 languages, also published in `docs/` for GitHub Pages), copied to the output folder
 
 `copy-debug-to-run-folder.bat` and `copy-release-to-run-folder.bat` (solution root) copy a build to the folder given as their first argument or in `SCNLAUNCHER_RUN_DIR`.

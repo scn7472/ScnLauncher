@@ -5,27 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pomoc ScnLauncher</title>
 <style>
-:root { color-scheme: light dark; }
+:root { color-scheme: light dark;
+        --fg: #222; --bg: #fff; --rule: #ccc; --code-bg: #eee; --kbd-border: #bbb; --muted: #666;
+        --pill-bg: #d4d4d4; --pill-knob: #fff; --focus: #0a64d0; }
+body.dark { color-scheme: dark;
+        --fg: #e8e8e8; --bg: #1c1c1c; --rule: #444; --code-bg: #333; --kbd-border: #555; --muted: #999;
+        --pill-bg: #4a4a4a; --pill-knob: #1c1c1c; --focus: #6aa8ff; }
+body.light { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  body:not(.light) { color-scheme: dark;
+        --fg: #e8e8e8; --bg: #1c1c1c; --rule: #444; --code-bg: #333; --kbd-border: #555; --muted: #999;
+        --pill-bg: #4a4a4a; --pill-knob: #1c1c1c; --focus: #6aa8ff; }
+}
 body { font-family: "Segoe UI", "Noto Sans", "Hiragino Sans", "Microsoft YaHei", sans-serif;
        line-height: 1.45; max-width: 42rem; margin: 2rem auto; padding: 0 1.2rem;
-       color: #222; }
+       color: var(--fg); background: var(--bg); }
 h1 { font-size: 1.6rem; margin-bottom: 0.3rem; }
 .help-title { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.3rem 0; }
 .help-title img { width: 48px; height: 48px; flex-shrink: 0; }
 .help-title h1 { margin: 0; font-size: 1.6rem; }
+.theme-toggle { margin-left: auto; position: relative; display: inline-flex; align-items: center; cursor: pointer; flex-shrink: 0; }
+.theme-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.theme-toggle .pill { position: relative; display: inline-flex; align-items: center; justify-content: space-between;
+       box-sizing: border-box; width: 3.6rem; height: 1.7rem; padding: 0 0.4rem; border-radius: 0.85rem;
+       background: var(--pill-bg); font-size: 0.85rem; line-height: 1; user-select: none; }
+.theme-toggle .knob { position: absolute; top: 0.2rem; left: 0.2rem; width: 1.3rem; height: 1.3rem; border-radius: 50%;
+       background: var(--pill-knob); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); transition: left 0.2s; }
+.theme-toggle input:checked + .pill .knob { left: calc(100% - 1.5rem); }
+.theme-toggle input:focus-visible + .pill { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid #ccc; padding-bottom: 0.2rem; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.2rem; }
 ul { padding-left: 1.3rem; }
 code, kbd { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.9em;
-            background: #eee; padding: 0.05em 0.35em; border-radius: 3px; }
-kbd { border: 1px solid #bbb; }
-footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
-@media (prefers-color-scheme: dark) {
-  body { color: #e8e8e8; background: #1c1c1c; }
-  h2 { border-bottom-color: #444; }
-  code, kbd { background: #333; }
-  kbd { border-color: #555; }
-  footer { color: #999; }
+            background: var(--code-bg); padding: 0.05em 0.35em; border-radius: 3px; }
+kbd { border: 1px solid var(--kbd-border); }
+footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
+@media print {
+  body, body.dark, body:not(.light) { color-scheme: light;
+        --fg: #000; --bg: #fff; --rule: #ccc; --code-bg: #eee; --kbd-border: #bbb; --muted: #666; }
+  .theme-toggle { display: none; }
 }
 </style>
 </head>
@@ -33,6 +51,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
 <div class="help-title">
 <img src="images/app-icon.png" width="48" height="48" alt="ScnLauncher">
 <h1>Pomoc ScnLauncher</h1>
+<label class="theme-toggle" title="Ciemny motyw"><input type="checkbox" id="theme-switch" role="switch" aria-label="Ciemny motyw"><span class="pill" aria-hidden="true"><span>&#9728;</span><span>&#9790;</span><span class="knob"></span></span></label>
 </div>
 <p class="dev-by" style="margin:0 0 0.8rem 0; font-size:0.8rem; color:#888;">Opracowane przez S. CROCHON z Grok &bull; <a href="help.de.html">DE</a> &bull; <a href="help.en.html">EN</a> &bull; <a href="help.es.html">ES</a> &bull; <a href="help.fr.html">FR</a> &bull; <a href="help.it.html">IT</a> &bull; <a href="help.ja.html">JA</a> &bull; <a href="help.nl.html">NL</a> &bull; <a href="help.pt.html">PT</a> &bull; <a href="help.ru.html">RU</a> &bull; <a href="help.zh.html">ZH</a></p>
 <h2>Do czego służy</h2>
@@ -91,7 +110,11 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
 <ul>
 <li>Uruchom ScnLauncher z <code>--config &lt;plik&gt;</code> (lub <code>--config=&lt;plik&gt;</code>), aby użyć innego pliku ustawień, na przykład <code>ScnLauncher.exe --config "%USERPROFILE%\Documents\launcher.json"</code>. Ścieżka względna jest liczona od bieżącego folderu. Brakujący plik startuje z wartościami domyślnymi i jest tworzony przy pierwszym zapisie; plik, którego nie da się odczytać, jest zgłaszany i pozostaje bez zmian. Bez <code>--config</code> używany jest zwykły plik <code>%AppData%\ScnLauncher\settings.json</code>.</li>
 <li><strong>Język:</strong> ScnLauncher używa języka wyświetlania systemu Windows, a gdy nie ma dla niego tłumaczenia, angielskiego (tłumaczenia: angielski, francuski, niemiecki, włoski, hiszpański, portugalski, niderlandzki, polski, japoński, chiński, rosyjski). Nie ma ustawienia języka. <code>ScnLauncher.exe --lang &lt;kod&gt;</code> wymusza język, na przykład <code>--lang pl</code>; kody: en, fr, de, it, es, pt, zh-Hans, ja, ru, nl, pl, zh (wielkie lub małe litery). Nieznany kod uruchamia program po angielsku z ostrzeżeniem. <code>ScnLauncher.Cli.exe</code> jest tylko po angielsku.</li>
-<li><strong>Eksportuj konfigurację</strong> (wiersz ustawień) zapisuje bieżące ustawienia do pliku JSON tylko z wierszami widocznymi na ekranie i tworzy na pulpicie skrót o tej samej nazwie (z dopiskiem „ (2)”, „ (3)”…, jeśli nazwa jest zajęta), który uruchamia ScnLauncher z tym plikiem. Działający ScnLauncher zachowuje swój własny plik.</li>
+<li><strong>Eksportuj konfigurację</strong> (wiersz ustawień) otwiera okno Eksportuj konfigurację (3.6). <strong>Plik:</strong> wpisz ścieżkę lub kliknij „...”, aby ją wybrać; nazwa bez rozszerzenia otrzymuje <code>.json</code>, folder musi istnieć, plik używany teraz przez ScnLauncher jest odrzucany, a istniejący plik jest zastępowany dopiero po potwierdzeniu. Plik zawiera tylko wiersze widoczne na ekranie, więc nie pokazuje innych wierszy, nawet w trybie edycji. Na pulpicie tworzony jest skrót o tej samej nazwie (z dopiskiem „ (2)”, „ (3)”…, jeśli nazwa jest zajęta), który uruchamia ScnLauncher z tym plikiem. Działający ScnLauncher zachowuje swój własny plik.</li>
+<li><strong>Ikona:</strong> wybierz jedną z dołączonych ikon kaktusa (Standardowa, Niebieska, Turkusowa, Fioletowa, Czerwona, Pomarańczowa, Złota, Różowa, Brązowa, Grafitowa). Jest zapisywana w wyeksportowanym pliku i używana przez jego skrót, okno, przycisk na pasku zadań i ikonę w obszarze powiadomień, dzięki czemu każdy launcher łatwo rozpoznać. Standardowa to zwykła ikona ScnLauncher.</li>
+<li><strong>Usuń widoczne wiersze z bieżącej konfiguracji</strong> (domyślnie niezaznaczone): po zapisaniu pliku i skrótu wyeksportowane wiersze są usuwane z działającej konfiguracji, która zachowuje ukryte wiersze i przełącza się na zestaw Wszystkie. Opcja jest niedostępna, gdy wszystkie wiersze są widoczne, więc bieżąca konfiguracja nigdy nie zostaje opróżniona.</li>
+<li><strong>Pasek zadań (3.6):</strong> każdy plik ustawień ma własny przycisk na pasku zadań, więc launchery uruchomione z wyeksportowanych skrótów nie są grupowane, a launcher przypięty do paska zadań uruchamia się ponownie z tym samym plikiem.</li>
+<li>Ta strona pomocy ma w prawym górnym rogu przełącznik jasny/ciemny; przeglądarka zapamiętuje wybór, a strona zawsze drukuje się w jasnych kolorach.</li>
 <li><strong>Uruchamiaj jednym kliknięciem</strong>: w trybie normalnym jedno kliknięcie uruchamia ikonę, a ikony i wiersze można przestawiać tylko w trybie edycji. Gdy wyłączone (domyślnie), uruchamia dwukrotne kliknięcie i można przeciągać ikony w trybie normalnym. W trybie edycji kliknięcia nigdy niczego nie uruchamiają. Upuszczanie plików z Eksploratora działa w każdym trybie.</li>
 </ul>
 <h2>Poprawki (3.3.1)</h2>
@@ -112,5 +135,26 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
 <h2>Zrzuty ekranu</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Tryb normalny" style="max-width:100%;height:auto"><figcaption>Tryb normalny</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Tryb edycji" style="max-width:100%;height:auto"><figcaption>Tryb edycji</figcaption></figure>
-<footer>Ostatnia aktualizacja: 2026-12-01</footer>
+<footer>Ostatnia aktualizacja: 2026-12-03</footer>
+<script>
+(function () {
+  var box = document.getElementById("theme-switch");
+  if (!box) return;
+  var body = document.body;
+  var key = "scnlauncher-help-theme";
+  function apply(dark) {
+    body.classList.remove(dark ? "light" : "dark");
+    body.classList.add(dark ? "dark" : "light");
+    box.checked = dark;
+  }
+  var saved = null;
+  try { saved = window.localStorage.getItem(key); } catch (e) { saved = null; }
+  if (saved === "dark" || saved === "light") apply(saved === "dark");
+  else box.checked = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  box.addEventListener("change", function () {
+    apply(box.checked);
+    try { window.localStorage.setItem(key, box.checked ? "dark" : "light"); } catch (e) { }
+  });
+})();
+</script>
 </body></html>

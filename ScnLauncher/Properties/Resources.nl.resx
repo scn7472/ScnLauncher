@@ -293,4 +293,58 @@ ScnLauncher wordt gesloten. Het bestand is niet gewijzigd.</value>
 
 ScnLauncher wordt gesloten.</value>
   </data>
+  <data name="LabelExportFile" xml:space="preserve">
+    <value>Bestand:</value>
+  </data>
+  <data name="LabelExportIcon" xml:space="preserve">
+    <value>Pictogram:</value>
+  </data>
+  <data name="CheckExportRemoveRows" xml:space="preserve">
+    <value>De zichtbare rijen uit de huidige configuratie verwijderen</value>
+  </data>
+  <data name="TipExportRemoveRowsBlocked" xml:space="preserve">
+    <value>Deze optie is niet beschikbaar als alle rijen zichtbaar zijn, omdat de huidige configuratie dan leeg zou worden.</value>
+  </data>
+  <data name="MsgExportFolderMissingFormat" xml:space="preserve">
+    <value>De map bestaat niet: {0}</value>
+  </data>
+  <data name="MsgExportSameFile" xml:space="preserve">
+    <value>Dit is het bestand dat ScnLauncher nu gebruikt. Kies een ander bestand.</value>
+  </data>
+  <data name="MsgExportOverwriteFormat" xml:space="preserve">
+    <value>{0} bestaat al. Vervangen?</value>
+  </data>
+  <data name="MsgExportInvalidPathFormat" xml:space="preserve">
+    <value>Dit is geen geldige bestandsnaam: {0}</value>
+  </data>
+  <data name="IconNameStandard" xml:space="preserve">
+    <value>Standaard</value>
+  </data>
+  <data name="IconNameBlue" xml:space="preserve">
+    <value>Blauw</value>
+  </data>
+  <data name="IconNameTeal" xml:space="preserve">
+    <value>Turquoise</value>
+  </data>
+  <data name="IconNamePurple" xml:space="preserve">
+    <value>Paars</value>
+  </data>
+  <data name="IconNameRed" xml:space="preserve">
+    <value>Rood</value>
+  </data>
+  <data name="IconNameOrange" xml:space="preserve">
+    <value>Oranje</value>
+  </data>
+  <data name="IconNameGold" xml:space="preserve">
+    <value>Goud</value>
+  </data>
+  <data name="IconNamePink" xml:space="preserve">
+    <value>Roze</value>
+  </data>
+  <data name="IconNameBrown" xml:space="preserve">
+    <value>Bruin</value>
+  </data>
+  <data name="IconNameSlate" xml:space="preserve">
+    <value>Leisteen</value>
+  </data>
 </root>

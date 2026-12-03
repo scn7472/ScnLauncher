@@ -100,6 +100,13 @@ namespace ScnLauncher.Models
         /// <summary>Launch with a single click in normal mode; false = double-click (default). (3.3)</summary>
         [DataMember(Order = 16, EmitDefaultValue = false)] public bool LaunchOnSingleClick { get; set; }
 
+        /// <summary>
+        /// Icon of this configuration (3.6): a file name inside the <c>Icons\</c> folder next to the exe
+        /// (for example <c>Cactus_Blue.ico</c>), or a full local path to an <c>.ico</c>. Null = the exe icon
+        /// (Standard). Resolved by <see cref="ScnLauncher.Services.WindowIcons.Resolve"/>; never a network path.
+        /// </summary>
+        [DataMember(Order = 17, EmitDefaultValue = false)] public string? WindowIcon { get; set; }
+
         /// <summary>Legacy multi-window array (read only; never written).</summary>
         [DataMember(Name = "Windows", EmitDefaultValue = false, Order = 99)]
         internal List<LegacyWindowDto>? LegacyWindows { get; set; }

@@ -293,4 +293,58 @@ ScnLauncher will close. The file was not changed.</value>
 
 ScnLauncher will close.</value>
   </data>
+  <data name="LabelExportFile" xml:space="preserve">
+    <value>File:</value>
+  </data>
+  <data name="LabelExportIcon" xml:space="preserve">
+    <value>Icon:</value>
+  </data>
+  <data name="CheckExportRemoveRows" xml:space="preserve">
+    <value>Remove the visible rows from the current configuration</value>
+  </data>
+  <data name="TipExportRemoveRowsBlocked" xml:space="preserve">
+    <value>This option is unavailable when every row is visible, because it would empty the current configuration.</value>
+  </data>
+  <data name="MsgExportFolderMissingFormat" xml:space="preserve">
+    <value>The folder does not exist: {0}</value>
+  </data>
+  <data name="MsgExportSameFile" xml:space="preserve">
+    <value>This is the file ScnLauncher is using now. Choose another file.</value>
+  </data>
+  <data name="MsgExportOverwriteFormat" xml:space="preserve">
+    <value>{0} already exists. Overwrite it?</value>
+  </data>
+  <data name="MsgExportInvalidPathFormat" xml:space="preserve">
+    <value>This is not a valid file name: {0}</value>
+  </data>
+  <data name="IconNameStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="IconNameBlue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="IconNameTeal" xml:space="preserve">
+    <value>Teal</value>
+  </data>
+  <data name="IconNamePurple" xml:space="preserve">
+    <value>Purple</value>
+  </data>
+  <data name="IconNameRed" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="IconNameOrange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="IconNameGold" xml:space="preserve">
+    <value>Gold</value>
+  </data>
+  <data name="IconNamePink" xml:space="preserve">
+    <value>Pink</value>
+  </data>
+  <data name="IconNameBrown" xml:space="preserve">
+    <value>Brown</value>
+  </data>
+  <data name="IconNameSlate" xml:space="preserve">
+    <value>Slate</value>
+  </data>
 </root>

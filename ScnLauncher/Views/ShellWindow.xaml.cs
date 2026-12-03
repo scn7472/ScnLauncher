@@ -255,28 +255,25 @@ namespace ScnLauncher.Views
         /// 3.3 Export config: JSON of the current in-memory settings, only the rows visible on screen
         /// (visibility draft included, 3.3.1.2)
         /// plus a .lnk on the desktop (3.3.1) with the same base name that starts ScnLauncher on that file.
-        /// The running process keeps its own settings file.
+        /// 3.6: the Export config window picks the file, the icon of the exported launcher (stored as
+        /// <c>WindowIcon</c>, used by the shortcut) and, optionally, removes the exported rows from the
+        /// running configuration once the file and the shortcut are both written.
         /// </summary>
         void ExportConfig_Click(object sender, RoutedEventArgs e)
         {
             if (!(System.Windows.Application.Current is App app)) return;
-            var activeDir = Path.GetDirectoryName(app.ActiveConfigPath);
-            var dlg = new Microsoft.Win32.SaveFileDialog
-            {
-                Title = Lang.ButtonExportConfig,
-                Filter = "JSON (*.json)|*.json",
-                DefaultExt = ".json",
-                AddExtension = true,
-                OverwritePrompt = true,
-                FileName = ConfigExport.DefaultFileName(_vm.IsProfileEditable ? _vm.SelectedProfile.Name : null)
-            };
-            if (!string.IsNullOrEmpty(activeDir) && Directory.Exists(activeDir)) dlg.InitialDirectory = activeDir;
-            if (dlg.ShowDialog(this) != true) return;
+            var exeDir = Path.GetDirectoryName(ConfigExport.ExePath) ?? AppDomain.CurrentDomain.BaseDirectory;
+            var choice = ExportDialog.Show(this, app.ActiveConfigPath, _vm.IsProfileEditable ? _vm.SelectedProfile.Name : null,
+                exeDir, app.ActiveIconPath, _vm.CanRemoveVisibleRows);
+            if (choice == null) return;
 
-            var file = Path.GetFullPath(dlg.FileName);
+            var file = choice.Path;
+            var iconPath = WindowIcons.Resolve(choice.IconFile, exeDir);
             try
             {
-                ConfigExport.WriteSettings(file, app.SnapshotForExport());
+                var settings = app.SnapshotForExport();
+                settings.WindowIcon = choice.IconFile;
+                ConfigExport.WriteSettings(file, settings);
             }
             catch (Exception ex)
             {
@@ -288,13 +285,27 @@ namespace ScnLauncher.Views
             var lnk = ConfigExport.ShortcutPathFor(file, ConfigExport.ShortcutFolder(Path.GetDirectoryName(file) ?? ""));
             try
             {
-                ConfigExport.CreateShortcut(lnk, file);
+                ConfigExport.CreateShortcut(lnk, file, iconPath);
             }
             catch (Exception ex)
             {
                 var msg = (ex as System.Reflection.TargetInvocationException)?.InnerException?.Message ?? ex.Message;
                 MessageBox.Show(this, string.Format(Lang.MsgShortcutFailedFormat, file, lnk, msg), Title, MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
+            }
+
+            // 3.6: only after both writes succeeded, and never when it would empty the configuration.
+            if (choice.RemoveRows && _vm.RemoveShownRows() > 0)
+            {
+                try
+                {
+                    app.PersistAtomic();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(this, string.Format(Lang.MsgExportFailedFormat, app.ActiveConfigPath, ex.Message), Title, MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
             }
             MessageBox.Show(this, string.Format(Lang.MsgExportDoneFormat, file, lnk), Title, MessageBoxButton.OK, MessageBoxImage.Information);
         }

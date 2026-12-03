@@ -293,4 +293,58 @@ ScnLauncher va se fermer. Le fichier n'a pas été modifié.</value>
 
 ScnLauncher va se fermer.</value>
   </data>
+  <data name="LabelExportFile" xml:space="preserve">
+    <value>Fichier :</value>
+  </data>
+  <data name="LabelExportIcon" xml:space="preserve">
+    <value>Icône :</value>
+  </data>
+  <data name="CheckExportRemoveRows" xml:space="preserve">
+    <value>Retirer les lignes visibles de la configuration actuelle</value>
+  </data>
+  <data name="TipExportRemoveRowsBlocked" xml:space="preserve">
+    <value>Cette option n'est pas disponible lorsque toutes les lignes sont visibles, car elle viderait la configuration actuelle.</value>
+  </data>
+  <data name="MsgExportFolderMissingFormat" xml:space="preserve">
+    <value>Le dossier n'existe pas : {0}</value>
+  </data>
+  <data name="MsgExportSameFile" xml:space="preserve">
+    <value>C'est le fichier que ScnLauncher utilise actuellement. Choisissez un autre fichier.</value>
+  </data>
+  <data name="MsgExportOverwriteFormat" xml:space="preserve">
+    <value>{0} existe déjà. Le remplacer ?</value>
+  </data>
+  <data name="MsgExportInvalidPathFormat" xml:space="preserve">
+    <value>Ce nom de fichier n'est pas valide : {0}</value>
+  </data>
+  <data name="IconNameStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="IconNameBlue" xml:space="preserve">
+    <value>Bleu</value>
+  </data>
+  <data name="IconNameTeal" xml:space="preserve">
+    <value>Turquoise</value>
+  </data>
+  <data name="IconNamePurple" xml:space="preserve">
+    <value>Violet</value>
+  </data>
+  <data name="IconNameRed" xml:space="preserve">
+    <value>Rouge</value>
+  </data>
+  <data name="IconNameOrange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="IconNameGold" xml:space="preserve">
+    <value>Or</value>
+  </data>
+  <data name="IconNamePink" xml:space="preserve">
+    <value>Rose</value>
+  </data>
+  <data name="IconNameBrown" xml:space="preserve">
+    <value>Marron</value>
+  </data>
+  <data name="IconNameSlate" xml:space="preserve">
+    <value>Ardoise</value>
+  </data>
 </root>

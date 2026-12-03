@@ -5,27 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScnLauncher help</title>
 <style>
-:root { color-scheme: light dark; }
+:root { color-scheme: light dark;
+        --fg: #222; --bg: #fff; --rule: #ccc; --code-bg: #eee; --kbd-border: #bbb; --muted: #666;
+        --pill-bg: #d4d4d4; --pill-knob: #fff; --focus: #0a64d0; }
+body.dark { color-scheme: dark;
+        --fg: #e8e8e8; --bg: #1c1c1c; --rule: #444; --code-bg: #333; --kbd-border: #555; --muted: #999;
+        --pill-bg: #4a4a4a; --pill-knob: #1c1c1c; --focus: #6aa8ff; }
+body.light { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  body:not(.light) { color-scheme: dark;
+        --fg: #e8e8e8; --bg: #1c1c1c; --rule: #444; --code-bg: #333; --kbd-border: #555; --muted: #999;
+        --pill-bg: #4a4a4a; --pill-knob: #1c1c1c; --focus: #6aa8ff; }
+}
 body { font-family: "Segoe UI", "Noto Sans", "Hiragino Sans", "Microsoft YaHei", sans-serif;
        line-height: 1.45; max-width: 42rem; margin: 2rem auto; padding: 0 1.2rem;
-       color: #222; }
+       color: var(--fg); background: var(--bg); }
 h1 { font-size: 1.6rem; margin-bottom: 0.3rem; }
 .help-title { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.3rem 0; }
 .help-title img { width: 48px; height: 48px; flex-shrink: 0; }
 .help-title h1 { margin: 0; font-size: 1.6rem; }
+.theme-toggle { margin-left: auto; position: relative; display: inline-flex; align-items: center; cursor: pointer; flex-shrink: 0; }
+.theme-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.theme-toggle .pill { position: relative; display: inline-flex; align-items: center; justify-content: space-between;
+       box-sizing: border-box; width: 3.6rem; height: 1.7rem; padding: 0 0.4rem; border-radius: 0.85rem;
+       background: var(--pill-bg); font-size: 0.85rem; line-height: 1; user-select: none; }
+.theme-toggle .knob { position: absolute; top: 0.2rem; left: 0.2rem; width: 1.3rem; height: 1.3rem; border-radius: 50%;
+       background: var(--pill-knob); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); transition: left 0.2s; }
+.theme-toggle input:checked + .pill .knob { left: calc(100% - 1.5rem); }
+.theme-toggle input:focus-visible + .pill { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid #ccc; padding-bottom: 0.2rem; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.2rem; }
 ul { padding-left: 1.3rem; }
 code, kbd { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.9em;
-            background: #eee; padding: 0.05em 0.35em; border-radius: 3px; }
-kbd { border: 1px solid #bbb; }
-footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
-@media (prefers-color-scheme: dark) {
-  body { color: #e8e8e8; background: #1c1c1c; }
-  h2 { border-bottom-color: #444; }
-  code, kbd { background: #333; }
-  kbd { border-color: #555; }
-  footer { color: #999; }
+            background: var(--code-bg); padding: 0.05em 0.35em; border-radius: 3px; }
+kbd { border: 1px solid var(--kbd-border); }
+footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
+@media print {
+  body, body.dark, body:not(.light) { color-scheme: light;
+        --fg: #000; --bg: #fff; --rule: #ccc; --code-bg: #eee; --kbd-border: #bbb; --muted: #666; }
+  .theme-toggle { display: none; }
 }
 </style>
 </head>
@@ -33,6 +51,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
 <div class="help-title">
 <img src="images/app-icon.png" width="48" height="48" alt="ScnLauncher">
 <h1>ScnLauncher help</h1>
+<label class="theme-toggle" title="Dark theme"><input type="checkbox" id="theme-switch" role="switch" aria-label="Dark theme"><span class="pill" aria-hidden="true"><span>&#9728;</span><span>&#9790;</span><span class="knob"></span></span></label>
 </div>
 <p class="dev-by" style="margin:0 0 0.8rem 0; font-size:0.8rem; color:#888;">Developed by S. CROCHON with Grok &bull; <a href="help.de.html">DE</a> &bull; <a href="help.es.html">ES</a> &bull; <a href="help.fr.html">FR</a> &bull; <a href="help.it.html">IT</a> &bull; <a href="help.ja.html">JA</a> &bull; <a href="help.nl.html">NL</a> &bull; <a href="help.pl.html">PL</a> &bull; <a href="help.pt.html">PT</a> &bull; <a href="help.ru.html">RU</a> &bull; <a href="help.zh.html">ZH</a></p>
 <h2>What it does</h2>
@@ -91,7 +110,11 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
 <ul>
 <li>Start ScnLauncher with <code>--config &lt;file&gt;</code> (or <code>--config=&lt;file&gt;</code>) to use another settings file, for example <code>ScnLauncher.exe --config "%USERPROFILE%\Documents\launcher.json"</code>. A relative path is resolved against the current folder. A missing file starts from defaults and is created on the first save; a file that cannot be read is reported and left unchanged. Without <code>--config</code> the usual <code>%AppData%\ScnLauncher\settings.json</code> is used.</li>
 <li><strong>Language (3.4.2, Russian 3.5.0.0):</strong> ScnLauncher follows the Windows display language and uses English when it has no translation for it (translations: English, French, German, Italian, Spanish, Portuguese, Dutch, Polish, Japanese, Chinese, Russian). There is no language setting. <code>ScnLauncher.exe --lang &lt;code&gt;</code> forces one, for example <code>--lang fr</code>; codes: en, fr, de, it, es, pt, zh-Hans, ja, ru, nl, pl, zh (upper or lower case). An unknown code starts in English with a warning. <code>ScnLauncher.Cli.exe</code> is English only.</li>
-<li><strong>Export config</strong> (settings row) saves the current settings to a JSON file with only the rows visible on screen (Visible check boxes as shown), so the new file shows no other rows, even in Edit mode, and creates a shortcut with the same name on your desktop (adding “ (2)”, “ (3)”… if that name is taken) that starts ScnLauncher on that file. The running ScnLauncher keeps its own file.</li>
+<li><strong>Export config</strong> (settings row) opens the Export config window (3.6). <strong>File:</strong> type a path or click “...” to choose one; a name without an extension gets <code>.json</code>, the folder must exist, the file ScnLauncher is using now is refused, and an existing file is replaced only after you confirm. The file contains only the rows visible on screen (Visible check boxes as shown), so it shows no other rows, even in Edit mode. A shortcut with the same name is created on your desktop (adding “ (2)”, “ (3)”… if that name is taken) that starts ScnLauncher on that file. The running ScnLauncher keeps its own file.</li>
+<li><strong>Icon:</strong> choose one of the bundled cactus icons (Standard, Blue, Teal, Purple, Red, Orange, Gold, Pink, Brown, Slate). It is saved in the exported file and used by its desktop shortcut, its window, its taskbar button and its notification-area icon, so each launcher is easy to recognize. Standard is the usual ScnLauncher icon.</li>
+<li><strong>Remove the visible rows from the current configuration</strong> (unchecked by default): once the file and the shortcut are written, the exported rows are deleted from the running configuration, which keeps its hidden rows and switches to the All set. The option is unavailable when every row is visible, so the current configuration is never emptied.</li>
+<li><strong>Taskbar (3.6):</strong> each settings file has its own taskbar button, so launchers started from exported shortcuts are not grouped together, and a launcher pinned to the taskbar starts again on the same file.</li>
+<li>This help page has a light/dark switch at the top right; your choice is remembered by the browser, and the page always prints in light colours.</li>
 <li><strong>Launch with a single click</strong>: in normal mode one click launches an icon, and icons and rows can be rearranged only in Edit mode. When it is off (default), double-click launches and you can drag icons in normal mode. In Edit mode clicks never launch. Dropping files from Explorer works in every mode.</li>
 </ul>
 <h2>Fixes (3.3.1)</h2>
@@ -112,5 +135,26 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
 <h2>Screenshots</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Normal mode" style="max-width:100%;height:auto"><figcaption>Normal mode</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Edit mode" style="max-width:100%;height:auto"><figcaption>Edit mode</figcaption></figure>
-<footer>Last updated: 2026-12-01</footer>
+<footer>Last updated: 2026-12-03</footer>
+<script>
+(function () {
+  var box = document.getElementById("theme-switch");
+  if (!box) return;
+  var body = document.body;
+  var key = "scnlauncher-help-theme";
+  function apply(dark) {
+    body.classList.remove(dark ? "light" : "dark");
+    body.classList.add(dark ? "dark" : "light");
+    box.checked = dark;
+  }
+  var saved = null;
+  try { saved = window.localStorage.getItem(key); } catch (e) { saved = null; }
+  if (saved === "dark" || saved === "light") apply(saved === "dark");
+  else box.checked = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  box.addEventListener("change", function () {
+    apply(box.checked);
+    try { window.localStorage.setItem(key, box.checked ? "dark" : "light"); } catch (e) { }
+  });
+})();
+</script>
 </body></html>

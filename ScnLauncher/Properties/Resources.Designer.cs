@@ -468,5 +468,149 @@ namespace ScnLauncher.Properties {
                 return ResourceManager.GetString("MsgConfigFolderErrorFormat", resourceCulture);
             }
         }
+        /// <summary>
+        ///   File:
+        /// </summary>
+        public static string LabelExportFile {
+            get {
+                return ResourceManager.GetString("LabelExportFile", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Icon:
+        /// </summary>
+        public static string LabelExportIcon {
+            get {
+                return ResourceManager.GetString("LabelExportIcon", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Remove the visible rows from the current configuration
+        /// </summary>
+        public static string CheckExportRemoveRows {
+            get {
+                return ResourceManager.GetString("CheckExportRemoveRows", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   This option is unavailable when every row is visible, because it would empty the current configuration.
+        /// </summary>
+        public static string TipExportRemoveRowsBlocked {
+            get {
+                return ResourceManager.GetString("TipExportRemoveRowsBlocked", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   The folder does not exist: {0}
+        /// </summary>
+        public static string MsgExportFolderMissingFormat {
+            get {
+                return ResourceManager.GetString("MsgExportFolderMissingFormat", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   This is the file ScnLauncher is using now. Choose another file.
+        /// </summary>
+        public static string MsgExportSameFile {
+            get {
+                return ResourceManager.GetString("MsgExportSameFile", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   {0} already exists. Overwrite it?
+        /// </summary>
+        public static string MsgExportOverwriteFormat {
+            get {
+                return ResourceManager.GetString("MsgExportOverwriteFormat", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   This is not a valid file name: {0}
+        /// </summary>
+        public static string MsgExportInvalidPathFormat {
+            get {
+                return ResourceManager.GetString("MsgExportInvalidPathFormat", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Standard
+        /// </summary>
+        public static string IconNameStandard {
+            get {
+                return ResourceManager.GetString("IconNameStandard", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Blue
+        /// </summary>
+        public static string IconNameBlue {
+            get {
+                return ResourceManager.GetString("IconNameBlue", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Teal
+        /// </summary>
+        public static string IconNameTeal {
+            get {
+                return ResourceManager.GetString("IconNameTeal", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Purple
+        /// </summary>
+        public static string IconNamePurple {
+            get {
+                return ResourceManager.GetString("IconNamePurple", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Red
+        /// </summary>
+        public static string IconNameRed {
+            get {
+                return ResourceManager.GetString("IconNameRed", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Orange
+        /// </summary>
+        public static string IconNameOrange {
+            get {
+                return ResourceManager.GetString("IconNameOrange", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Gold
+        /// </summary>
+        public static string IconNameGold {
+            get {
+                return ResourceManager.GetString("IconNameGold", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Pink
+        /// </summary>
+        public static string IconNamePink {
+            get {
+                return ResourceManager.GetString("IconNamePink", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Brown
+        /// </summary>
+        public static string IconNameBrown {
+            get {
+                return ResourceManager.GetString("IconNameBrown", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Slate
+        /// </summary>
+        public static string IconNameSlate {
+            get {
+                return ResourceManager.GetString("IconNameSlate", resourceCulture);
+            }
+        }
     }
 }

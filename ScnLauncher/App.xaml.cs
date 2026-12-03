@@ -1,3 +1,5 @@
+using System;
+using System.IO;
 using System.Linq;
 using System.Windows;
 using ScnLauncher.Models;
@@ -22,6 +24,9 @@ namespace ScnLauncher
         ShellWindow? _window;
         TrayIcon? _tray;
         AppSettings _settings = new();
+        string _appId = AppUserModelIds.Default;
+        string? _iconPath;
+        WindowIconSetter? _windowIcon;
 
         void App_Startup(object sender, StartupEventArgs e)
         {
@@ -57,14 +62,38 @@ namespace ScnLauncher
             else
                 _settings = _store.Load();
 
+            // 3.6: own AppUserModelID per config file (own taskbar button), set before any window or tray icon.
+            var exe = ConfigExport.ExePath;
+            var exeDir = Path.GetDirectoryName(exe) ?? AppDomain.CurrentDomain.BaseDirectory;
+            _appId = AppUserModelIds.For(_store.IsCustomPath ? _store.ActivePath : null, SettingsStore.DefaultPath);
+            Native.ShellProperties.SetProcessAppId(_appId);
+            // 3.6: icon of this config (window, taskbar, tray); null = exe icon.
+            _iconPath = WindowIcons.Resolve(_settings.WindowIcon, exeDir);
+
             var vm = ShellViewModel.FromSettings(_settings);
             vm.Changed += Persist;
             vm.RequestExit += () => _window?.Close();
             _window = new ShellWindow(vm);
-            _window.Closed += (_, __) => { _tray?.Dispose(); Shutdown(); };
+            _windowIcon = new WindowIconSetter(_window, _iconPath);
+            var isDefault = _appId == AppUserModelIds.Default;
+            var config = _store.ActivePath;
+            _window.SourceInitialized += (_, __) => Native.ShellProperties.SetWindowProperties(
+                new System.Windows.Interop.WindowInteropHelper(_window).Handle, _appId,
+                isDefault ? null : AppUserModelIds.RelaunchCommand(exe, config),
+                isDefault ? null : AppUserModelIds.RelaunchDisplayName(config),
+                isDefault ? null : WindowIcons.ShortcutIconLocation(exe, _iconPath));
+            _window.Closing += (_, args) =>
+            {
+                // Clear the window's AppUserModel properties before it is destroyed (MS docs); best effort.
+                if (!args.Cancel) Native.ShellProperties.SetWindowProperties(new System.Windows.Interop.WindowInteropHelper(_window).Handle, null, null, null, null);
+            };
+            _window.Closed += (_, __) => { _tray?.Dispose(); _windowIcon?.Dispose(); Shutdown(); };
             _window.Show();
-            _tray = new TrayIcon(_window, vm);
+            _tray = new TrayIcon(_window, vm, _iconPath);
         }
+
+        /// <summary>Resolved icon file of this config (3.6), or null for the exe icon.</summary>
+        public string? ActiveIconPath => _iconPath;
 
         /// <summary>Settings file used by this process (default file or <c>--config</c>).</summary>
         public string ActiveConfigPath => _store.ActivePath;
@@ -73,6 +102,7 @@ namespace ScnLauncher
         {
             var s = new AppSettings
             {
+                WindowIcon = _settings.WindowIcon,
                 ScreenWidth = _settings.ScreenWidth,
                 ScreenHeight = _settings.ScreenHeight,
                 LeftRatio = _settings.LeftRatio,
@@ -104,6 +134,16 @@ namespace ScnLauncher
         {
             _settings = Snapshot();
             _store.Save(_settings);
+        }
+
+        /// <summary>
+        /// 3.6: writes the current settings with an atomic write, even when no row has an icon left
+        /// (after Export config removed the visible rows). Throws on failure.
+        /// </summary>
+        public void PersistAtomic()
+        {
+            _settings = Snapshot();
+            _store.WriteAtomic(_settings);
         }
     }
 }

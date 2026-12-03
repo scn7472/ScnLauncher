@@ -26,7 +26,7 @@ Saved automatically to:
 
 `%AppData%\ScnLauncher\settings.json`
 
-To use another file, start the app with `--config <file>` (or `--config=<file>`; a relative path is resolved against the current folder). A missing file starts from defaults (rows at 50 % opacity since 3.4.1; existing files keep their value, minimum 10 %) and is created on the first save; an unreadable file is reported and left unchanged. Language (3.4.2; Russian since 3.5.0.0): the UI follows the Windows display language (English when not translated); `--lang <code>` forces one (en, fr, de, it, es, pt, zh-Hans, ja, ru, nl, pl, zh; case-insensitive; unknown code = English + warning). Any other argument prints `Usage: ScnLauncher.exe [--config <file>] [--lang <code>]` and exits with code 2. **Export config** (Edit mode settings row) writes the current settings, with only the rows visible on screen (3.3.1.2), to a JSON file plus a `.lnk` on the desktop with the same base name (" (2)", " (3)"… when taken) that starts ScnLauncher with `--config` on it.
+To use another file, start the app with `--config <file>` (or `--config=<file>`; a relative path is resolved against the current folder). A missing file starts from defaults (rows at 50 % opacity since 3.4.1; existing files keep their value, minimum 10 %) and is created on the first save; an unreadable file is reported and left unchanged. Language (3.4.2; Russian since 3.5.0.0): the UI follows the Windows display language (English when not translated); `--lang <code>` forces one (en, fr, de, it, es, pt, zh-Hans, ja, ru, nl, pl, zh; case-insensitive; unknown code = English + warning). Any other argument prints `Usage: ScnLauncher.exe [--config <file>] [--lang <code>]` and exits with code 2. **Export config** (Edit mode settings row) writes the current settings, with only the rows visible on screen (3.3.1.2), to a JSON file plus a `.lnk` on the desktop with the same base name (" (2)", " (3)"… when taken) that starts ScnLauncher with `--config` on it. Since 3.6.0.0 it opens a window to pick the file, an icon for the new launcher (10 bundled cactus colours, stored as `WindowIcon` and used by the shortcut, window, taskbar and tray) and, optionally, remove the exported rows from the current configuration (only when some rows are hidden). Each settings file gets its own taskbar button (AppUserModelID derived from its path).
 
 Without `--config`, only the current Windows user store is used. The file stores the position and rows of the single window. Older files that still contain a `Windows` array (from CactusLauncher / an earlier ScnLauncher) are migrated on load: the position is taken from the first window, and the groups of every window are appended in order, then saved in the new format.
 
@@ -57,11 +57,12 @@ Tests: `dotnet test tests/ScnLauncher.Tests` (net48, xUnit; temp files only).
 - `ViewModels/` — state and commands
 - `Services/` — persist, icons, launch, shortcuts, help
 - `Models/Dtos.cs` — JSON only
-- `Native/Shell32.cs` — P/Invoke
+- `Native/Shell32.cs` — P/Invoke; `Native/ShellProperties.cs` — shell links and AppUserModel properties
+- `Icons/` — the 10 bundled cactus icons (`Cactus_<Colour>.ico`), copied to `Icons\` next to the exe
 - `Help/` — localized HTML help (11 languages), images in `Help/images/`, copied to the output folder
 - `docs/` — the same help pages published with GitHub Pages (`index.html` redirects to `help.en.html`); keep it an exact copy of `ScnLauncher/Help` (a test checks it)
 - `Setup/` — Inno Setup 6 script `ScnLauncher_setup.iss` and `history.txt` (shown by the installer)
-- `ScnLauncher.Core/` — UI-free code shared by both exes: settings DTOs and store, `--config` rules (`StartupOptions`), start logic (`AppLauncher`), CLI edits (`SettingsEditor`)
+- `ScnLauncher.Core/` — UI-free code shared by both exes: settings DTOs and store, `--config` rules (`StartupOptions`), start logic (`AppLauncher`), CLI edits (`SettingsEditor`), icons and taskbar IDs (`WindowIcons`, `AppUserModelIds`), export rules (`ExportRules`)
 - `ScnLauncher.Cli/` — `ScnLauncher.Cli.exe`
 - `tests/ScnLauncher.Tests/` — xUnit tests (net48)
 - `Directory.Build.props` — version and owner for every project

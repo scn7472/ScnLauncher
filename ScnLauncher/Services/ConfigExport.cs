@@ -90,23 +90,23 @@ namespace ScnLauncher.Services
 
         /// <summary>
         /// Creates (or replaces) <paramref name="lnkPath"/>: target = ScnLauncher.exe,
-        /// arguments = <c>--config "configPath"</c>, working directory = exe folder, icon = exe.
-        /// Throws when the shortcut cannot be written.
+        /// arguments = <c>--config "configPath"</c>, working directory = exe folder, icon =
+        /// <paramref name="iconPath"/> (a resolved <c>.ico</c>) or the exe icon (3.6), and the config's own
+        /// AppUserModelID plus relaunch properties, so its window gets its own taskbar button and
+        /// pinning relaunches the same config (3.6). Throws when the shortcut cannot be written.
         /// </summary>
-        public static void CreateShortcut(string lnkPath, string configPath)
+        public static void CreateShortcut(string lnkPath, string configPath, string? iconPath = null)
         {
             var exe = ExePath;
-            var t = Type.GetTypeFromProgID("WScript.Shell") ?? throw new InvalidOperationException("WScript.Shell is not available.");
-            var sh = Activator.CreateInstance(t);
-            var sc = t.InvokeMember("CreateShortcut", BindingFlags.InvokeMethod, null, sh, new object[] { lnkPath })
-                     ?? throw new InvalidOperationException("CreateShortcut failed.");
-            var st = sc.GetType();
-            void SetProp(string name, string value) => st.InvokeMember(name, BindingFlags.SetProperty, null, sc, new object[] { value });
-            SetProp("TargetPath", exe);
-            SetProp("Arguments", ShortcutArguments(configPath));
-            SetProp("WorkingDirectory", Path.GetDirectoryName(exe) ?? "");
-            SetProp("IconLocation", exe + ",0");
-            st.InvokeMember("Save", BindingFlags.InvokeMethod, null, sc, null);
+            var fullConfig = Path.GetFullPath(configPath);
+            var appId = AppUserModelIds.For(fullConfig, SettingsStore.DefaultPath);
+            var iconFile = string.IsNullOrEmpty(iconPath) ? exe : iconPath!;
+            var isDefault = appId == AppUserModelIds.Default;
+            Native.ShellProperties.CreateShortcut(lnkPath, exe, ShortcutArguments(fullConfig), Path.GetDirectoryName(exe) ?? "",
+                iconFile, 0, appId,
+                isDefault ? null : AppUserModelIds.RelaunchCommand(exe, fullConfig),
+                isDefault ? null : AppUserModelIds.RelaunchDisplayName(fullConfig),
+                isDefault ? null : WindowIcons.ShortcutIconLocation(exe, iconPath));
             if (!File.Exists(lnkPath)) throw new IOException("The shortcut file was not created.");
         }
     }

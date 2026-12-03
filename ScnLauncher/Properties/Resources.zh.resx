@@ -293,4 +293,58 @@ ScnLauncher 将关闭。文件未被更改。</value>
 
 ScnLauncher 将关闭。</value>
   </data>
+  <data name="LabelExportFile" xml:space="preserve">
+    <value>文件：</value>
+  </data>
+  <data name="LabelExportIcon" xml:space="preserve">
+    <value>图标：</value>
+  </data>
+  <data name="CheckExportRemoveRows" xml:space="preserve">
+    <value>从当前配置中移除可见行</value>
+  </data>
+  <data name="TipExportRemoveRowsBlocked" xml:space="preserve">
+    <value>当所有行都可见时，此选项不可用，因为它会清空当前配置。</value>
+  </data>
+  <data name="MsgExportFolderMissingFormat" xml:space="preserve">
+    <value>文件夹不存在：{0}</value>
+  </data>
+  <data name="MsgExportSameFile" xml:space="preserve">
+    <value>这是 ScnLauncher 当前正在使用的文件。请选择其他文件。</value>
+  </data>
+  <data name="MsgExportOverwriteFormat" xml:space="preserve">
+    <value>{0} 已存在。是否覆盖？</value>
+  </data>
+  <data name="MsgExportInvalidPathFormat" xml:space="preserve">
+    <value>文件名无效：{0}</value>
+  </data>
+  <data name="IconNameStandard" xml:space="preserve">
+    <value>标准</value>
+  </data>
+  <data name="IconNameBlue" xml:space="preserve">
+    <value>蓝色</value>
+  </data>
+  <data name="IconNameTeal" xml:space="preserve">
+    <value>青绿色</value>
+  </data>
+  <data name="IconNamePurple" xml:space="preserve">
+    <value>紫色</value>
+  </data>
+  <data name="IconNameRed" xml:space="preserve">
+    <value>红色</value>
+  </data>
+  <data name="IconNameOrange" xml:space="preserve">
+    <value>橙色</value>
+  </data>
+  <data name="IconNameGold" xml:space="preserve">
+    <value>金色</value>
+  </data>
+  <data name="IconNamePink" xml:space="preserve">
+    <value>粉色</value>
+  </data>
+  <data name="IconNameBrown" xml:space="preserve">
+    <value>棕色</value>
+  </data>
+  <data name="IconNameSlate" xml:space="preserve">
+    <value>石板灰</value>
+  </data>
 </root>

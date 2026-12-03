@@ -293,4 +293,58 @@ ScnLauncher se cerrará. El archivo no se ha modificado.</value>
 
 ScnLauncher se cerrará.</value>
   </data>
+  <data name="LabelExportFile" xml:space="preserve">
+    <value>Archivo:</value>
+  </data>
+  <data name="LabelExportIcon" xml:space="preserve">
+    <value>Icono:</value>
+  </data>
+  <data name="CheckExportRemoveRows" xml:space="preserve">
+    <value>Quitar las filas visibles de la configuración actual</value>
+  </data>
+  <data name="TipExportRemoveRowsBlocked" xml:space="preserve">
+    <value>Esta opción no está disponible cuando todas las filas están visibles, porque vaciaría la configuración actual.</value>
+  </data>
+  <data name="MsgExportFolderMissingFormat" xml:space="preserve">
+    <value>La carpeta no existe: {0}</value>
+  </data>
+  <data name="MsgExportSameFile" xml:space="preserve">
+    <value>Este es el archivo que ScnLauncher está usando ahora. Elija otro archivo.</value>
+  </data>
+  <data name="MsgExportOverwriteFormat" xml:space="preserve">
+    <value>{0} ya existe. ¿Desea reemplazarlo?</value>
+  </data>
+  <data name="MsgExportInvalidPathFormat" xml:space="preserve">
+    <value>Este nombre de archivo no es válido: {0}</value>
+  </data>
+  <data name="IconNameStandard" xml:space="preserve">
+    <value>Estándar</value>
+  </data>
+  <data name="IconNameBlue" xml:space="preserve">
+    <value>Azul</value>
+  </data>
+  <data name="IconNameTeal" xml:space="preserve">
+    <value>Turquesa</value>
+  </data>
+  <data name="IconNamePurple" xml:space="preserve">
+    <value>Morado</value>
+  </data>
+  <data name="IconNameRed" xml:space="preserve">
+    <value>Rojo</value>
+  </data>
+  <data name="IconNameOrange" xml:space="preserve">
+    <value>Naranja</value>
+  </data>
+  <data name="IconNameGold" xml:space="preserve">
+    <value>Dorado</value>
+  </data>
+  <data name="IconNamePink" xml:space="preserve">
+    <value>Rosa</value>
+  </data>
+  <data name="IconNameBrown" xml:space="preserve">
+    <value>Marrón</value>
+  </data>
+  <data name="IconNameSlate" xml:space="preserve">
+    <value>Pizarra</value>
+  </data>
 </root>

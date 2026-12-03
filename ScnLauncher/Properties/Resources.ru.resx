@@ -293,4 +293,58 @@ ScnLauncher будет закрыт. Файл не изменён.</value>
 
 ScnLauncher будет закрыт.</value>
   </data>
+  <data name="LabelExportFile" xml:space="preserve">
+    <value>Файл:</value>
+  </data>
+  <data name="LabelExportIcon" xml:space="preserve">
+    <value>Значок:</value>
+  </data>
+  <data name="CheckExportRemoveRows" xml:space="preserve">
+    <value>Удалить видимые строки из текущей конфигурации</value>
+  </data>
+  <data name="TipExportRemoveRowsBlocked" xml:space="preserve">
+    <value>Этот параметр недоступен, когда видны все строки, так как он очистил бы текущую конфигурацию.</value>
+  </data>
+  <data name="MsgExportFolderMissingFormat" xml:space="preserve">
+    <value>Папка не существует: {0}</value>
+  </data>
+  <data name="MsgExportSameFile" xml:space="preserve">
+    <value>Этот файл сейчас использует ScnLauncher. Выберите другой файл.</value>
+  </data>
+  <data name="MsgExportOverwriteFormat" xml:space="preserve">
+    <value>{0} уже существует. Заменить?</value>
+  </data>
+  <data name="MsgExportInvalidPathFormat" xml:space="preserve">
+    <value>Недопустимое имя файла: {0}</value>
+  </data>
+  <data name="IconNameStandard" xml:space="preserve">
+    <value>Стандартный</value>
+  </data>
+  <data name="IconNameBlue" xml:space="preserve">
+    <value>Синий</value>
+  </data>
+  <data name="IconNameTeal" xml:space="preserve">
+    <value>Бирюзовый</value>
+  </data>
+  <data name="IconNamePurple" xml:space="preserve">
+    <value>Фиолетовый</value>
+  </data>
+  <data name="IconNameRed" xml:space="preserve">
+    <value>Красный</value>
+  </data>
+  <data name="IconNameOrange" xml:space="preserve">
+    <value>Оранжевый</value>
+  </data>
+  <data name="IconNameGold" xml:space="preserve">
+    <value>Золотой</value>
+  </data>
+  <data name="IconNamePink" xml:space="preserve">
+    <value>Розовый</value>
+  </data>
+  <data name="IconNameBrown" xml:space="preserve">
+    <value>Коричневый</value>
+  </data>
+  <data name="IconNameSlate" xml:space="preserve">
+    <value>Сланцевый</value>
+  </data>
 </root>

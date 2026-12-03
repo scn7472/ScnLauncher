@@ -5,27 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Справка ScnLauncher</title>
 <style>
-:root { color-scheme: light dark; }
+:root { color-scheme: light dark;
+        --fg: #222; --bg: #fff; --rule: #ccc; --code-bg: #eee; --kbd-border: #bbb; --muted: #666;
+        --pill-bg: #d4d4d4; --pill-knob: #fff; --focus: #0a64d0; }
+body.dark { color-scheme: dark;
+        --fg: #e8e8e8; --bg: #1c1c1c; --rule: #444; --code-bg: #333; --kbd-border: #555; --muted: #999;
+        --pill-bg: #4a4a4a; --pill-knob: #1c1c1c; --focus: #6aa8ff; }
+body.light { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  body:not(.light) { color-scheme: dark;
+        --fg: #e8e8e8; --bg: #1c1c1c; --rule: #444; --code-bg: #333; --kbd-border: #555; --muted: #999;
+        --pill-bg: #4a4a4a; --pill-knob: #1c1c1c; --focus: #6aa8ff; }
+}
 body { font-family: "Segoe UI", "Noto Sans", "Hiragino Sans", "Microsoft YaHei", sans-serif;
        line-height: 1.45; max-width: 42rem; margin: 2rem auto; padding: 0 1.2rem;
-       color: #222; }
+       color: var(--fg); background: var(--bg); }
 h1 { font-size: 1.6rem; margin-bottom: 0.3rem; }
 .help-title { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.3rem 0; }
 .help-title img { width: 48px; height: 48px; flex-shrink: 0; }
 .help-title h1 { margin: 0; font-size: 1.6rem; }
+.theme-toggle { margin-left: auto; position: relative; display: inline-flex; align-items: center; cursor: pointer; flex-shrink: 0; }
+.theme-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.theme-toggle .pill { position: relative; display: inline-flex; align-items: center; justify-content: space-between;
+       box-sizing: border-box; width: 3.6rem; height: 1.7rem; padding: 0 0.4rem; border-radius: 0.85rem;
+       background: var(--pill-bg); font-size: 0.85rem; line-height: 1; user-select: none; }
+.theme-toggle .knob { position: absolute; top: 0.2rem; left: 0.2rem; width: 1.3rem; height: 1.3rem; border-radius: 50%;
+       background: var(--pill-knob); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); transition: left 0.2s; }
+.theme-toggle input:checked + .pill .knob { left: calc(100% - 1.5rem); }
+.theme-toggle input:focus-visible + .pill { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid #ccc; padding-bottom: 0.2rem; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.2rem; }
 ul { padding-left: 1.3rem; }
 code, kbd { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.9em;
-            background: #eee; padding: 0.05em 0.35em; border-radius: 3px; }
-kbd { border: 1px solid #bbb; }
-footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
-@media (prefers-color-scheme: dark) {
-  body { color: #e8e8e8; background: #1c1c1c; }
-  h2 { border-bottom-color: #444; }
-  code, kbd { background: #333; }
-  kbd { border-color: #555; }
-  footer { color: #999; }
+            background: var(--code-bg); padding: 0.05em 0.35em; border-radius: 3px; }
+kbd { border: 1px solid var(--kbd-border); }
+footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
+@media print {
+  body, body.dark, body:not(.light) { color-scheme: light;
+        --fg: #000; --bg: #fff; --rule: #ccc; --code-bg: #eee; --kbd-border: #bbb; --muted: #666; }
+  .theme-toggle { display: none; }
 }
 </style>
 </head>
@@ -33,6 +51,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
 <div class="help-title">
 <img src="images/app-icon.png" width="48" height="48" alt="ScnLauncher">
 <h1>Справка ScnLauncher</h1>
+<label class="theme-toggle" title="Тёмная тема"><input type="checkbox" id="theme-switch" role="switch" aria-label="Тёмная тема"><span class="pill" aria-hidden="true"><span>&#9728;</span><span>&#9790;</span><span class="knob"></span></span></label>
 </div>
 <p class="dev-by" style="margin:0 0 0.8rem 0; font-size:0.8rem; color:#888;">Разработано S. CROCHON с Grok &bull; <a href="help.de.html">DE</a> &bull; <a href="help.en.html">EN</a> &bull; <a href="help.es.html">ES</a> &bull; <a href="help.fr.html">FR</a> &bull; <a href="help.it.html">IT</a> &bull; <a href="help.ja.html">JA</a> &bull; <a href="help.nl.html">NL</a> &bull; <a href="help.pl.html">PL</a> &bull; <a href="help.pt.html">PT</a> &bull; <a href="help.zh.html">ZH</a></p>
 <h2>Что делает программа</h2>
@@ -91,7 +110,11 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
 <ul>
 <li>Запустите ScnLauncher с <code>--config &lt;файл&gt;</code> (или <code>--config=&lt;файл&gt;</code>), чтобы использовать другой файл настроек, например <code>ScnLauncher.exe --config "%USERPROFILE%\Documents\launcher.json"</code>. Относительный путь отсчитывается от текущей папки. Отсутствующий файл начинается со значений по умолчанию и создаётся при первом сохранении; нечитаемый файл сообщается и остаётся без изменений. Без <code>--config</code> используется обычный <code>%AppData%\ScnLauncher\settings.json</code>.</li>
 <li><strong>Язык:</strong> ScnLauncher использует язык интерфейса Windows, а если перевода нет — английский (переводы: английский, французский, немецкий, итальянский, испанский, португальский, нидерландский, польский, японский, китайский, русский). Настройки языка нет. <code>ScnLauncher.exe --lang &lt;код&gt;</code> задаёт язык принудительно, например <code>--lang ru</code>; коды: en, fr, de, it, es, pt, zh-Hans, ja, ru, nl, pl, zh (регистр не важен). Неизвестный код запускает программу на английском с предупреждением. <code>ScnLauncher.Cli.exe</code> работает только на английском.</li>
-<li><strong>Экспорт конфигурации</strong> (строка настроек) сохраняет текущие настройки в файл JSON только с видимыми на экране строками и создаёт на рабочем столе ярлык с тем же именем (добавляя « (2)», « (3)»…, если имя занято), который запускает ScnLauncher с этим файлом. Запущенный ScnLauncher продолжает использовать свой файл.</li>
+<li><strong>Экспорт конфигурации</strong> (строка настроек) открывает окно «Экспорт конфигурации» (3.6). <strong>Файл:</strong> введите путь или нажмите «...», чтобы выбрать его; к имени без расширения добавляется <code>.json</code>, папка должна существовать, файл, который сейчас использует ScnLauncher, не принимается, а существующий файл заменяется только после подтверждения. Файл содержит только видимые на экране строки, поэтому другие строки не показываются даже в режиме правки. На рабочем столе создаётся ярлык с тем же именем (добавляя « (2)», « (3)»…, если имя занято), который запускает ScnLauncher с этим файлом. Запущенный ScnLauncher продолжает использовать свой файл.</li>
+<li><strong>Значок:</strong> выберите один из входящих в комплект значков-кактусов (Стандартный, Синий, Бирюзовый, Фиолетовый, Красный, Оранжевый, Золотой, Розовый, Коричневый, Сланцевый). Он сохраняется в экспортированном файле и используется его ярлыком, окном, кнопкой на панели задач и значком в области уведомлений, чтобы каждый лаунчер было легко узнать. Стандартный — обычный значок ScnLauncher.</li>
+<li><strong>Удалить видимые строки из текущей конфигурации</strong> (по умолчанию выключено): после записи файла и ярлыка экспортированные строки удаляются из запущенной конфигурации, которая сохраняет скрытые строки и переключается на набор «Все». Параметр недоступен, когда видны все строки, поэтому текущая конфигурация никогда не становится пустой.</li>
+<li><strong>Панель задач (3.6):</strong> у каждого файла настроек своя кнопка на панели задач, поэтому лаунчеры, запущенные из экспортированных ярлыков, не группируются, а закреплённый на панели задач лаунчер снова запускается с тем же файлом.</li>
+<li>На этой странице справки в правом верхнем углу есть переключатель светлой и тёмной темы; браузер запоминает выбор, а страница всегда печатается в светлых цветах.</li>
 <li><strong>Запуск одним щелчком</strong>: в обычном режиме один щелчок запускает значок, а значки и строки можно переставлять только в режиме редактирования. Если выключено (по умолчанию), запуск — двойным щелчком, и значки можно перетаскивать в обычном режиме. В режиме редактирования щелчок никогда ничего не запускает. Перетаскивание файлов из Проводника работает в любом режиме.</li>
 </ul>
 <h2>Исправления (3.3.1)</h2>
@@ -112,5 +135,26 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
 <h2>Снимки экрана</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Обычный режим" style="max-width:100%;height:auto"><figcaption>Обычный режим</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Режим редактирования" style="max-width:100%;height:auto"><figcaption>Режим редактирования</figcaption></figure>
-<footer>Последнее обновление: 2026-12-01</footer>
+<footer>Последнее обновление: 2026-12-03</footer>
+<script>
+(function () {
+  var box = document.getElementById("theme-switch");
+  if (!box) return;
+  var body = document.body;
+  var key = "scnlauncher-help-theme";
+  function apply(dark) {
+    body.classList.remove(dark ? "light" : "dark");
+    body.classList.add(dark ? "dark" : "light");
+    box.checked = dark;
+  }
+  var saved = null;
+  try { saved = window.localStorage.getItem(key); } catch (e) { saved = null; }
+  if (saved === "dark" || saved === "light") apply(saved === "dark");
+  else box.checked = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  box.addEventListener("change", function () {
+    apply(box.checked);
+    try { window.localStorage.setItem(key, box.checked ? "dark" : "light"); } catch (e) { }
+  });
+})();
+</script>
 </body></html>

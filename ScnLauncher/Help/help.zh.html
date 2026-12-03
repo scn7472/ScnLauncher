@@ -5,27 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScnLauncher 帮助</title>
 <style>
-:root { color-scheme: light dark; }
+:root { color-scheme: light dark;
+        --fg: #222; --bg: #fff; --rule: #ccc; --code-bg: #eee; --kbd-border: #bbb; --muted: #666;
+        --pill-bg: #d4d4d4; --pill-knob: #fff; --focus: #0a64d0; }
+body.dark { color-scheme: dark;
+        --fg: #e8e8e8; --bg: #1c1c1c; --rule: #444; --code-bg: #333; --kbd-border: #555; --muted: #999;
+        --pill-bg: #4a4a4a; --pill-knob: #1c1c1c; --focus: #6aa8ff; }
+body.light { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  body:not(.light) { color-scheme: dark;
+        --fg: #e8e8e8; --bg: #1c1c1c; --rule: #444; --code-bg: #333; --kbd-border: #555; --muted: #999;
+        --pill-bg: #4a4a4a; --pill-knob: #1c1c1c; --focus: #6aa8ff; }
+}
 body { font-family: "Segoe UI", "Noto Sans", "Hiragino Sans", "Microsoft YaHei", sans-serif;
        line-height: 1.45; max-width: 42rem; margin: 2rem auto; padding: 0 1.2rem;
-       color: #222; }
+       color: var(--fg); background: var(--bg); }
 h1 { font-size: 1.6rem; margin-bottom: 0.3rem; }
 .help-title { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.3rem 0; }
 .help-title img { width: 48px; height: 48px; flex-shrink: 0; }
 .help-title h1 { margin: 0; font-size: 1.6rem; }
+.theme-toggle { margin-left: auto; position: relative; display: inline-flex; align-items: center; cursor: pointer; flex-shrink: 0; }
+.theme-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.theme-toggle .pill { position: relative; display: inline-flex; align-items: center; justify-content: space-between;
+       box-sizing: border-box; width: 3.6rem; height: 1.7rem; padding: 0 0.4rem; border-radius: 0.85rem;
+       background: var(--pill-bg); font-size: 0.85rem; line-height: 1; user-select: none; }
+.theme-toggle .knob { position: absolute; top: 0.2rem; left: 0.2rem; width: 1.3rem; height: 1.3rem; border-radius: 50%;
+       background: var(--pill-knob); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); transition: left 0.2s; }
+.theme-toggle input:checked + .pill .knob { left: calc(100% - 1.5rem); }
+.theme-toggle input:focus-visible + .pill { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid #ccc; padding-bottom: 0.2rem; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.2rem; }
 ul { padding-left: 1.3rem; }
 code, kbd { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.9em;
-            background: #eee; padding: 0.05em 0.35em; border-radius: 3px; }
-kbd { border: 1px solid #bbb; }
-footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
-@media (prefers-color-scheme: dark) {
-  body { color: #e8e8e8; background: #1c1c1c; }
-  h2 { border-bottom-color: #444; }
-  code, kbd { background: #333; }
-  kbd { border-color: #555; }
-  footer { color: #999; }
+            background: var(--code-bg); padding: 0.05em 0.35em; border-radius: 3px; }
+kbd { border: 1px solid var(--kbd-border); }
+footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
+@media print {
+  body, body.dark, body:not(.light) { color-scheme: light;
+        --fg: #000; --bg: #fff; --rule: #ccc; --code-bg: #eee; --kbd-border: #bbb; --muted: #666; }
+  .theme-toggle { display: none; }
 }
 </style>
 </head>
@@ -33,6 +51,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
 <div class="help-title">
 <img src="images/app-icon.png" width="48" height="48" alt="ScnLauncher">
 <h1>ScnLauncher 帮助</h1>
+<label class="theme-toggle" title="深色主题"><input type="checkbox" id="theme-switch" role="switch" aria-label="深色主题"><span class="pill" aria-hidden="true"><span>&#9728;</span><span>&#9790;</span><span class="knob"></span></span></label>
 </div>
 <p class="dev-by" style="margin:0 0 0.8rem 0; font-size:0.8rem; color:#888;">由 S. CROCHON 与 Grok 开发 &bull; <a href="help.de.html">DE</a> &bull; <a href="help.en.html">EN</a> &bull; <a href="help.es.html">ES</a> &bull; <a href="help.fr.html">FR</a> &bull; <a href="help.it.html">IT</a> &bull; <a href="help.ja.html">JA</a> &bull; <a href="help.nl.html">NL</a> &bull; <a href="help.pl.html">PL</a> &bull; <a href="help.pt.html">PT</a> &bull; <a href="help.ru.html">RU</a></p>
 <h2>功能简介</h2>
@@ -91,7 +110,11 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
 <ul>
 <li>使用 <code>--config &lt;文件&gt;</code>（或 <code>--config=&lt;文件&gt;</code>）启动 ScnLauncher 可使用其他设置文件，例如 <code>ScnLauncher.exe --config "%USERPROFILE%\Documents\launcher.json"</code>。相对路径以当前文件夹为基准。不存在的文件从默认值开始，并在第一次保存时创建；无法读取的文件会报告且不被更改。不使用 <code>--config</code> 时，使用通常的 <code>%AppData%\ScnLauncher\settings.json</code>。</li>
 <li><strong>语言：</strong>ScnLauncher 跟随 Windows 显示语言，没有对应翻译时使用英语（翻译：英语、法语、德语、意大利语、西班牙语、葡萄牙语、荷兰语、波兰语、日语、中文、俄语）。没有语言设置。<code>ScnLauncher.exe --lang &lt;代码&gt;</code> 可强制使用某种语言，例如 <code>--lang zh</code>；代码：en、fr、de、it、es、pt、zh-Hans、ja、ru、nl、pl、zh（不区分大小写）。未知代码会以英语启动并显示警告。<code>ScnLauncher.Cli.exe</code> 仅提供英语。</li>
-<li><strong>导出配置</strong>（设置行）将当前设置保存到一个只包含屏幕上可见行的 JSON 文件，并在桌面上创建一个同名快捷方式（如果名称已被占用则添加“ (2)”、“ (3)”…），用该文件启动 ScnLauncher。正在运行的 ScnLauncher 继续使用自己的文件。</li>
+<li><strong>导出配置</strong>（设置行）打开“导出配置”窗口 (3.6)。<strong>文件：</strong>输入路径或单击“...”进行选择；没有扩展名的名称会加上 <code>.json</code>，文件夹必须存在，ScnLauncher 当前正在使用的文件会被拒绝，已有文件只有在您确认后才会被替换。该文件只包含屏幕上可见的行，因此即使在编辑模式下也不会显示其他行。桌面上会创建一个同名快捷方式（如果名称已被占用则添加“ (2)”、“ (3)”…），用该文件启动 ScnLauncher。正在运行的 ScnLauncher 继续使用自己的文件。</li>
+<li><strong>图标：</strong>从附带的仙人掌图标中选择一个（标准、蓝色、青绿色、紫色、红色、橙色、金色、粉色、棕色、石板灰）。它保存在导出的文件中，并用于其快捷方式、窗口、任务栏按钮和通知区域图标，便于识别每个启动器。标准即通常的 ScnLauncher 图标。</li>
+<li><strong>从当前配置中移除可见行</strong>（默认不勾选）：文件和快捷方式写入后，导出的行会从正在运行的配置中删除；该配置保留隐藏的行并切换到“全部”集合。当所有行都可见时此选项不可用，因此当前配置永远不会被清空。</li>
+<li><strong>任务栏 (3.6)：</strong>每个设置文件都有自己的任务栏按钮，因此从导出的快捷方式启动的启动器不会被合并，固定到任务栏的启动器会用同一个文件再次启动。</li>
+<li>此帮助页面右上角有浅色/深色切换开关；浏览器会记住您的选择，打印时始终使用浅色。</li>
 <li><strong>单击启动</strong>：在普通模式下单击即可启动图标，图标和行只能在编辑模式下重新排列。关闭时（默认），双击启动，并且可以在普通模式下拖动图标。在编辑模式下单击从不启动任何内容。从资源管理器拖放文件在任何模式下都可用。</li>
 </ul>
 <h2>修复 (3.3.1)</h2>
@@ -112,5 +135,26 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
 <h2>屏幕截图</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="普通模式" style="max-width:100%;height:auto"><figcaption>普通模式</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="编辑模式" style="max-width:100%;height:auto"><figcaption>编辑模式</figcaption></figure>
-<footer>最后更新：2026-12-01</footer>
+<footer>最后更新：2026-12-03</footer>
+<script>
+(function () {
+  var box = document.getElementById("theme-switch");
+  if (!box) return;
+  var body = document.body;
+  var key = "scnlauncher-help-theme";
+  function apply(dark) {
+    body.classList.remove(dark ? "light" : "dark");
+    body.classList.add(dark ? "dark" : "light");
+    box.checked = dark;
+  }
+  var saved = null;
+  try { saved = window.localStorage.getItem(key); } catch (e) { saved = null; }
+  if (saved === "dark" || saved === "light") apply(saved === "dark");
+  else box.checked = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  box.addEventListener("change", function () {
+    apply(box.checked);
+    try { window.localStorage.setItem(key, box.checked ? "dark" : "light"); } catch (e) { }
+  });
+})();
+</script>
 </body></html>
