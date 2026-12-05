@@ -334,15 +334,15 @@ namespace ScnLauncher.Tests
         // ---- Version ----
 
         [Fact]
-        public void Version_is_3_7_0_0_in_Directory_Build_props_and_in_the_installer_script()
+        public void Version_is_3_7_1_0_in_Directory_Build_props_and_in_the_installer_script()
         {
             var root = Directory.GetParent(Path.GetDirectoryName(RepoDir("Help"))!)!.FullName;
             var props = File.ReadAllText(Path.Combine(root, "Directory.Build.props"), Encoding.UTF8);
-            Assert.Contains("<AssemblyVersion>3.7.0.0</AssemblyVersion>", props);
-            Assert.Contains("<FileVersion>3.7.0.0</FileVersion>", props);
-            Assert.Contains("<Version>3.7.0.0</Version>", props);
+            Assert.Contains("<AssemblyVersion>3.7.1.0</AssemblyVersion>", props);
+            Assert.Contains("<FileVersion>3.7.1.0</FileVersion>", props);
+            Assert.Contains("<Version>3.7.1.0</Version>", props);
             var iss = File.ReadAllText(Path.Combine(root, "Setup", "ScnLauncher_setup.iss"), Encoding.UTF8);
-            Assert.Contains("#define MyAppExpectedVersion \"3.7.0.0\"", iss);
+            Assert.Contains("#define MyAppExpectedVersion \"3.7.1.0\"", iss);
         }
 
         // ---- XAML (placeholder and opaque fill are verified by eye; these only guard the source) ----

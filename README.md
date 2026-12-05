@@ -16,7 +16,7 @@ The UI uses Segoe MDL2 Assets (Windows 10/11).
 
 - Drag files or `.lnk` shortcuts onto a row to add them.
 - Double-click an icon to launch it (or a single click when **Launch with a single click** is checked; icons and rows are then rearranged only in Edit mode). Clicks never launch in Edit mode.
-- Right-click a row (not an icon) to enter Edit mode: add or delete rows, reorder rows, resize the window, open Help, or exit the application.
+- Right-click a row (not an icon) to enter Edit mode: add or delete rows, reorder rows, resize the window, open Help, or exit the application. The top bar shows the name of the configuration file in use (3.7.1).
 - Drag icons to rearrange them. In Edit mode, drag the row grip to reorder rows.
 - **Ctrl+Alt+Space** brings the window to the front. **F1** opens the help file for the current UI language (English fallback). You can also close the app with **Alt+F4** or the Exit button in Edit mode.
 
@@ -62,7 +62,7 @@ Tests: `dotnet test tests/ScnLauncher.Tests` (net48, xUnit; temp files only).
 - `Help/` — localized HTML help (11 languages), images in `Help/images/`, copied to the output folder
 - `docs/` — the same help pages published with GitHub Pages (`index.html` redirects to `help.en.html`); keep it an exact copy of `ScnLauncher/Help` (a test checks it)
 - `Setup/` — Inno Setup 6 script `ScnLauncher_setup.iss` and `history.txt` (shown by the installer)
-- `ScnLauncher.Core/` — UI-free code shared by both exes: settings DTOs and store, `--config` rules (`StartupOptions`), start logic (`AppLauncher`), CLI edits (`SettingsEditor`), icons and taskbar IDs (`WindowIcons`, `AppUserModelIds`), export rules and the Startup-shortcut plan (`ExportRules`, `StartupShortcutPlan`)
+- `ScnLauncher.Core/` — UI-free code shared by both exes: settings DTOs and store, `--config` rules (`StartupOptions`), start logic (`AppLauncher`), CLI edits (`SettingsEditor`), icons and taskbar IDs (`WindowIcons`, `AppUserModelIds`), export rules, the Startup-shortcut plan and the Edit-mode title (`ExportRules`, `StartupShortcutPlan`, `EditModeConfigTitle`)
 - `ScnLauncher.Cli/` — `ScnLauncher.Cli.exe`
 - `tests/ScnLauncher.Tests/` — xUnit tests (net48)
 - `Directory.Build.props` — version and owner for every project

@@ -4,6 +4,12 @@
 ScnLauncher is a small desktop launcher for Windows: a compact, borderless window with your shortcuts arranged in rows.
 Settings are stored per user in %AppData%\ScnLauncher\settings.json and are kept when you uninstall or upgrade.
 
+3.7.1.0 - configuration file name in Edit mode
+----------------------------------------------
+
+- In Edit mode the top bar now shows the name of the configuration file in use after "Edit mode" (for example "Edit mode - my_config.json"). Point at the name to see the full path. A long name is shortened so the buttons stay visible.
+- Help updated in all 11 languages.
+
 3.7.0.0 - start at sign-in, folder button, name box fixes
 ----------------------------------------------------------
 

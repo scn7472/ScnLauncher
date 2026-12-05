@@ -123,8 +123,14 @@
                             <Button Style="{StaticResource Tiny}" Content="&#xE65F;" Command="{Binding ExitEditCommand}" ToolTip="{x:Static props:Resources.TooltipExitEditMode}"/>
                             <Button Style="{StaticResource Tiny}" Content="&#xE7E8;" Command="{Binding ExitCommand}" ToolTip="{x:Static props:Resources.MenuExit}" Margin="8,0,0,0"/>
                         </StackPanel>
-                        <TextBlock VerticalAlignment="Center" Foreground="White" FontSize="11" Text="{Binding Version, StringFormat={x:Static props:Resources.LabelEditVersionFormat}}" Margin="8,0,8,0"/>
-                        <TextBlock VerticalAlignment="Center" Foreground="White" FontSize="11" Text="{x:Static props:Resources.LabelEditMode}"/>
+                        <TextBlock VerticalAlignment="Center" Foreground="White" FontSize="11" Text="{Binding Version, StringFormat={x:Static props:Resources.LabelEditVersionFormat}}" Margin="8,0,8,0" DockPanel.Dock="Left"/>
+                        <TextBlock VerticalAlignment="Center" Foreground="White" FontSize="11" Text="{x:Static props:Resources.LabelEditMode}" DockPanel.Dock="Left"/>
+                        <!-- 3.7.1: file name after "Edit mode" (suffix includes the untranslated " - "); last child fills the leftover width and ellipsizes so the right-hand buttons stay visible. Tooltip is the full path. -->
+                        <TextBlock VerticalAlignment="Center" Foreground="White" FontSize="11"
+                                   Text="{Binding ActiveConfigTitleSuffix}"
+                                   ToolTip="{Binding ActiveConfigFilePath}"
+                                   Visibility="{Binding ActiveConfigTitleVisibility}"
+                                   TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                     </DockPanel>
                 </Border>
 

@@ -487,6 +487,31 @@ namespace ScnLauncher.ViewModels
 
         public string Version => GetVersion();
 
+        readonly EditModeConfigTitle _editTitle = new EditModeConfigTitle();
+
+        /// <summary>3.7.1: file name (with extension) of the active settings file, or empty when none is loaded.</summary>
+        public string ActiveConfigFileName => _editTitle.FileName;
+
+        /// <summary>3.7.1: full path of the active settings file (tooltip), or empty when none is loaded.</summary>
+        public string ActiveConfigFilePath => _editTitle.FilePath;
+
+        /// <summary>3.7.1: <c> - name.json</c> after "Edit mode", or empty when no file is loaded.</summary>
+        public string ActiveConfigTitleSuffix => _editTitle.Suffix;
+
+        /// <summary>3.7.1: hides the suffix (and its separator) when no file is loaded.</summary>
+        public Visibility ActiveConfigTitleVisibility =>
+            _editTitle.HasFile ? Visibility.Visible : Visibility.Collapsed;
+
+        /// <summary>3.7.1: sets or clears the active settings file (call again when the configuration is switched).</summary>
+        public void SetActiveConfigPath(string? path)
+        {
+            _editTitle.SetPath(path);
+            Raise(nameof(ActiveConfigFileName));
+            Raise(nameof(ActiveConfigFilePath));
+            Raise(nameof(ActiveConfigTitleSuffix));
+            Raise(nameof(ActiveConfigTitleVisibility));
+        }
+
         public static string GetVersion()
         {
             var asm = Assembly.GetExecutingAssembly();

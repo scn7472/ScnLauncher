@@ -71,6 +71,7 @@ namespace ScnLauncher
             _iconPath = WindowIcons.Resolve(_settings.WindowIcon, exeDir);
 
             var vm = ShellViewModel.FromSettings(_settings);
+            vm.SetActiveConfigPath(_store.ActivePath);
             vm.Changed += Persist;
             vm.RequestExit += () => _window?.Close();
             _window = new ShellWindow(vm);

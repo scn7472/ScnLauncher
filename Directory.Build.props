@@ -1,9 +1,9 @@
 ﻿<Project>
   <!-- Shared by ScnLauncher (WPF), ScnLauncher.Core, ScnLauncher.Cli and the tests (3.4). Version: keep in sync with Setup\ScnLauncher_setup.iss. -->
   <PropertyGroup>
-    <AssemblyVersion>3.7.0.0</AssemblyVersion>
-    <FileVersion>3.7.0.0</FileVersion>
-    <Version>3.7.0.0</Version>
+    <AssemblyVersion>3.7.1.0</AssemblyVersion>
+    <FileVersion>3.7.1.0</FileVersion>
+    <Version>3.7.1.0</Version>
     <Authors>Stéphane CROCHON</Authors>
     <Company>Stéphane CROCHON</Company>
     <Copyright>Copyright (c) 2026 Stéphane CROCHON</Copyright>

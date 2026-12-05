@@ -2,6 +2,14 @@
 
 Developer changelog (newest first). The user-facing summary shown by the installer is `Setup/history.txt`. ScnLauncher started as a refactored copy of an older personal project, CactusLauncher.
 
+## 3.7.1.0 — configuration file name in the Edit-mode title bar
+
+- **Edit-mode title bar:** after "Edit mode", the name of the configuration file in use is shown (` - my_config.json`). File name only (`Path.GetFileName`, with extension), never the folder; the tooltip is the full path. The separator ` - ` is not translated. When no file is backing the session, nothing is added after "Edit mode".
+- A long name stays on one line and is shortened with a character ellipsis (`TextTrimming=CharacterEllipsis`) so the title-bar buttons (Add row, Open configurations folder, Help, Exit edit, Exit) stay visible and clickable.
+- The text is bound on `ShellViewModel` (`ActiveConfigFileName`, `ActiveConfigFilePath`, `ActiveConfigTitleSuffix`) and updates when `SetActiveConfigPath` is called (the path is set at start from `SettingsStore.ActivePath`; call it again if the configuration is switched). The rules live in the UI-free `EditModeConfigTitle` (Core).
+- Help (11 languages, `docs/` copy, footer 2026-12-05): the Edit mode section mentions the file name, the path tooltip and the shortened long names. No new screenshots.
+- Tests: `EditModeTitleTests` (loaded name and full path, switch, empty / no file, Unicode, long name kept by the model, XAML ellipsis and tooltip, version 3.7.1.0). The overflow layout is a manual check (M1).
+
 ## 3.7.0.0 — row-name box fixes, start a configuration at sign-in, open-configurations-folder button
 
 - **Row-name watermark (Edit mode):** the "Row n" overlay was bound to `GroupViewModel.PlaceholderVisibility`, i.e. to `Name`, which only changes on commit (`UpdateSourceTrigger=Explicit`), so it stayed visible while typing. It is now driven by the TextBox itself in XAML: Visible only when the box has no keyboard focus **and** its own `Text` is empty (`MultiDataTrigger` on `IsKeyboardFocused` and `Text.Length` of `RowNameBox`), so it hides on focus and as soon as text is present and returns after Esc or when an empty field loses focus. Enter / Esc / lost-focus commit logic and `UpdateSourceTrigger=Explicit` unchanged. `PlaceholderVisibility` removed.
