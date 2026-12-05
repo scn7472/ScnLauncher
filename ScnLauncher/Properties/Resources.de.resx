@@ -354,4 +354,44 @@ ScnLauncher wird beendet.</value>
     <value>Die neue Konfiguration konnte nicht gestartet werden: {0}
 {1}</value>
   </data>
+  <data name="CheckExportStartAtLogon" xml:space="preserve">
+    <value>Diese Konfiguration beim Anmelden bei Windows starten</value>
+  </data>
+  <data name="TooltipOpenConfigsFolder" xml:space="preserve">
+    <value>Konfigurationsordner öffnen</value>
+  </data>
+  <data name="MsgOpenConfigsFolderFailedFormat" xml:space="preserve">
+    <value>Der Konfigurationsordner konnte nicht geöffnet werden: {0}</value>
+  </data>
+  <data name="MsgExportDoneWithStartupFormat" xml:space="preserve">
+    <value>Konfiguration exportiert:
+{0}
+
+Verknüpfung:
+{1}
+
+Beim Anmelden starten:
+{2}</value>
+  </data>
+  <data name="MsgExportDoneStartupRemovedFormat" xml:space="preserve">
+    <value>Konfiguration exportiert:
+{0}
+
+Verknüpfung:
+{1}
+
+Die Verknüpfung, die diese Konfiguration beim Anmelden bei Windows gestartet hat, wurde entfernt.</value>
+  </data>
+  <data name="MsgStartupShortcutFailedFormat" xml:space="preserve">
+    <value>Die Konfiguration wurde exportiert nach:
+{0}
+
+Die Desktop-Verknüpfung wurde erstellt:
+{1}
+
+aber die Anmelde-Verknüpfung konnte nicht erstellt, aktualisiert oder entfernt werden:
+{2}
+
+{3}</value>
+  </data>
 </root>

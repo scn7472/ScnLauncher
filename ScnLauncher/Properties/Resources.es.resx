@@ -354,4 +354,44 @@ ScnLauncher se cerrará.</value>
     <value>No se pudo iniciar la nueva configuración: {0}
 {1}</value>
   </data>
+  <data name="CheckExportStartAtLogon" xml:space="preserve">
+    <value>Iniciar esta configuración al iniciar sesión en Windows</value>
+  </data>
+  <data name="TooltipOpenConfigsFolder" xml:space="preserve">
+    <value>Abrir carpeta de configuraciones</value>
+  </data>
+  <data name="MsgOpenConfigsFolderFailedFormat" xml:space="preserve">
+    <value>No se pudo abrir la carpeta de configuraciones: {0}</value>
+  </data>
+  <data name="MsgExportDoneWithStartupFormat" xml:space="preserve">
+    <value>Configuración exportada:
+{0}
+
+Acceso directo:
+{1}
+
+Iniciar al iniciar sesión:
+{2}</value>
+  </data>
+  <data name="MsgExportDoneStartupRemovedFormat" xml:space="preserve">
+    <value>Configuración exportada:
+{0}
+
+Acceso directo:
+{1}
+
+Se ha eliminado el acceso directo que iniciaba esta configuración al iniciar sesión en Windows.</value>
+  </data>
+  <data name="MsgStartupShortcutFailedFormat" xml:space="preserve">
+    <value>La configuración se exportó a:
+{0}
+
+Se creó el acceso directo del escritorio:
+{1}
+
+pero no se pudo crear, actualizar o eliminar el acceso directo de inicio de sesión:
+{2}
+
+{3}</value>
+  </data>
 </root>

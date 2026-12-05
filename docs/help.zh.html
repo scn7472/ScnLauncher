@@ -66,6 +66,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>在某一行上右键单击（不要点在图标上）可进入编辑模式。顶部栏会显示编辑模式标签和版本号。使用退出编辑按钮即可离开。</li>
 <li>在编辑模式中，可以添加一行、删除快捷方式或整行（窗口至少保留一行）、拖动行上的手柄重新排序、通过边缘或右下角调整窗口大小，以及使用“退出”按钮退出应用。</li>
+<li>在编辑模式下，顶部栏中的<strong>文件夹按钮</strong>（位于“添加行”旁边）会在 Windows 资源管理器中打开当前所用设置文件所在的文件夹：默认为 <code>%AppData%\ScnLauncher</code>，或 <code>--config</code> 所指定文件所在的文件夹。如果该文件夹尚不存在，会自动创建。</li>
 <li>拖动图标可在同一行或另一行中移动。一条细缝会标出放置位置。不必进入编辑模式也可以重新排列图标。</li>
 <li>在窗口的空白处单击并拖动，即可在屏幕上移动窗口。</li>
 </ul>
@@ -85,7 +86,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>在编辑模式下，顶部栏下方会出现一行设置：<strong>背景</strong>不透明度（0&nbsp;% = 与以前一样透明）、图标<strong>对齐</strong>（左、中、右），以及按 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>空格</kbd> 将窗口置前时的效果（无、以 Windows 主题色闪烁边框或背景闪烁；如果窗口未获得焦点，任务栏按钮也会闪烁）。</li>
 <li><strong>显示桌面图标</strong>与右键单击桌面 &gt; 查看 &gt; 显示桌面图标相同。除非勾选<strong>退出时询问</strong>，否则退出时不会恢复已隐藏的图标。</li>
-<li>每行上方的文本框可为该行命名（Enter 确认，Esc 取消）。名称为空时显示“第 n 行”。</li>
+<li>每行上方的文本框可为该行命名（Enter 确认，Esc 取消）。该文本框始终不透明，因此窗口后面的文字不会透出来。名称为空时显示“第 n 行”，一旦单击文本框或开始输入，该提示即消失。</li>
 <li>还可以拖放<strong>文件夹</strong>以及<strong>回收站</strong>、<strong>此电脑</strong>等特殊项目。只保存引用，原始项目绝不会被移动。</li>
 </ul>
 <h2>可见行与通知区域图标 (3.1)</h2>
@@ -113,6 +114,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>导出配置</strong>（设置行）打开“导出配置”窗口 (3.6)。<strong>文件：</strong>输入路径或单击“...”进行选择；没有扩展名的名称会加上 <code>.json</code>，文件夹必须存在，ScnLauncher 当前正在使用的文件会被拒绝，已有文件只有在您确认后才会被替换。该文件只包含屏幕上可见的行，因此即使在编辑模式下也不会显示其他行。桌面上会创建一个同名快捷方式（如果名称已被占用则添加“ (2)”、“ (3)”…），用该文件启动 ScnLauncher。正在运行的 ScnLauncher 继续使用自己的文件。</li>
 <li><strong>图标：</strong>从附带的仙人掌图标中选择一个（标准、蓝色、青绿色、紫色、红色、橙色、金色、粉色、棕色、石板灰）。它保存在导出的文件中，并用于其快捷方式、窗口、任务栏按钮和通知区域图标，便于识别每个启动器。标准即通常的 ScnLauncher 图标。</li>
 <li><strong>从当前配置中移除可见行</strong>（默认不勾选）：文件和快捷方式写入后，导出的行会从正在运行的配置中删除；该配置保留隐藏的行并切换到“全部”集合。当所有行都可见时此选项不可用，因此当前配置永远不会被清空。</li>
+<li><strong>登录 Windows 时启动此配置</strong>（默认不勾选）：在您自己的“启动”文件夹（<code>shell:startup</code>）中创建一个快捷方式，其目标、参数和图标与桌面快捷方式相同；无需管理员权限。如果所选文件已有启动快捷方式，该复选框会预先勾选，因此再次导出会保留它。取消勾选只会删除该配置的启动快捷方式。如果无法创建、更新或删除快捷方式，会显示警告，导出仍然保留。</li>
 <li><strong>建议的文件名 (3.6.1)：</strong>第一个可见行的名称（文件名中不允许的字符替换为“_”），如果文件已存在则添加“ (2)”、“ (3)”…；没有名称的行使用通常的名称。<strong>启动新配置</strong>与“确定”相同，然后用新文件启动 ScnLauncher。</li>
 <li><strong>在两个 ScnLauncher 窗口之间 (3.6.1)：</strong>将图标从一个窗口拖到另一个窗口的行中即可移动；松开时按住 <kbd>Ctrl</kbd> 则为复制。行只能在其所在的窗口内重新排序。</li>
 <li><strong>任务栏 (3.6)：</strong>每个设置文件都有自己的任务栏按钮，因此从导出的快捷方式启动的启动器不会被合并，固定到任务栏的启动器会用同一个文件再次启动。</li>
@@ -137,7 +139,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <h2>屏幕截图</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="普通模式" style="max-width:100%;height:auto"><figcaption>普通模式</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="编辑模式" style="max-width:100%;height:auto"><figcaption>编辑模式</figcaption></figure>
-<footer>最后更新：2026-12-03</footer>
+<footer>最后更新：2026-12-05</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

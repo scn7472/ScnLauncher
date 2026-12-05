@@ -354,4 +354,44 @@ ScnLauncher will close.</value>
     <value>The new configuration could not be started: {0}
 {1}</value>
   </data>
+  <data name="CheckExportStartAtLogon" xml:space="preserve">
+    <value>Start this configuration when I sign in to Windows</value>
+  </data>
+  <data name="TooltipOpenConfigsFolder" xml:space="preserve">
+    <value>Open configurations folder</value>
+  </data>
+  <data name="MsgOpenConfigsFolderFailedFormat" xml:space="preserve">
+    <value>The configurations folder could not be opened: {0}</value>
+  </data>
+  <data name="MsgExportDoneWithStartupFormat" xml:space="preserve">
+    <value>Configuration exported:
+{0}
+
+Shortcut:
+{1}
+
+Start when I sign in:
+{2}</value>
+  </data>
+  <data name="MsgExportDoneStartupRemovedFormat" xml:space="preserve">
+    <value>Configuration exported:
+{0}
+
+Shortcut:
+{1}
+
+The shortcut that started this configuration when you sign in to Windows has been removed.</value>
+  </data>
+  <data name="MsgStartupShortcutFailedFormat" xml:space="preserve">
+    <value>The configuration was exported to:
+{0}
+
+The desktop shortcut was created:
+{1}
+
+but the sign-in shortcut could not be created, updated or removed:
+{2}
+
+{3}</value>
+  </data>
 </root>

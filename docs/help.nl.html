@@ -66,6 +66,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>Klik met de rechtermuisknop op een rij (niet op een pictogram) om de bewerkingsmodus te openen. De bovenbalk toont het label van de bewerkingsmodus en de versie. Verlaat de modus met de bijbehorende knop.</li>
 <li>In de bewerkingsmodus kun je een rij toevoegen, een snelkoppeling of een rij verwijderen (het venster houdt altijd minstens één rij), rijen herschikken via de greep, het venster vergroten of verkleinen via de randen of de rechterbenedenhoek, en de toepassing afsluiten met de knop Afsluiten.</li>
+<li>In de bewerkingsmodus opent de <strong>mapknop</strong> in de bovenbalk (naast Rij toevoegen) in Windows Verkenner de map van het gebruikte instellingenbestand: standaard <code>%AppData%\ScnLauncher</code>, of de map van het bestand dat met <code>--config</code> is opgegeven. De map wordt gemaakt als die nog niet bestaat.</li>
 <li>Sleep een pictogram om het in dezelfde rij of naar een andere rij te verplaatsen. Een smalle opening toont de neerzetpositie. Pictogrammen kun je ook buiten de bewerkingsmodus herschikken.</li>
 <li>Klik in een leeg gebied van het venster en sleep om het venster op het scherm te verplaatsen.</li>
 </ul>
@@ -85,7 +86,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>In bewerkingsmodus verschijnt onder de bovenbalk een instellingenrij: dekking van de <strong>achtergrond</strong> (0&nbsp;% = transparant, zoals voorheen), <strong>uitlijning</strong> van de pictogrammen (links, midden, rechts) en het effect wanneer <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Spatie</kbd> het venster naar voren haalt (geen, knipperende rand in de Windows-accentkleur of flitsende achtergrond; de taakbalkknop knippert ook als het venster de focus niet kreeg).</li>
 <li><strong>Bureaubladpictogrammen weergeven</strong> werkt als rechtsklik op het bureaublad &gt; Beeld &gt; Bureaubladpictogrammen weergeven. Verborgen pictogrammen worden bij afsluiten alleen hersteld als <strong>Bij afsluiten vragen</strong> is aangevinkt.</li>
-<li>Boven elke rij geeft een tekstvak de rij een naam (Enter bevestigt, Esc annuleert). Een lege naam toont “Rij n”.</li>
+<li>Boven elke rij geeft een tekstvak de rij een naam (Enter bevestigt, Esc annuleert). Het is altijd ondoorzichtig, zodat tekst achter het venster nooit doorschemert. Een lege naam toont “Rij n”, dat verdwijnt zodra je in het vak klikt of typt.</li>
 <li>U kunt ook <strong>mappen</strong> en speciale items zoals de <strong>Prullenbak</strong> of <strong>Deze pc</strong> neerzetten. Alleen een verwijzing wordt opgeslagen; het origineel wordt nooit verplaatst.</li>
 </ul>
 <h2>Zichtbare rijen en systeemvakpictogram (3.1)</h2>
@@ -113,6 +114,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>Configuratie exporteren</strong> (instellingenrij) opent het venster Configuratie exporteren (3.6). <strong>Bestand:</strong> typ een pad of klik op "..." om er een te kiezen; een naam zonder extensie krijgt <code>.json</code>, de map moet bestaan, het bestand dat ScnLauncher nu gebruikt wordt geweigerd, en een bestaand bestand wordt pas na uw bevestiging vervangen. Het bestand bevat alleen de rijen die op het scherm zichtbaar zijn en toont dus geen andere rijen, ook niet in de bewerkingsmodus. Op het bureaublad wordt een snelkoppeling met dezelfde naam gemaakt (met " (2)", " (3)"… als die naam al bestaat) die ScnLauncher met dat bestand start. De actieve ScnLauncher houdt zijn eigen bestand.</li>
 <li><strong>Pictogram:</strong> kies een van de meegeleverde cactuspictogrammen (Standaard, Blauw, Turquoise, Paars, Rood, Oranje, Goud, Roze, Bruin, Leisteen). Het wordt opgeslagen in het geëxporteerde bestand en gebruikt door de snelkoppeling, het venster, de taakbalkknop en het systeemvakpictogram, zodat elke launcher makkelijk te herkennen is. Standaard is het gewone ScnLauncher-pictogram.</li>
 <li><strong>De zichtbare rijen uit de huidige configuratie verwijderen</strong> (standaard uit): zodra het bestand en de snelkoppeling zijn geschreven, worden de geëxporteerde rijen uit de actieve configuratie verwijderd; die houdt haar verborgen rijen en schakelt naar de set Alle. De optie is niet beschikbaar als alle rijen zichtbaar zijn, zodat de huidige configuratie nooit leeg raakt.</li>
+<li><strong>Deze configuratie starten wanneer ik me aanmeld bij Windows</strong> (standaard uitgeschakeld): maakt in je eigen map Opstarten (<code>shell:startup</code>) een snelkoppeling met hetzelfde doel, dezelfde argumenten en hetzelfde pictogram als die op het bureaublad; beheerdersrechten zijn niet nodig. Het vakje is al aangevinkt als er een opstartsnelkoppeling voor het gekozen bestand bestaat, zodat opnieuw exporteren die behoudt. Uitvinken verwijdert alleen de opstartsnelkoppeling van die configuratie. Kan de snelkoppeling niet worden gemaakt, bijgewerkt of verwijderd, dan verschijnt een waarschuwing en blijft de export bewaard.</li>
 <li><strong>Voorgestelde bestandsnaam (3.6.1):</strong> de naam van de eerste zichtbare rij (tekens die niet in bestandsnamen mogen, worden "_"), met " (2)", " (3)"… als het bestand al bestaat; een rij zonder naam geeft de gewone naam. <strong>Nieuwe configuratie starten</strong> doet hetzelfde als OK en start daarna ScnLauncher met het nieuwe bestand.</li>
 <li><strong>Tussen twee ScnLauncher-vensters (3.6.1):</strong> sleep een pictogram van het ene venster naar een rij van het andere om het te verplaatsen; houd <kbd>Ctrl</kbd> ingedrukt bij het loslaten om het te kopiëren. Rijen kunnen alleen binnen hun eigen venster worden verplaatst.</li>
 <li><strong>Taakbalk (3.6):</strong> elk instellingenbestand heeft een eigen taakbalkknop, dus launchers die via geëxporteerde snelkoppelingen zijn gestart worden niet gegroepeerd, en een aan de taakbalk vastgemaakte launcher start opnieuw met hetzelfde bestand.</li>
@@ -137,7 +139,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <h2>Schermafbeeldingen</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Normale modus" style="max-width:100%;height:auto"><figcaption>Normale modus</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Bewerkingsmodus" style="max-width:100%;height:auto"><figcaption>Bewerkingsmodus</figcaption></figure>
-<footer>Laatst bijgewerkt: 2026-12-03</footer>
+<footer>Laatst bijgewerkt: 2026-12-05</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

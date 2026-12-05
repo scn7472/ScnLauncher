@@ -4,6 +4,15 @@
 ScnLauncher is a small desktop launcher for Windows: a compact, borderless window with your shortcuts arranged in rows.
 Settings are stored per user in %AppData%\ScnLauncher\settings.json and are kept when you uninstall or upgrade.
 
+3.7.0.0 - start at sign-in, folder button, name box fixes
+----------------------------------------------------------
+
+- New check box in the Export config window: "Start this configuration when I sign in to Windows". It puts a shortcut in your own Startup folder (same icon as the desktop shortcut). It is unchecked by default, and checked automatically when that configuration already starts at sign-in; unchecking it removes only that configuration's Startup shortcut.
+- In Edit mode, a new folder button in the top bar opens the folder of the settings file in use (it is created if missing).
+- The row-name box is now fully opaque, so text behind the window no longer shows through it.
+- The "Row n" hint in the row-name box disappears as soon as you click the box or type.
+- Help updated in all 11 languages.
+
 3.6.1.0 - drag between windows, start the new configuration
 ------------------------------------------------------------
 

@@ -354,4 +354,44 @@ ScnLauncher を終了します。</value>
     <value>新しい設定を開始できませんでした: {0}
 {1}</value>
   </data>
+  <data name="CheckExportStartAtLogon" xml:space="preserve">
+    <value>Windows にサインインしたときにこの設定を開始する</value>
+  </data>
+  <data name="TooltipOpenConfigsFolder" xml:space="preserve">
+    <value>設定フォルダーを開く</value>
+  </data>
+  <data name="MsgOpenConfigsFolderFailedFormat" xml:space="preserve">
+    <value>設定フォルダーを開けませんでした: {0}</value>
+  </data>
+  <data name="MsgExportDoneWithStartupFormat" xml:space="preserve">
+    <value>設定をエクスポートしました:
+{0}
+
+ショートカット:
+{1}
+
+サインイン時に開始:
+{2}</value>
+  </data>
+  <data name="MsgExportDoneStartupRemovedFormat" xml:space="preserve">
+    <value>設定をエクスポートしました:
+{0}
+
+ショートカット:
+{1}
+
+Windows へのサインイン時にこの設定を開始していたショートカットを削除しました。</value>
+  </data>
+  <data name="MsgStartupShortcutFailedFormat" xml:space="preserve">
+    <value>設定は次の場所にエクスポートされました:
+{0}
+
+デスクトップのショートカットを作成しました:
+{1}
+
+ただし、サインイン時のショートカットを作成、更新、または削除できませんでした:
+{2}
+
+{3}</value>
+  </data>
 </root>

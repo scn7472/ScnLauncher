@@ -354,4 +354,44 @@ O ScnLauncher será fechado.</value>
     <value>Não foi possível iniciar a nova configuração: {0}
 {1}</value>
   </data>
+  <data name="CheckExportStartAtLogon" xml:space="preserve">
+    <value>Iniciar esta configuração quando eu iniciar sessão no Windows</value>
+  </data>
+  <data name="TooltipOpenConfigsFolder" xml:space="preserve">
+    <value>Abrir pasta das configurações</value>
+  </data>
+  <data name="MsgOpenConfigsFolderFailedFormat" xml:space="preserve">
+    <value>Não foi possível abrir a pasta das configurações: {0}</value>
+  </data>
+  <data name="MsgExportDoneWithStartupFormat" xml:space="preserve">
+    <value>Configuração exportada:
+{0}
+
+Atalho:
+{1}
+
+Atalho de início de sessão:
+{2}</value>
+  </data>
+  <data name="MsgExportDoneStartupRemovedFormat" xml:space="preserve">
+    <value>Configuração exportada:
+{0}
+
+Atalho:
+{1}
+
+O atalho que iniciava esta configuração ao iniciar sessão no Windows foi removido.</value>
+  </data>
+  <data name="MsgStartupShortcutFailedFormat" xml:space="preserve">
+    <value>A configuração foi exportada para:
+{0}
+
+O atalho da área de trabalho foi criado:
+{1}
+
+mas não foi possível criar, atualizar ou remover o atalho de início de sessão:
+{2}
+
+{3}</value>
+  </data>
 </root>

@@ -43,10 +43,7 @@ namespace ScnLauncher.ViewModels
             set
             {
                 if (Set(ref _name, value ?? ""))
-                {
                     Raise(nameof(DisplayName));
-                    Raise(nameof(PlaceholderVisibility));
-                }
             }
         }
 
@@ -69,9 +66,6 @@ namespace ScnLauncher.ViewModels
 
         /// <summary>Name, or the placeholder when empty.</summary>
         public string DisplayName => string.IsNullOrWhiteSpace(Name) ? Placeholder : Name;
-
-        /// <summary>Placeholder text visible only while the name is empty.</summary>
-        public Visibility PlaceholderVisibility => string.IsNullOrEmpty(Name) ? Visibility.Visible : Visibility.Collapsed;
 
         /// <summary>Icons in display order (may include one gap marker while dragging).</summary>
         public ObservableCollection<AppItemViewModel> Apps { get; } = new ObservableCollection<AppItemViewModel>();

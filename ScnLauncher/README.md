@@ -26,7 +26,7 @@ Only the current Windows user store is used. The file stores the position and ro
 
 ## Export config (3.6)
 
-Edit mode settings row → **Export config**: pick the file, the icon of the new launcher (stored as `WindowIcon` in the exported JSON) and, optionally, remove the exported rows from the current configuration (disabled when every row is visible). A desktop shortcut starts ScnLauncher with `--config` on the new file; each settings file gets its own taskbar button.
+Edit mode settings row → **Export config**: pick the file, the icon of the new launcher (stored as `WindowIcon` in the exported JSON) and, optionally, remove the exported rows from the current configuration (disabled when every row is visible). A desktop shortcut starts ScnLauncher with `--config` on the new file; each settings file gets its own taskbar button. 3.7: **Start this configuration when I sign in to Windows** (unchecked by default; pre-checked when a Startup shortcut for that file exists) writes the same shortcut in the per-user Startup folder; unchecking removes only that configuration's Startup shortcut. In Edit mode a folder button in the top bar opens the folder of the active settings file.
 
 ## Layout
 
@@ -36,7 +36,7 @@ Edit mode settings row → **Export config**: pick the file, the icon of the new
 - `Services/` — persist, icons, launch, shortcuts, help
 - `Models/Dtos.cs` — JSON only
 - `Native/Shell32.cs` — P/Invoke; `Native/ShellProperties.cs` — shell links and AppUserModel properties (3.6)
-- `Views/ExportDialog.cs` — Export config window (file, icon, remove the visible rows) (3.6)
+- `Views/ExportDialog.cs` — Export config window (file, icon, remove the visible rows, start at sign-in) (3.6, 3.7)
 - `Icons/` — bundled cactus icons, copied to `Icons\` next to the exe (3.6)
 - `Help/` — localized HTML help (11 languages, also published in `docs/` for GitHub Pages), copied to the output folder
 

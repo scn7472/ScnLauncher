@@ -354,4 +354,44 @@ ScnLauncher будет закрыт.</value>
     <value>Не удалось запустить новую конфигурацию: {0}
 {1}</value>
   </data>
+  <data name="CheckExportStartAtLogon" xml:space="preserve">
+    <value>Запускать эту конфигурацию при входе в Windows</value>
+  </data>
+  <data name="TooltipOpenConfigsFolder" xml:space="preserve">
+    <value>Открыть папку конфигураций</value>
+  </data>
+  <data name="MsgOpenConfigsFolderFailedFormat" xml:space="preserve">
+    <value>Не удалось открыть папку конфигураций: {0}</value>
+  </data>
+  <data name="MsgExportDoneWithStartupFormat" xml:space="preserve">
+    <value>Конфигурация экспортирована:
+{0}
+
+Ярлык:
+{1}
+
+Запуск при входе:
+{2}</value>
+  </data>
+  <data name="MsgExportDoneStartupRemovedFormat" xml:space="preserve">
+    <value>Конфигурация экспортирована:
+{0}
+
+Ярлык:
+{1}
+
+Ярлык, запускавший эту конфигурацию при входе в Windows, удалён.</value>
+  </data>
+  <data name="MsgStartupShortcutFailedFormat" xml:space="preserve">
+    <value>Конфигурация экспортирована в:
+{0}
+
+Ярлык на рабочем столе создан:
+{1}
+
+но не удалось создать, обновить или удалить ярлык автозапуска при входе:
+{2}
+
+{3}</value>
+  </data>
 </root>

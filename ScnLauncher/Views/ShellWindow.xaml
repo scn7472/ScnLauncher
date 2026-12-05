@@ -118,6 +118,7 @@
                     <DockPanel>
                         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
                             <Button Style="{StaticResource Tiny}" Content="&#xE710;" Command="{Binding AddGroupCommand}" ToolTip="{x:Static props:Resources.TooltipAddRow}" Margin="8,0,0,0"/>
+                            <Button Style="{StaticResource Tiny}" Content="&#xE8B7;" Click="OpenConfigsFolder_Click" ToolTip="{x:Static props:Resources.TooltipOpenConfigsFolder}" Margin="8,0,0,0"/>
                             <Button Style="{StaticResource Tiny}" Content="&#xE897;" Command="{Binding OpenHelpCommand}" ToolTip="{x:Static props:Resources.MenuHelp}" Margin="8,0,0,0"/>
                             <Button Style="{StaticResource Tiny}" Content="&#xE65F;" Command="{Binding ExitEditCommand}" ToolTip="{x:Static props:Resources.TooltipExitEditMode}"/>
                             <Button Style="{StaticResource Tiny}" Content="&#xE7E8;" Command="{Binding ExitCommand}" ToolTip="{x:Static props:Resources.MenuExit}" Margin="8,0,0,0"/>
@@ -185,14 +186,30 @@
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="4,0,0,3"
                                         Visibility="{Binding DataContext.EditVisibility, RelativeSource={RelativeSource AncestorType=Window}}">
                             <Grid>
-                                <TextBox Width="170" FontSize="11" Padding="2,1"
-                                         Background="#66000000" Foreground="White" CaretBrush="White" BorderBrush="#55FFFFFF"
+                                <!-- 3.7: fully opaque dark fill (#FF202020, alpha FF) so text under the window never shows through; not SystemColors.WindowBrush (white text on a light theme). -->
+                                <TextBox x:Name="RowNameBox" Width="170" FontSize="11" Padding="2,1"
+                                         Background="#FF202020" Foreground="White" CaretBrush="White" BorderBrush="#55FFFFFF"
                                          Text="{Binding Name, UpdateSourceTrigger=Explicit}"
                                          ToolTip="{x:Static props:Resources.TooltipRowName}"
                                          KeyDown="RowName_KeyDown" LostKeyboardFocus="RowName_LostFocus"/>
+                                <!-- 3.7: "Row n" shows only while the TextBox has no keyboard focus AND its own Text is empty (not bound to Name: Name only changes on commit, Explicit). -->
                                 <TextBlock Text="{Binding Placeholder}" IsHitTestVisible="False" FontSize="11"
-                                           Foreground="#88FFFFFF" Margin="5,2,0,0"
-                                           Visibility="{Binding PlaceholderVisibility}"/>
+                                           Foreground="#88FFFFFF" Margin="5,2,0,0">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition Binding="{Binding IsKeyboardFocused, ElementName=RowNameBox}" Value="False"/>
+                                                        <Condition Binding="{Binding Text.Length, ElementName=RowNameBox}" Value="0"/>
+                                                    </MultiDataTrigger.Conditions>
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </MultiDataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
                             </Grid>
                             <CheckBox Style="{StaticResource SetCheck}" Margin="8,0,0,0"
                                       Content="{x:Static props:Resources.LabelRowVisible}" IsChecked="{Binding IsShown}"/>

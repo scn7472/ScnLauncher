@@ -12,13 +12,17 @@ namespace ScnLauncher.Views
     /// <summary>Choices made in the Export config window (3.6).</summary>
     public sealed class ExportChoice
     {
-        internal ExportChoice(string path, string iconFile, bool removeRows, bool start)
+        internal ExportChoice(string path, string iconFile, bool removeRows, bool start, bool startAtLogon)
         {
             Path = path;
             IconFile = iconFile;
             RemoveRows = removeRows;
             Start = start;
+            StartAtLogon = startAtLogon;
         }
+
+        /// <summary>3.7: "Start this configuration when I sign in to Windows" is checked (create/replace the Startup shortcut); unchecked removes this config's Startup shortcut if any.</summary>
+        public bool StartAtLogon { get; }
 
         /// <summary>3.6.1: "Start the new configuration" was clicked: start it once the export succeeded.</summary>
         public bool Start { get; }
@@ -55,7 +59,9 @@ namespace ScnLauncher.Views
         /// <param name="exeDir">Folder of ScnLauncher.exe (bundled icons).</param>
         /// <param name="currentIconPath">Resolved icon of the running config, or null (selects Standard).</param>
         /// <param name="canRemoveRows">False when every row is visible: the check box is disabled.</param>
-        public static ExportChoice? Show(Window owner, string activeConfigPath, string? setName, string? firstVisibleRowName, string exeDir, string? currentIconPath, bool canRemoveRows)
+        /// <param name="startupShortcuts">3.7: shortcuts already in the per-user Startup folder (read once); the sign-in check box starts checked when one of them starts the chosen file.</param>
+        public static ExportChoice? Show(Window owner, string activeConfigPath, string? setName, string? firstVisibleRowName, string exeDir, string? currentIconPath, bool canRemoveRows,
+            System.Collections.Generic.IReadOnlyList<StartupShortcutInfo> startupShortcuts)
         {
             // File
             string folder = "";
@@ -110,6 +116,20 @@ namespace ScnLauncher.Views
                 };
             }
 
+            // 3.7: start when I sign in (per-user Startup folder). Unchecked unless a Startup shortcut already starts this file.
+            var logon = new CheckBox
+            {
+                Content = Lang.CheckExportStartAtLogon,
+                IsChecked = false,
+                Margin = new Thickness(0, 0, 0, 4)
+            };
+            void RefreshLogon()
+            {
+                logon.IsChecked = ExportRules.TryNormalizePath(fileBox.Text, out var p) && StartupShortcutPlan.IsStartupEnabled(p, startupShortcuts);
+            }
+            fileBox.TextChanged += (_, __) => RefreshLogon();
+            RefreshLogon();
+
             var start = new Button { Content = Lang.ButtonStartNewConfig, MinWidth = 80, Padding = new Thickness(8, 1, 8, 1), Margin = new Thickness(0, 0, 8, 0) };
             var ok = new Button { Content = Lang.ButtonOK, IsDefault = true, MinWidth = 80, Margin = new Thickness(0, 0, 8, 0) };
             var cancel = new Button { Content = Lang.ButtonCancel, IsCancel = true, MinWidth = 80 };
@@ -122,7 +142,7 @@ namespace ScnLauncher.Views
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            for (int i = 0; i < 5; i++) grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            for (int i = 0; i < 6; i++) grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             var fileLabel = new Label { Content = Lang.LabelExportFile, Target = fileBox, Padding = new Thickness(0), Margin = new Thickness(0, 3, 10, 8) };
             var iconLabel = new Label { Content = Lang.LabelExportIcon, Target = combo, Padding = new Thickness(0), Margin = new Thickness(0, 6, 10, 8) };
             Place(grid, fileLabel, 0, 0);
@@ -131,8 +151,9 @@ namespace ScnLauncher.Views
             Place(grid, iconLabel, 1, 0);
             Place(grid, combo, 1, 1, 2);
             Place(grid, remove, 2, 0, 3);
-            if (note != null) Place(grid, note, 3, 0, 3);
-            Place(grid, buttons, 4, 0, 3);
+            Place(grid, logon, 3, 0, 3);
+            if (note != null) Place(grid, note, 4, 0, 3);
+            Place(grid, buttons, 5, 0, 3);
 
             var w = new Window
             {
@@ -202,7 +223,7 @@ namespace ScnLauncher.Views
 
             if (w.ShowDialog() != true || resultPath == null) return null;
             var picked = (combo.SelectedItem as ComboBoxItem)?.Tag as IconItem;
-            return new ExportChoice(resultPath, WindowIcons.ToSettingsValue(picked?.Entry.File), canRemoveRows && remove.IsChecked == true, startAfter);
+            return new ExportChoice(resultPath, WindowIcons.ToSettingsValue(picked?.Entry.File), canRemoveRows && remove.IsChecked == true, startAfter, logon.IsChecked == true);
         }
 
         static void Place(Grid grid, UIElement e, int row, int col, int span = 1)

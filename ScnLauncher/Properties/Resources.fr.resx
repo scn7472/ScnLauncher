@@ -354,4 +354,44 @@ ScnLauncher va se fermer.</value>
     <value>Impossible de démarrer la nouvelle configuration : {0}
 {1}</value>
   </data>
+  <data name="CheckExportStartAtLogon" xml:space="preserve">
+    <value>Démarrer cette configuration à l'ouverture de la session</value>
+  </data>
+  <data name="TooltipOpenConfigsFolder" xml:space="preserve">
+    <value>Ouvrir le dossier des configurations</value>
+  </data>
+  <data name="MsgOpenConfigsFolderFailedFormat" xml:space="preserve">
+    <value>Le dossier des configurations n'a pas pu être ouvert : {0}</value>
+  </data>
+  <data name="MsgExportDoneWithStartupFormat" xml:space="preserve">
+    <value>Configuration exportée :
+{0}
+
+Raccourci :
+{1}
+
+Raccourci de démarrage :
+{2}</value>
+  </data>
+  <data name="MsgExportDoneStartupRemovedFormat" xml:space="preserve">
+    <value>Configuration exportée :
+{0}
+
+Raccourci :
+{1}
+
+Le raccourci qui démarrait cette configuration à l'ouverture de la session a été supprimé.</value>
+  </data>
+  <data name="MsgStartupShortcutFailedFormat" xml:space="preserve">
+    <value>La configuration a été exportée vers :
+{0}
+
+Le raccourci du Bureau a été créé :
+{1}
+
+mais le raccourci de démarrage n'a pas pu être créé, mis à jour ou supprimé :
+{2}
+
+{3}</value>
+  </data>
 </root>

@@ -628,5 +628,53 @@ namespace ScnLauncher.Properties {
                 return ResourceManager.GetString("MsgStartNewConfigFailedFormat", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Start this configuration when I sign in to Windows
+        /// </summary>
+        public static string CheckExportStartAtLogon {
+            get {
+                return ResourceManager.GetString("CheckExportStartAtLogon", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Open configurations folder
+        /// </summary>
+        public static string TooltipOpenConfigsFolder {
+            get {
+                return ResourceManager.GetString("TooltipOpenConfigsFolder", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   The configurations folder could not be opened: {0}
+        /// </summary>
+        public static string MsgOpenConfigsFolderFailedFormat {
+            get {
+                return ResourceManager.GetString("MsgOpenConfigsFolderFailedFormat", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Configuration exported: {0}  Shortcut: {1}  Start when I sign in: {2}
+        /// </summary>
+        public static string MsgExportDoneWithStartupFormat {
+            get {
+                return ResourceManager.GetString("MsgExportDoneWithStartupFormat", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Configuration exported, sign-in shortcut removed
+        /// </summary>
+        public static string MsgExportDoneStartupRemovedFormat {
+            get {
+                return ResourceManager.GetString("MsgExportDoneStartupRemovedFormat", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Exported, but the sign-in shortcut could not be created, updated or removed
+        /// </summary>
+        public static string MsgStartupShortcutFailedFormat {
+            get {
+                return ResourceManager.GetString("MsgStartupShortcutFailedFormat", resourceCulture);
+            }
+        }
     }
 }

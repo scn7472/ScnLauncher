@@ -354,4 +354,44 @@ ScnLauncher 将关闭。</value>
     <value>无法启动新配置：{0}
 {1}</value>
   </data>
+  <data name="CheckExportStartAtLogon" xml:space="preserve">
+    <value>登录 Windows 时启动此配置</value>
+  </data>
+  <data name="TooltipOpenConfigsFolder" xml:space="preserve">
+    <value>打开配置文件夹</value>
+  </data>
+  <data name="MsgOpenConfigsFolderFailedFormat" xml:space="preserve">
+    <value>无法打开配置文件夹：{0}</value>
+  </data>
+  <data name="MsgExportDoneWithStartupFormat" xml:space="preserve">
+    <value>配置已导出：
+{0}
+
+快捷方式：
+{1}
+
+登录时启动：
+{2}</value>
+  </data>
+  <data name="MsgExportDoneStartupRemovedFormat" xml:space="preserve">
+    <value>配置已导出：
+{0}
+
+快捷方式：
+{1}
+
+已删除在登录 Windows 时启动此配置的快捷方式。</value>
+  </data>
+  <data name="MsgStartupShortcutFailedFormat" xml:space="preserve">
+    <value>配置已导出到：
+{0}
+
+桌面快捷方式已创建：
+{1}
+
+但无法创建、更新或删除登录时启动的快捷方式：
+{2}
+
+{3}</value>
+  </data>
 </root>

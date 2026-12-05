@@ -354,4 +354,44 @@ ScnLauncher verrà chiuso.</value>
     <value>Impossibile avviare la nuova configurazione: {0}
 {1}</value>
   </data>
+  <data name="CheckExportStartAtLogon" xml:space="preserve">
+    <value>Avvia questa configurazione all'accesso a Windows</value>
+  </data>
+  <data name="TooltipOpenConfigsFolder" xml:space="preserve">
+    <value>Apri cartella delle configurazioni</value>
+  </data>
+  <data name="MsgOpenConfigsFolderFailedFormat" xml:space="preserve">
+    <value>Impossibile aprire la cartella delle configurazioni: {0}</value>
+  </data>
+  <data name="MsgExportDoneWithStartupFormat" xml:space="preserve">
+    <value>Configurazione esportata:
+{0}
+
+Collegamento:
+{1}
+
+Avvio all'accesso:
+{2}</value>
+  </data>
+  <data name="MsgExportDoneStartupRemovedFormat" xml:space="preserve">
+    <value>Configurazione esportata:
+{0}
+
+Collegamento:
+{1}
+
+Il collegamento che avviava questa configurazione all'accesso a Windows è stato rimosso.</value>
+  </data>
+  <data name="MsgStartupShortcutFailedFormat" xml:space="preserve">
+    <value>La configurazione è stata esportata in:
+{0}
+
+Il collegamento sul desktop è stato creato:
+{1}
+
+ma non è stato possibile creare, aggiornare o rimuovere il collegamento di avvio all'accesso:
+{2}
+
+{3}</value>
+  </data>
 </root>

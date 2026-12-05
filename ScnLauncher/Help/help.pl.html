@@ -66,6 +66,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>Kliknij wiersz prawym przyciskiem myszy (nie ikonę), aby wejść w tryb edycji. Górny pasek pokazuje etykietę trybu edycji i wersję. Użyj przycisku, aby go opuścić.</li>
 <li>W trybie edycji możesz dodać wiersz, usunąć skrót lub wiersz (okno zawsze zachowuje co najmniej jeden wiersz), przeciągnąć uchwyt wiersza, aby zmienić kolejność, zmienić rozmiar okna krawędziami lub prawym dolnym rogiem oraz zakończyć aplikację przyciskiem Zakończ.</li>
+<li>W trybie edycji <strong>przycisk folderu</strong> na górnym pasku (obok Dodaj wiersz) otwiera w Eksploratorze Windows folder używanego pliku ustawień: domyślnie <code>%AppData%\ScnLauncher</code> albo folder pliku podanego w <code>--config</code>. Folder jest tworzony, jeśli jeszcze nie istnieje.</li>
 <li>Przeciągnij ikonę, aby przenieść ją w tym samym wierszu lub do innego. Wąska szczelina pokazuje miejsce upuszczenia. Ikony można przestawiać także poza trybem edycji.</li>
 <li>Kliknij pusty obszar okna i przeciągnij, aby przesunąć je na ekranie.</li>
 </ul>
@@ -85,7 +86,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>W trybie edycji pod górnym paskiem pojawia się wiersz ustawień: krycie <strong>tła</strong> (0&nbsp;% = przezroczyste, jak dotąd), <strong>wyrównanie</strong> ikon (do lewej, do środka, do prawej) oraz efekt, gdy <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Spacja</kbd> przywołuje okno na wierzch (brak, pulsująca ramka w kolorze akcentu Windows lub błysk tła; przycisk na pasku zadań także miga, jeśli okno nie uzyskało fokusu).</li>
 <li><strong>Pokaż ikony pulpitu</strong> działa jak prawy klik na pulpicie &gt; Widok &gt; Pokaż ikony pulpitu. Ukryte ikony nie są przywracane przy wyjściu, chyba że zaznaczono <strong>Pytaj przy wyjściu</strong>.</li>
-<li>Nad każdym wierszem pole tekstowe pozwala nadać mu nazwę (Enter zatwierdza, Esc anuluje). Pusta nazwa pokazuje „Wiersz n”.</li>
+<li>Nad każdym wierszem pole tekstowe pozwala nadać mu nazwę (Enter zatwierdza, Esc anuluje). Pole jest zawsze nieprzezroczyste, więc tekst za oknem nigdy nie prześwituje. Pusta nazwa pokazuje „Wiersz n”, co znika, gdy tylko klikniesz pole lub zaczniesz pisać.</li>
 <li>Można też upuszczać <strong>foldery</strong> i elementy specjalne, takie jak <strong>Kosz</strong> czy <strong>Ten komputer</strong>. Zapisywane jest tylko odwołanie; oryginał nigdy nie jest przenoszony.</li>
 </ul>
 <h2>Widoczne wiersze i ikona w obszarze powiadomień (3.1)</h2>
@@ -113,6 +114,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>Eksportuj konfigurację</strong> (wiersz ustawień) otwiera okno Eksportuj konfigurację (3.6). <strong>Plik:</strong> wpisz ścieżkę lub kliknij „...”, aby ją wybrać; nazwa bez rozszerzenia otrzymuje <code>.json</code>, folder musi istnieć, plik używany teraz przez ScnLauncher jest odrzucany, a istniejący plik jest zastępowany dopiero po potwierdzeniu. Plik zawiera tylko wiersze widoczne na ekranie, więc nie pokazuje innych wierszy, nawet w trybie edycji. Na pulpicie tworzony jest skrót o tej samej nazwie (z dopiskiem „ (2)”, „ (3)”…, jeśli nazwa jest zajęta), który uruchamia ScnLauncher z tym plikiem. Działający ScnLauncher zachowuje swój własny plik.</li>
 <li><strong>Ikona:</strong> wybierz jedną z dołączonych ikon kaktusa (Standardowa, Niebieska, Turkusowa, Fioletowa, Czerwona, Pomarańczowa, Złota, Różowa, Brązowa, Grafitowa). Jest zapisywana w wyeksportowanym pliku i używana przez jego skrót, okno, przycisk na pasku zadań i ikonę w obszarze powiadomień, dzięki czemu każdy launcher łatwo rozpoznać. Standardowa to zwykła ikona ScnLauncher.</li>
 <li><strong>Usuń widoczne wiersze z bieżącej konfiguracji</strong> (domyślnie niezaznaczone): po zapisaniu pliku i skrótu wyeksportowane wiersze są usuwane z działającej konfiguracji, która zachowuje ukryte wiersze i przełącza się na zestaw Wszystkie. Opcja jest niedostępna, gdy wszystkie wiersze są widoczne, więc bieżąca konfiguracja nigdy nie zostaje opróżniona.</li>
+<li><strong>Uruchamiaj tę konfigurację po zalogowaniu do systemu Windows</strong> (domyślnie niezaznaczone): tworzy w Twoim własnym folderze Autostart (<code>shell:startup</code>) skrót z tym samym celem, argumentami i ikoną co skrót na pulpicie; nie są potrzebne uprawnienia administratora. Pole jest już zaznaczone, gdy dla wybranego pliku istnieje skrót autostartu, więc ponowny eksport go zachowuje. Odznaczenie usuwa tylko skrót autostartu tej konfiguracji. Jeśli skrótu nie można utworzyć, zaktualizować ani usunąć, wyświetlane jest ostrzeżenie, a eksport zostaje zachowany.</li>
 <li><strong>Proponowana nazwa pliku (3.6.1):</strong> nazwa pierwszego widocznego wiersza (znaki niedozwolone w nazwach plików zamieniane są na „_”), z dopiskiem „ (2)”, „ (3)”…, jeśli plik istnieje; wiersz bez nazwy daje zwykłą nazwę. <strong>Uruchom nową konfigurację</strong> działa jak OK, a następnie uruchamia ScnLauncher z nowym plikiem.</li>
 <li><strong>Między dwoma oknami ScnLauncher (3.6.1):</strong> przeciągnij ikonę z jednego okna do wiersza drugiego, aby ją przenieść; przytrzymaj <kbd>Ctrl</kbd> przy upuszczaniu, aby ją skopiować. Wiersze można przestawiać tylko w ich własnym oknie.</li>
 <li><strong>Pasek zadań (3.6):</strong> każdy plik ustawień ma własny przycisk na pasku zadań, więc launchery uruchomione z wyeksportowanych skrótów nie są grupowane, a launcher przypięty do paska zadań uruchamia się ponownie z tym samym plikiem.</li>
@@ -137,7 +139,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <h2>Zrzuty ekranu</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Tryb normalny" style="max-width:100%;height:auto"><figcaption>Tryb normalny</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Tryb edycji" style="max-width:100%;height:auto"><figcaption>Tryb edycji</figcaption></figure>
-<footer>Ostatnia aktualizacja: 2026-12-03</footer>
+<footer>Ostatnia aktualizacja: 2026-12-05</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

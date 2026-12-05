@@ -66,6 +66,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>Clique com o botão direito numa linha (não num ícone) para entrar no modo de edição. A barra superior mostra o rótulo do modo de edição e a versão. Use o botão para sair.</li>
 <li>No modo de edição pode adicionar uma linha, eliminar um atalho ou uma linha (a janela conserva sempre pelo menos uma linha), arrastar a pega de uma linha para as reordenar, redimensionar a janela pelas margens ou pelo canto inferior direito, e sair da aplicação com o botão Sair.</li>
+<li>No modo de edição, o <strong>botão de pasta</strong> da barra superior (junto a Adicionar linha) abre no Explorador do Windows a pasta do ficheiro de definições em uso: <code>%AppData%\ScnLauncher</code> por predefinição, ou a pasta do ficheiro indicado com <code>--config</code>. A pasta é criada se ainda não existir.</li>
 <li>Arraste um ícone para o mover na mesma linha ou para outra. Um espaço estreito indica a posição de largada. Pode reorganizar ícones sem estar no modo de edição.</li>
 <li>Clique numa área vazia da janela e arraste para a mover no ecrã.</li>
 </ul>
@@ -85,7 +86,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>No modo Edição aparece uma linha de definições sob a barra superior: opacidade do <strong>fundo</strong> (0&nbsp;% = transparente, como antes), <strong>alinhamento</strong> dos ícones (esquerda, centro, direita) e o efeito quando <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espaço</kbd> traz a janela para a frente (nenhum, borda pulsante na cor de destaque do Windows ou flash do fundo; o botão da barra de tarefas também pisca se a janela não obteve o foco).</li>
 <li><strong>Mostrar ícones da área de trabalho</strong> equivale a clique direito na área de trabalho &gt; Ver &gt; Mostrar ícones. Os ícones ocultos não são repostos ao sair, salvo se <strong>Perguntar ao sair</strong> estiver marcado.</li>
-<li>Acima de cada linha, uma caixa de texto permite dar-lhe um nome (Enter confirma, Esc cancela). Um nome vazio mostra «Linha n».</li>
+<li>Acima de cada linha, uma caixa de texto permite dar-lhe um nome (Enter confirma, Esc cancela). É sempre opaca, por isso o texto atrás da janela nunca transparece. Um nome vazio mostra «Linha n», que desaparece assim que clica na caixa ou começa a escrever.</li>
 <li>Também pode largar <strong>pastas</strong> e elementos especiais como a <strong>Reciclagem</strong> ou <strong>Este PC</strong>. Só é guardada uma referência; o original nunca é movido.</li>
 </ul>
 <h2>Linhas visíveis e ícone de notificação (3.1)</h2>
@@ -113,6 +114,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>Exportar configuração</strong> (linha de configurações) abre a janela Exportar configuração (3.6). <strong>Arquivo:</strong> digite um caminho ou clique em "..." para escolher um; um nome sem extensão recebe <code>.json</code>, a pasta tem de existir, o arquivo que o ScnLauncher está usando agora é recusado e um arquivo existente só é substituído após a sua confirmação. O arquivo contém apenas as linhas visíveis na tela, portanto não mostra outras linhas, nem no modo de edição. É criado na área de trabalho um atalho com o mesmo nome (acrescentando " (2)", " (3)"… se o nome já existir) que inicia o ScnLauncher com esse arquivo. O ScnLauncher em execução mantém o seu próprio arquivo.</li>
 <li><strong>Ícone:</strong> escolha um dos ícones de cacto incluídos (Padrão, Azul, Turquesa, Roxo, Vermelho, Laranja, Dourado, Rosa, Marrom, Ardósia). Ele é salvo no arquivo exportado e usado pelo atalho, pela janela, pelo botão na barra de tarefas e pelo ícone na área de notificação, para reconhecer facilmente cada inicializador. Padrão é o ícone habitual do ScnLauncher.</li>
 <li><strong>Remover as linhas visíveis da configuração atual</strong> (desmarcado por padrão): depois de gravados o arquivo e o atalho, as linhas exportadas são excluídas da configuração em execução, que mantém as linhas ocultas e passa para o conjunto Todas. A opção não está disponível quando todas as linhas estão visíveis, portanto a configuração atual nunca fica vazia.</li>
+<li><strong>Iniciar esta configuração quando eu iniciar sessão no Windows</strong> (desmarcada por predefinição): cria na sua própria pasta Arranque (<code>shell:startup</code>) um atalho com o mesmo destino, os mesmos argumentos e o mesmo ícone que o do ambiente de trabalho; não são necessários direitos de administrador. A caixa já aparece marcada quando existe um atalho de arranque para o ficheiro escolhido, pelo que exportar de novo o mantém. Desmarcá-la remove apenas o atalho de arranque dessa configuração. Se o atalho não puder ser criado, atualizado ou removido, é mostrado um aviso e a exportação é mantida.</li>
 <li><strong>Nome de arquivo proposto (3.6.1):</strong> o nome da primeira linha visível (caracteres não permitidos em nomes de arquivo viram "_"), com " (2)", " (3)"… se o arquivo já existir; uma linha sem nome dá o nome habitual. <strong>Iniciar a nova configuração</strong> faz o mesmo que OK e depois inicia o ScnLauncher com o novo arquivo.</li>
 <li><strong>Entre duas janelas do ScnLauncher (3.6.1):</strong> arraste um ícone de uma janela para uma linha da outra para movê-lo; mantenha <kbd>Ctrl</kbd> ao soltar para copiá-lo. As linhas só podem ser reordenadas dentro da própria janela.</li>
 <li><strong>Barra de tarefas (3.6):</strong> cada arquivo de configurações tem o seu próprio botão na barra de tarefas, portanto os inicializadores abertos por atalhos exportados não são agrupados, e um inicializador fixado na barra de tarefas volta a abrir com o mesmo arquivo.</li>
@@ -137,7 +139,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <h2>Capturas de tela</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Modo normal" style="max-width:100%;height:auto"><figcaption>Modo normal</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Modo de edição" style="max-width:100%;height:auto"><figcaption>Modo de edição</figcaption></figure>
-<footer>Última atualização: 2026-12-03</footer>
+<footer>Última atualização: 2026-12-05</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

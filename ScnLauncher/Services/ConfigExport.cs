@@ -82,6 +82,49 @@ namespace ScnLauncher.Services
             File.WriteAllText(path, SettingsStore.ToJson(settings), new UTF8Encoding(false));
         }
 
+        /// <summary>The per-user Startup folder (<c>shell:startup</c>), or an empty string when Windows does not know it (3.7).</summary>
+        public static string StartupFolder => Environment.GetFolderPath(Environment.SpecialFolder.Startup) ?? "";
+
+        /// <summary>
+        /// 3.7: the <c>.lnk</c> files of <paramref name="folder"/> with their arguments (unreadable shortcuts and a
+        /// missing folder are skipped), for <see cref="StartupShortcutPlan"/>. Not recursive.
+        /// </summary>
+        public static System.Collections.Generic.List<StartupShortcutInfo> ReadStartupShortcuts(string folder)
+        {
+            var list = new System.Collections.Generic.List<StartupShortcutInfo>();
+            try
+            {
+                if (string.IsNullOrWhiteSpace(folder) || !Directory.Exists(folder)) return list;
+                foreach (var lnk in Directory.GetFiles(folder, "*.lnk"))
+                {
+                    var r = ShortcutResolver.Resolve(lnk);
+                    if (r != null) list.Add(new StartupShortcutInfo(lnk, r.Arguments));
+                }
+            }
+            catch (Exception) { }
+            return list;
+        }
+
+        /// <summary>
+        /// 3.7: runs <paramref name="plan"/> for <paramref name="configFile"/>: Create/Replace write the shortcut like the
+        /// desktop one (same arguments, icon and AppUserModel properties), Remove deletes that one <c>.lnk</c> only.
+        /// Throws on failure (the caller shows a warning and keeps the export).
+        /// </summary>
+        public static void ApplyStartupPlan(StartupPlan plan, string configFile, string? iconPath)
+        {
+            if (plan.Path == null) return;
+            switch (plan.Action)
+            {
+                case StartupAction.Create:
+                case StartupAction.Replace:
+                    CreateShortcut(plan.Path, configFile, iconPath);
+                    break;
+                case StartupAction.Remove:
+                    if (File.Exists(plan.Path)) File.Delete(plan.Path);
+                    break;
+            }
+        }
+
         /// <summary>Full path of the running ScnLauncher.exe.</summary>
         public static string ExePath => Assembly.GetEntryAssembly()?.Location ?? Assembly.GetExecutingAssembly().Location;
 

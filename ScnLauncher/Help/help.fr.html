@@ -66,6 +66,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>Clic droit sur une ligne (pas sur une icône) pour passer en mode édition. La barre du haut affiche le libellé du mode édition et la version. Utilisez le bouton pour quitter ce mode.</li>
 <li>En mode édition, vous pouvez ajouter une ligne, supprimer un raccourci ou une ligne (la fenêtre conserve toujours au moins une ligne), faire glisser la poignée d’une ligne pour les réordonner, redimensionner la fenêtre par les bords ou le coin inférieur droit, et quitter l’application avec le bouton Quitter.</li>
+<li>En mode édition, le <strong>bouton dossier</strong> de la barre supérieure (à côté d’Ajouter une ligne) ouvre dans l’Explorateur Windows le dossier du fichier de paramètres utilisé : <code>%AppData%\ScnLauncher</code> par défaut, ou le dossier du fichier donné avec <code>--config</code>. Le dossier est créé s’il n’existe pas encore.</li>
 <li>Glissez une icône pour la déplacer dans la même ligne ou vers une autre. Un mince espace indique l’emplacement de dépôt. Vous pouvez réorganiser les icônes hors du mode édition.</li>
 <li>Cliquez dans une zone vide de la fenêtre et glissez pour la déplacer à l’écran.</li>
 </ul>
@@ -85,7 +86,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>En mode Édition, une ligne de réglages apparaît sous la barre du haut : opacité du <strong>fond</strong> (0&nbsp;% = transparent, comme avant), <strong>alignement</strong> des icônes (gauche, centre, droite) et effet joué quand <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd> ramène la fenêtre au premier plan (aucun, bordure clignotante dans la couleur d’accentuation de Windows, ou flash du fond ; le bouton de la barre des tâches clignote aussi si la fenêtre n’a pas pu prendre le focus).</li>
 <li><strong>Afficher les icônes du bureau</strong> agit comme clic droit sur le bureau &gt; Affichage &gt; Afficher les icônes du bureau. Les icônes masquées ne sont pas réaffichées à la sortie, sauf si <strong>Demander à la sortie</strong> est coché.</li>
-<li>Au-dessus de chaque ligne, une zone de texte permet de la nommer (Entrée valide, Échap annule). Un nom vide affiche « Ligne n ».</li>
+<li>Au-dessus de chaque ligne, une zone de texte permet de la nommer (Entrée valide, Échap annule). Elle est toujours opaque : le texte situé derrière la fenêtre ne transparaît jamais. Un nom vide affiche « Ligne n », qui disparaît dès que vous cliquez dans la zone ou saisissez du texte.</li>
 <li>Vous pouvez aussi déposer des <strong>dossiers</strong> et des éléments spéciaux comme la <strong>Corbeille</strong> ou <strong>Ce PC</strong>. Seule une référence est mémorisée ; l’original n’est jamais déplacé.</li>
 </ul>
 <h2>Lignes visibles et icône de notification (3.1)</h2>
@@ -113,6 +114,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>Exporter la config</strong> (ligne de réglages) ouvre la fenêtre Exporter la config (3.6). <strong>Fichier :</strong> tapez un chemin ou cliquez sur « ... » pour en choisir un ; un nom sans extension reçoit <code>.json</code>, le dossier doit exister, le fichier utilisé actuellement par ScnLauncher est refusé, et un fichier existant n’est remplacé qu’après confirmation. Le fichier ne contient que les lignes visibles à l’écran (cases Visible telles qu’affichées) : il n’affiche aucune autre ligne, même en mode Édition. Un raccourci du même nom est créé sur le bureau (avec « (2) », « (3) »… si ce nom existe déjà) qui lance ScnLauncher sur ce fichier. Le ScnLauncher en cours garde son propre fichier.</li>
 <li><strong>Icône :</strong> choisissez l’une des icônes cactus fournies (Standard, Bleu, Turquoise, Violet, Rouge, Orange, Or, Rose, Marron, Ardoise). Elle est enregistrée dans le fichier exporté et utilisée par son raccourci, sa fenêtre, son bouton de barre des tâches et son icône de notification : chaque lanceur se reconnaît facilement. Standard est l’icône habituelle de ScnLauncher.</li>
 <li><strong>Retirer les lignes visibles de la configuration actuelle</strong> (décoché par défaut) : une fois le fichier et le raccourci écrits, les lignes exportées sont supprimées de la configuration en cours, qui garde ses lignes masquées et passe sur l’ensemble Toutes. L’option n’est pas disponible lorsque toutes les lignes sont visibles : la configuration actuelle n’est jamais vidée.</li>
+<li><strong>Démarrer cette configuration à l’ouverture de la session</strong> (décoché par défaut) : crée, dans votre propre dossier Démarrage (<code>shell:startup</code>), un raccourci avec la même cible, les mêmes arguments et la même icône que celui du Bureau ; aucun droit d’administrateur n’est nécessaire. La case est déjà cochée lorsqu’un raccourci de démarrage existe pour le fichier choisi : un nouvel export le conserve. La décocher supprime uniquement le raccourci de démarrage de cette configuration. Si le raccourci ne peut pas être créé, mis à jour ou supprimé, un avertissement s’affiche et l’export est conservé.</li>
 <li><strong>Nom de fichier proposé (3.6.1) :</strong> le nom de la première ligne visible (les caractères interdits dans un nom de fichier deviennent « _ »), avec « (2) », « (3) »… si ce fichier existe ; une ligne sans nom donne le nom habituel. <strong>Démarrer la nouvelle configuration</strong> fait la même chose qu’OK, puis lance ScnLauncher sur le nouveau fichier.</li>
 <li><strong>Entre deux fenêtres ScnLauncher (3.6.1) :</strong> faites glisser une icône d’une fenêtre vers une ligne de l’autre pour l’y déplacer ; maintenez <kbd>Ctrl</kbd> en la relâchant pour la copier. Les lignes ne se réorganisent qu’à l’intérieur de leur propre fenêtre.</li>
 <li><strong>Barre des tâches (3.6) :</strong> chaque fichier de paramètres a son propre bouton dans la barre des tâches ; les lanceurs démarrés depuis des raccourcis exportés ne sont donc pas regroupés, et un lanceur épinglé à la barre des tâches redémarre sur le même fichier.</li>
@@ -137,7 +139,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <h2>Captures d’écran</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Mode normal" style="max-width:100%;height:auto"><figcaption>Mode normal</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Mode édition" style="max-width:100%;height:auto"><figcaption>Mode édition</figcaption></figure>
-<footer>Dernière mise à jour : 2026-12-03</footer>
+<footer>Dernière mise à jour : 2026-12-05</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

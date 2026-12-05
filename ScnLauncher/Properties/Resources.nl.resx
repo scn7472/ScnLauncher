@@ -354,4 +354,44 @@ ScnLauncher wordt gesloten.</value>
     <value>De nieuwe configuratie kon niet worden gestart: {0}
 {1}</value>
   </data>
+  <data name="CheckExportStartAtLogon" xml:space="preserve">
+    <value>Deze configuratie starten wanneer ik me aanmeld bij Windows</value>
+  </data>
+  <data name="TooltipOpenConfigsFolder" xml:space="preserve">
+    <value>Map met configuraties openen</value>
+  </data>
+  <data name="MsgOpenConfigsFolderFailedFormat" xml:space="preserve">
+    <value>De map met configuraties kon niet worden geopend: {0}</value>
+  </data>
+  <data name="MsgExportDoneWithStartupFormat" xml:space="preserve">
+    <value>Configuratie geëxporteerd:
+{0}
+
+Snelkoppeling:
+{1}
+
+Starten bij aanmelden:
+{2}</value>
+  </data>
+  <data name="MsgExportDoneStartupRemovedFormat" xml:space="preserve">
+    <value>Configuratie geëxporteerd:
+{0}
+
+Snelkoppeling:
+{1}
+
+De snelkoppeling die deze configuratie startte bij het aanmelden bij Windows is verwijderd.</value>
+  </data>
+  <data name="MsgStartupShortcutFailedFormat" xml:space="preserve">
+    <value>De configuratie is geëxporteerd naar:
+{0}
+
+De snelkoppeling op het bureaublad is gemaakt:
+{1}
+
+maar de snelkoppeling voor het aanmelden kon niet worden gemaakt, bijgewerkt of verwijderd:
+{2}
+
+{3}</value>
+  </data>
 </root>

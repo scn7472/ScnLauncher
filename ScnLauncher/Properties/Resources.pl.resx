@@ -354,4 +354,44 @@ ScnLauncher zostanie zamknięty.</value>
     <value>Nie można uruchomić nowej konfiguracji: {0}
 {1}</value>
   </data>
+  <data name="CheckExportStartAtLogon" xml:space="preserve">
+    <value>Uruchamiaj tę konfigurację po zalogowaniu do systemu Windows</value>
+  </data>
+  <data name="TooltipOpenConfigsFolder" xml:space="preserve">
+    <value>Otwórz folder konfiguracji</value>
+  </data>
+  <data name="MsgOpenConfigsFolderFailedFormat" xml:space="preserve">
+    <value>Nie można otworzyć folderu konfiguracji: {0}</value>
+  </data>
+  <data name="MsgExportDoneWithStartupFormat" xml:space="preserve">
+    <value>Konfiguracja wyeksportowana:
+{0}
+
+Skrót:
+{1}
+
+Skrót uruchamiany po zalogowaniu:
+{2}</value>
+  </data>
+  <data name="MsgExportDoneStartupRemovedFormat" xml:space="preserve">
+    <value>Konfiguracja wyeksportowana:
+{0}
+
+Skrót:
+{1}
+
+Skrót, który uruchamiał tę konfigurację po zalogowaniu do systemu Windows, został usunięty.</value>
+  </data>
+  <data name="MsgStartupShortcutFailedFormat" xml:space="preserve">
+    <value>Konfigurację wyeksportowano do:
+{0}
+
+Skrót na pulpicie został utworzony:
+{1}
+
+ale nie można utworzyć, zaktualizować ani usunąć skrótu uruchamianego po zalogowaniu:
+{2}
+
+{3}</value>
+  </data>
 </root>

@@ -66,6 +66,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>Haz clic derecho en una fila (no en un icono) para entrar en el modo de edición. La barra superior muestra la etiqueta del modo de edición y la versión. Usa el botón para salir de él.</li>
 <li>En el modo de edición puedes añadir una fila, eliminar un acceso directo o una fila (la ventana siempre conserva al menos una fila), arrastrar el asa de una fila para reordenarlas, cambiar el tamaño de la ventana por los bordes o la esquina inferior derecha, y salir de la aplicación con el botón Salir.</li>
+<li>En el modo de edición, el <strong>botón de carpeta</strong> de la barra superior (junto a Añadir fila) abre en el Explorador de Windows la carpeta del archivo de configuración en uso: <code>%AppData%\ScnLauncher</code> de forma predeterminada, o la carpeta del archivo indicado con <code>--config</code>. La carpeta se crea si todavía no existe.</li>
 <li>Arrastra un icono para moverlo en la misma fila o a otra. Un hueco estrecho indica la posición de colocación. Puedes reorganizar iconos sin estar en el modo de edición.</li>
 <li>Haz clic en un espacio vacío de la ventana y arrastra para moverla por la pantalla.</li>
 </ul>
@@ -85,7 +86,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>En modo Edición aparece una fila de ajustes bajo la barra superior: opacidad del <strong>fondo</strong> (0&nbsp;% = transparente, como antes), <strong>alineación</strong> de los iconos (izquierda, centro, derecha) y el efecto cuando <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espacio</kbd> trae la ventana al frente (ninguno, borde pulsante en el color de énfasis de Windows o destello del fondo; el botón de la barra de tareas también parpadea si la ventana no obtuvo el foco).</li>
 <li><strong>Mostrar iconos del escritorio</strong> equivale a clic derecho en el escritorio &gt; Ver &gt; Mostrar iconos del escritorio. Los iconos ocultos no se restauran al salir, salvo si <strong>Preguntar al salir</strong> está marcado.</li>
-<li>Encima de cada fila, un cuadro de texto permite nombrarla (Intro confirma, Esc cancela). Un nombre vacío muestra «Fila n».</li>
+<li>Encima de cada fila, un cuadro de texto permite nombrarla (Intro confirma, Esc cancela). Siempre es opaco, de modo que el texto situado detrás de la ventana nunca se transparenta. Un nombre vacío muestra «Fila n», que desaparece en cuanto haces clic en el cuadro o escribes.</li>
 <li>También puede soltar <strong>carpetas</strong> y elementos especiales como la <strong>Papelera de reciclaje</strong> o <strong>Este equipo</strong>. Solo se guarda una referencia; el original nunca se mueve.</li>
 </ul>
 <h2>Filas visibles e icono de notificación (3.1)</h2>
@@ -113,6 +114,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>Exportar configuración</strong> (fila de ajustes) abre la ventana Exportar configuración (3.6). <strong>Archivo:</strong> escriba una ruta o haga clic en «...» para elegirla; un nombre sin extensión recibe <code>.json</code>, la carpeta debe existir, se rechaza el archivo que ScnLauncher está usando ahora y un archivo existente solo se reemplaza tras su confirmación. El archivo contiene solo las filas visibles en pantalla, así que no muestra otras filas, ni siquiera en modo Edición. Se crea en el escritorio un acceso directo con el mismo nombre (añadiendo « (2)», « (3)»… si el nombre ya existe) que inicia ScnLauncher con ese archivo. El ScnLauncher en ejecución conserva su propio archivo.</li>
 <li><strong>Icono:</strong> elija uno de los iconos de cactus incluidos (Estándar, Azul, Turquesa, Morado, Rojo, Naranja, Dorado, Rosa, Marrón, Pizarra). Se guarda en el archivo exportado y lo usan su acceso directo, su ventana, su botón de la barra de tareas y su icono del área de notificación, para reconocer fácilmente cada lanzador. Estándar es el icono habitual de ScnLauncher.</li>
 <li><strong>Quitar las filas visibles de la configuración actual</strong> (desmarcado por defecto): una vez escritos el archivo y el acceso directo, las filas exportadas se eliminan de la configuración en ejecución, que conserva sus filas ocultas y pasa al conjunto Todas. La opción no está disponible cuando todas las filas están visibles, así que la configuración actual nunca se vacía.</li>
+<li><strong>Iniciar esta configuración al iniciar sesión en Windows</strong> (desactivada de forma predeterminada): crea en tu propia carpeta Inicio (<code>shell:startup</code>) un acceso directo con el mismo destino, los mismos argumentos y el mismo icono que el del escritorio; no hacen falta derechos de administrador. La casilla ya aparece marcada cuando existe un acceso directo de inicio para el archivo elegido, así que exportar de nuevo lo conserva. Al desmarcarla solo se elimina el acceso directo de inicio de esa configuración. Si el acceso directo no se puede crear, actualizar o eliminar, se muestra una advertencia y la exportación se conserva.</li>
 <li><strong>Nombre de archivo propuesto (3.6.1):</strong> el nombre de la primera fila visible (los caracteres no permitidos en nombres de archivo se convierten en «_»), con « (2)», « (3)»… si el archivo ya existe; una fila sin nombre da el nombre habitual. <strong>Iniciar la nueva configuración</strong> hace lo mismo que Aceptar y luego inicia ScnLauncher con el nuevo archivo.</li>
 <li><strong>Entre dos ventanas de ScnLauncher (3.6.1):</strong> arrastre un icono de una ventana a una fila de la otra para moverlo allí; mantenga <kbd>Ctrl</kbd> al soltarlo para copiarlo. Las filas solo se reordenan dentro de su propia ventana.</li>
 <li><strong>Barra de tareas (3.6):</strong> cada archivo de configuración tiene su propio botón en la barra de tareas, así que los lanzadores iniciados desde accesos directos exportados no se agrupan, y un lanzador anclado a la barra de tareas vuelve a iniciarse con el mismo archivo.</li>
@@ -137,7 +139,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <h2>Capturas de pantalla</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Modo normal" style="max-width:100%;height:auto"><figcaption>Modo normal</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Modo de edición" style="max-width:100%;height:auto"><figcaption>Modo de edición</figcaption></figure>
-<footer>Última actualización: 2026-12-03</footer>
+<footer>Última actualización: 2026-12-05</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

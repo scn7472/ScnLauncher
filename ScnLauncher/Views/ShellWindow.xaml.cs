@@ -275,7 +275,8 @@ namespace ScnLauncher.Views
             var exeDir = Path.GetDirectoryName(ConfigExport.ExePath) ?? AppDomain.CurrentDomain.BaseDirectory;
             var firstVisible = _vm.Groups.FirstOrDefault(g => g.IsShown);
             var choice = ExportDialog.Show(this, app.ActiveConfigPath, _vm.IsProfileEditable ? _vm.SelectedProfile.Name : null,
-                firstVisible?.Name, exeDir, app.ActiveIconPath, _vm.CanRemoveVisibleRows);
+                firstVisible?.Name, exeDir, app.ActiveIconPath, _vm.CanRemoveVisibleRows,
+                ConfigExport.ReadStartupShortcuts(ConfigExport.StartupFolder));
             if (choice == null) return;
 
             var file = choice.Path;
@@ -305,6 +306,33 @@ namespace ScnLauncher.Views
                 return;
             }
 
+            // 3.7: Start when I sign in: a .lnk in the per-user Startup folder. A failure is a warning, never a rollback.
+            string? startupPath = null;
+            bool startupRemoved = false;
+            string? startupFailure = null;
+            string? startupFailurePath = null;
+            var startupFolder = ConfigExport.StartupFolder;
+            try
+            {
+                if (string.IsNullOrWhiteSpace(startupFolder))
+                {
+                    if (choice.StartAtLogon) throw new IOException("The Startup folder of this Windows account is unknown.");
+                }
+                else
+                {
+                    var plan = StartupShortcutPlan.Plan(file, choice.StartAtLogon, ConfigExport.ShortcutBaseName(file), startupFolder,
+                        ConfigExport.ReadStartupShortcuts(startupFolder));
+                    startupFailurePath = plan.Path;
+                    ConfigExport.ApplyStartupPlan(plan, file, iconPath);
+                    if (plan.Action == StartupAction.Create || plan.Action == StartupAction.Replace) startupPath = plan.Path;
+                    else if (plan.Action == StartupAction.Remove) startupRemoved = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                startupFailure = (ex as System.Reflection.TargetInvocationException)?.InnerException?.Message ?? ex.Message;
+            }
+
             // 3.6: only after both writes succeeded, and never when it would empty the configuration.
             if (choice.RemoveRows && _vm.RemoveShownRows() > 0)
             {
@@ -317,6 +345,11 @@ namespace ScnLauncher.Views
                     MessageBox.Show(this, string.Format(Lang.MsgExportFailedFormat, app.ActiveConfigPath, ex.Message), Title, MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
+            }
+            if (startupFailure != null)
+            {
+                var where = startupFailurePath ?? (string.IsNullOrWhiteSpace(startupFolder) ? "shell:startup" : startupFolder);
+                MessageBox.Show(this, string.Format(Lang.MsgStartupShortcutFailedFormat, file, lnk, where, startupFailure), Title, MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             if (choice.Start)
             {
@@ -335,7 +368,28 @@ namespace ScnLauncher.Views
                 }
                 return;
             }
-            MessageBox.Show(this, string.Format(Lang.MsgExportDoneFormat, file, lnk), Title, MessageBoxButton.OK, MessageBoxImage.Information);
+            if (startupFailure != null) return; // the warning above already says where the files are
+            var done = startupPath != null ? string.Format(Lang.MsgExportDoneWithStartupFormat, file, lnk, startupPath)
+                : startupRemoved ? string.Format(Lang.MsgExportDoneStartupRemovedFormat, file, lnk)
+                : string.Format(Lang.MsgExportDoneFormat, file, lnk);
+            MessageBox.Show(this, done, Title, MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        /// <summary>3.7: edit-bar button: opens the folder of the active settings file in Explorer (created when missing).</summary>
+        void OpenConfigsFolder_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (!(System.Windows.Application.Current is App app)) return;
+                var dir = ExportRules.ConfigFolder(app.ActiveConfigPath);
+                if (dir == null) throw new IOException("The folder of the settings file is unknown.");
+                Directory.CreateDirectory(dir);
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(dir) { UseShellExecute = true })?.Dispose();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, string.Format(Lang.MsgOpenConfigsFolderFailedFormat, ex.Message), Lang.MsgErrorTitle, MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)

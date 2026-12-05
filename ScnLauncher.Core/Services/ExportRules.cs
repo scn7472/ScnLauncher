@@ -74,6 +74,62 @@ namespace ScnLauncher.Services
         /// <summary>Command-line arguments that start ScnLauncher on <paramref name="configPath"/> (path always quoted).</summary>
         public static string LaunchArguments(string configPath) => "--config \"" + configPath + "\"";
 
+        /// <summary>
+        /// 3.7: the settings-file path named by a shortcut's <paramref name="arguments"/>:
+        /// <c>--config "path"</c>, <c>--config path</c> or <c>--config=path</c> (quotes stripped, spaces and
+        /// Unicode kept, other options before or after are ignored, the first <c>--config</c> wins).
+        /// Null when there is no <c>--config</c> or its value is empty. Never throws.
+        /// </summary>
+        public static string? ConfigPathFromArguments(string? arguments)
+        {
+            if (string.IsNullOrWhiteSpace(arguments)) return null;
+            var tokens = new List<string>();
+            var sb = new System.Text.StringBuilder();
+            bool quoted = false, any = false;
+            foreach (var c in arguments!)
+            {
+                if (c == '"') { quoted = !quoted; any = true; }
+                else if (char.IsWhiteSpace(c) && !quoted)
+                {
+                    if (any) { tokens.Add(sb.ToString()); sb.Clear(); any = false; }
+                }
+                else { sb.Append(c); any = true; }
+            }
+            if (any) tokens.Add(sb.ToString());
+
+            const string Name = "--config";
+            for (int i = 0; i < tokens.Count; i++)
+            {
+                var t = tokens[i];
+                string? value = null;
+                if (string.Equals(t, Name, StringComparison.OrdinalIgnoreCase))
+                    value = i + 1 < tokens.Count ? tokens[i + 1] : null;
+                else if (t.StartsWith(Name + "=", StringComparison.OrdinalIgnoreCase))
+                    value = t.Substring(Name.Length + 1);
+                else
+                    continue;
+                value = value?.Trim();
+                return string.IsNullOrEmpty(value) ? null : value;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// 3.7: folder holding the settings file <paramref name="settingsFilePath"/> (what the edit-bar folder button
+        /// opens), or null when it cannot be determined (blank path, invalid characters, a drive root with no folder name).
+        /// Does not touch the disk.
+        /// </summary>
+        public static string? ConfigFolder(string? settingsFilePath)
+        {
+            if (string.IsNullOrWhiteSpace(settingsFilePath)) return null;
+            try
+            {
+                var dir = Path.GetDirectoryName(Path.GetFullPath(settingsFilePath!.Trim()));
+                return string.IsNullOrEmpty(dir) ? null : dir;
+            }
+            catch (Exception) { return null; }
+        }
+
         /// <summary>True when both paths name the same file (full path, case-insensitive). Never throws.</summary>
         public static bool SameFile(string? a, string? b)
         {
