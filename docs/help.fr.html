@@ -66,7 +66,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>Clic droit sur une ligne (pas sur une icône) pour passer en mode édition. La barre du haut affiche le libellé du mode édition, la version et le nom du fichier de configuration utilisé (survolez le nom pour voir le chemin complet ; un nom trop long est raccourci pour que les boutons restent visibles). Utilisez le bouton pour quitter ce mode.</li>
 <li>En mode édition, vous pouvez ajouter une ligne, supprimer un raccourci ou une ligne (la fenêtre conserve toujours au moins une ligne), faire glisser la poignée d’une ligne pour les réordonner, redimensionner la fenêtre par les bords ou le coin inférieur droit, et quitter l’application avec le bouton Quitter.</li>
-<li>En mode édition, le <strong>bouton dossier</strong> de la barre supérieure (à côté d’Ajouter une ligne) ouvre dans l’Explorateur Windows le dossier du fichier de paramètres utilisé : <code>%AppData%\ScnLauncher</code> par défaut, ou le dossier du fichier donné avec <code>--config</code>. Le dossier est créé s’il n’existe pas encore.</li>
+<li>La commande <strong>Ouvrir le dossier des configurations</strong> se trouve dans le menu contextuel de l’icône de la zone de notification (clic droit ; 3.8, c’était un bouton de la barre supérieure du mode Édition). Elle ouvre dans l’Explorateur Windows le dossier du fichier de paramètres utilisé : <code>%AppData%\ScnLauncher</code> par défaut, ou le dossier du fichier donné avec <code>--config</code>. Le dossier est créé s’il n’existe pas encore.</li>
 <li>Glissez une icône pour la déplacer dans la même ligne ou vers une autre. Un mince espace indique l’emplacement de dépôt. Vous pouvez réorganiser les icônes hors du mode édition.</li>
 <li>Cliquez dans une zone vide de la fenêtre et glissez pour la déplacer à l’écran.</li>
 </ul>
@@ -136,10 +136,17 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>Une fenêtre ScnLauncher ouverte ne voit pas les modifications faites en ligne de commande</strong>, et son prochain enregistrement les écrase. Fermez-la d’abord, ou utilisez <code>--config</code> sur un fichier que la fenêtre n’utilise pas.</li>
 <li>Codes de sortie : 0 OK, 1 erreur ou échec du lancement, 2 erreur d’usage, 3 introuvable, 4 refusé, 6 fichier de paramètres invalide ou non inscriptible, 7 nom ambigu, 130 annulé.</li>
 </ul>
+<h2>Tailles, démarrage avec Windows et autres configurations (3.8)</h2>
+<ul>
+<li><strong>Écrans haute résolution :</strong> ScnLauncher gère le DPI par moniteur. Les icônes et le texte restent nets et gardent leur taille relative à l’écran quand la fenêtre passe sur un moniteur dont la mise à l’échelle est différente.</li>
+<li><strong>Taille des icônes et du texte :</strong> deux options indépendantes du fichier de paramètres, à modifier à la main (fermez d’abord ScnLauncher, sinon le fichier est réécrit à la fermeture) : <code>"IconSize"</code> (l’icône d’une tuile, de 16 à 128, 40 par défaut) et <code>"TextSize"</code> (le nom sous l’icône, de 6 à 32, 10 par défaut). Quand une option est absente, la valeur par défaut est utilisée : les fichiers existants s’affichent comme avant. Les tuiles s’agrandissent ou rétrécissent avec les deux valeurs. Exemple : <code>"IconSize": 56, "TextSize": 12</code>.</li>
+<li><strong>Démarrer avec Windows</strong> (réglages du mode Édition) : la case est cochée exactement quand votre propre dossier Démarrage (<code>shell:startup</code>) contient un raccourci qui lance la configuration utilisée. Cocher crée ce raccourci (<code>ScnLauncher.exe --config "&lt;fichier&gt;"</code>, avec l’icône de la configuration) ; décocher supprime uniquement ce raccourci et conserve le fichier de configuration. Si le raccourci est ajouté ou supprimé en dehors de ScnLauncher, la case affiche l’état réel au prochain affichage des réglages. Aucun droit d’administrateur n’est nécessaire.</li>
+<li><strong>Démarrer une autre configuration</strong> (bouton de la barre supérieure du mode Édition, à la place du bouton dossier ; aussi dans le menu de la zone de notification) : ouvre une liste avec une case par configuration trouvée dans le dossier du fichier utilisé et dans <code>%AppData%\ScnLauncher</code> (uniquement les fichiers <code>.json</code> qui sont des paramètres ScnLauncher ; celle qui tourne n’est pas listée). Rien n’est coché au départ. <strong>Démarrer</strong> lance chaque configuration cochée dans sa propre fenêtre ScnLauncher avec <code>--config</code>.</li>
+</ul>
 <h2>Captures d’écran</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Mode normal" style="max-width:100%;height:auto"><figcaption>Mode normal</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Mode édition" style="max-width:100%;height:auto"><figcaption>Mode édition</figcaption></figure>
-<footer>Dernière mise à jour : 2026-12-05</footer>
+<footer>Dernière mise à jour : 2026-12-08</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

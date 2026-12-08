@@ -16,7 +16,7 @@ The UI uses Segoe MDL2 Assets (Windows 10/11).
 
 - Drag files or `.lnk` shortcuts onto a row to add them.
 - Double-click an icon to launch it (or a single click when **Launch with a single click** is checked; icons and rows are then rearranged only in Edit mode). Clicks never launch in Edit mode.
-- Right-click a row (not an icon) to enter Edit mode: add or delete rows, reorder rows, resize the window, open Help, or exit the application. The top bar shows the name of the configuration file in use (3.7.1).
+- Right-click a row (not an icon) to enter Edit mode: add or delete rows, reorder rows, resize the window, open Help, or exit the application. The top bar shows the name of the configuration file in use (3.7.1) and a button to start other configurations (3.8). The settings row has a **Start with Windows** box that mirrors a shortcut in your Startup folder (3.8). The notification-area menu opens the configurations folder. Optional settings `IconSize` (default 40) and `TextSize` (default 10) change the tile sizes (3.8); the app is per-monitor DPI aware.
 - Drag icons to rearrange them. In Edit mode, drag the row grip to reorder rows.
 - **Ctrl+Alt+Space** brings the window to the front. **F1** opens the help file for the current UI language (English fallback). You can also close the app with **Alt+F4** or the Exit button in Edit mode.
 

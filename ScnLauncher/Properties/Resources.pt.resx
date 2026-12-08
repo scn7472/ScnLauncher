@@ -394,4 +394,33 @@ mas não foi possível criar, atualizar ou remover o atalho de início de sessã
 
 {3}</value>
   </data>
+  <data name="TooltipStartOtherConfig" xml:space="preserve">
+    <value>Iniciar outra configuração</value>
+  </data>
+  <data name="LabelStartWithWindows" xml:space="preserve">
+    <value>Iniciar com o Windows</value>
+  </data>
+  <data name="TooltipStartWithWindows" xml:space="preserve">
+    <value>Marcada quando existe, na pasta Inicializar do Windows, um atalho que inicia esta configuração. Desmarcar remove apenas esse atalho.</value>
+  </data>
+  <data name="LabelStartConfigsPrompt" xml:space="preserve">
+    <value>Marque as configurações a iniciar:</value>
+  </data>
+  <data name="ButtonStartConfigs" xml:space="preserve">
+    <value>Iniciar</value>
+  </data>
+  <data name="MsgNoOtherConfigsFormat" xml:space="preserve">
+    <value>Nenhuma outra configuração foi encontrada em:
+{0}</value>
+  </data>
+  <data name="MsgStartConfigsFailedFormat" xml:space="preserve">
+    <value>Não foi possível iniciar estas configurações:
+{0}</value>
+  </data>
+  <data name="MsgStartupToggleFailedFormat" xml:space="preserve">
+    <value>Não foi possível alterar o atalho de inicialização do Windows:
+{0}
+
+{1}</value>
+  </data>
 </root>

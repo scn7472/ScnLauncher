@@ -8,11 +8,18 @@ namespace ScnLauncher.Services
     public sealed class StartupShortcutInfo
     {
         /// <summary>Creates the description of one existing shortcut.</summary>
-        public StartupShortcutInfo(string path, string? arguments)
+        public StartupShortcutInfo(string path, string? arguments) : this(path, arguments, null) { }
+
+        /// <summary>Creates the description of one existing shortcut, with the file it starts (3.8).</summary>
+        public StartupShortcutInfo(string path, string? arguments, string? target)
         {
             Path = path;
             Arguments = arguments ?? "";
+            Target = target ?? "";
         }
+
+        /// <summary>Target file of the shortcut (3.8), or empty when unknown.</summary>
+        public string Target { get; }
 
         /// <summary>Full path of the <c>.lnk</c>.</summary>
         public string Path { get; }

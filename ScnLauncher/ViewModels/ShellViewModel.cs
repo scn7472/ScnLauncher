@@ -316,6 +316,8 @@ namespace ScnLauncher.ViewModels
 
         public static ShellViewModel FromSettings(AppSettings s)
         {
+            // 3.8 (BL-019): icon and text sizes of this configuration, set before any tile exists.
+            DisplaySizes.Configure(s.IconSize, s.TextSize);
             var vm = new ShellViewModel { Left = s.Left, Top = s.Top };
             foreach (var g in s.Groups ?? new List<GroupDto>())
                 vm.Groups.Add(GroupViewModel.FromDto(g));

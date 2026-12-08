@@ -107,6 +107,17 @@ namespace ScnLauncher.Models
         /// </summary>
         [DataMember(Order = 17, EmitDefaultValue = false)] public string? WindowIcon { get; set; }
 
+        /// <summary>
+        /// Size of the icons in DIPs (3.8). Missing or 0 = 40, the size used before 3.8; values are kept in 16-128 when used
+        /// (<see cref="ScnLauncher.Services.DisplaySizes.NormalizeIcon"/>). Independent of <see cref="TextSize"/>.
+        /// </summary>
+        [DataMember(Order = 18, EmitDefaultValue = false)] public double IconSize { get; set; }
+
+        /// <summary>
+        /// Size of the text under the icons in DIPs (3.8). Missing or 0 = 10, the size used before 3.8; values are kept in 6-32 when used
+        /// (<see cref="ScnLauncher.Services.DisplaySizes.NormalizeText"/>). Independent of <see cref="IconSize"/>.
+        /// </summary>
+        [DataMember(Order = 19, EmitDefaultValue = false)] public double TextSize { get; set; }
         /// <summary>Legacy multi-window array (read only; never written).</summary>
         [DataMember(Name = "Windows", EmitDefaultValue = false, Order = 99)]
         internal List<LegacyWindowDto>? LegacyWindows { get; set; }

@@ -394,4 +394,33 @@ pero no se pudo crear, actualizar o eliminar el acceso directo de inicio de sesi
 
 {3}</value>
   </data>
+  <data name="TooltipStartOtherConfig" xml:space="preserve">
+    <value>Iniciar otra configuración</value>
+  </data>
+  <data name="LabelStartWithWindows" xml:space="preserve">
+    <value>Iniciar con Windows</value>
+  </data>
+  <data name="TooltipStartWithWindows" xml:space="preserve">
+    <value>Marcada cuando existe un acceso directo que inicia esta configuración en la carpeta Inicio de Windows. Al desmarcarla solo se elimina ese acceso directo.</value>
+  </data>
+  <data name="LabelStartConfigsPrompt" xml:space="preserve">
+    <value>Marque las configuraciones que desea iniciar:</value>
+  </data>
+  <data name="ButtonStartConfigs" xml:space="preserve">
+    <value>Iniciar</value>
+  </data>
+  <data name="MsgNoOtherConfigsFormat" xml:space="preserve">
+    <value>No se encontró ninguna otra configuración en:
+{0}</value>
+  </data>
+  <data name="MsgStartConfigsFailedFormat" xml:space="preserve">
+    <value>No se pudieron iniciar estas configuraciones:
+{0}</value>
+  </data>
+  <data name="MsgStartupToggleFailedFormat" xml:space="preserve">
+    <value>No se pudo cambiar el acceso directo de inicio de Windows:
+{0}
+
+{1}</value>
+  </data>
 </root>

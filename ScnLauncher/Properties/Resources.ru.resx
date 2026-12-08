@@ -394,4 +394,33 @@ ScnLauncher будет закрыт.</value>
 
 {3}</value>
   </data>
+  <data name="TooltipStartOtherConfig" xml:space="preserve">
+    <value>Запустить другую конфигурацию</value>
+  </data>
+  <data name="LabelStartWithWindows" xml:space="preserve">
+    <value>Запускать вместе с Windows</value>
+  </data>
+  <data name="TooltipStartWithWindows" xml:space="preserve">
+    <value>Отмечено, если в папке автозагрузки Windows есть ярлык, запускающий эту конфигурацию. Снятие отметки удаляет только этот ярлык.</value>
+  </data>
+  <data name="LabelStartConfigsPrompt" xml:space="preserve">
+    <value>Отметьте конфигурации для запуска:</value>
+  </data>
+  <data name="ButtonStartConfigs" xml:space="preserve">
+    <value>Запустить</value>
+  </data>
+  <data name="MsgNoOtherConfigsFormat" xml:space="preserve">
+    <value>Других конфигураций не найдено в:
+{0}</value>
+  </data>
+  <data name="MsgStartConfigsFailedFormat" xml:space="preserve">
+    <value>Не удалось запустить эти конфигурации:
+{0}</value>
+  </data>
+  <data name="MsgStartupToggleFailedFormat" xml:space="preserve">
+    <value>Не удалось изменить ярлык автозагрузки Windows:
+{0}
+
+{1}</value>
+  </data>
 </root>

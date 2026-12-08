@@ -394,4 +394,33 @@ ale nie można utworzyć, zaktualizować ani usunąć skrótu uruchamianego po z
 
 {3}</value>
   </data>
+  <data name="TooltipStartOtherConfig" xml:space="preserve">
+    <value>Uruchom inną konfigurację</value>
+  </data>
+  <data name="LabelStartWithWindows" xml:space="preserve">
+    <value>Uruchamiaj z systemem Windows</value>
+  </data>
+  <data name="TooltipStartWithWindows" xml:space="preserve">
+    <value>Zaznaczone, gdy w folderze Autostart systemu Windows istnieje skrót uruchamiający tę konfigurację. Odznaczenie usuwa tylko ten skrót.</value>
+  </data>
+  <data name="LabelStartConfigsPrompt" xml:space="preserve">
+    <value>Zaznacz konfiguracje do uruchomienia:</value>
+  </data>
+  <data name="ButtonStartConfigs" xml:space="preserve">
+    <value>Uruchom</value>
+  </data>
+  <data name="MsgNoOtherConfigsFormat" xml:space="preserve">
+    <value>Nie znaleziono innej konfiguracji w:
+{0}</value>
+  </data>
+  <data name="MsgStartConfigsFailedFormat" xml:space="preserve">
+    <value>Nie można uruchomić tych konfiguracji:
+{0}</value>
+  </data>
+  <data name="MsgStartupToggleFailedFormat" xml:space="preserve">
+    <value>Nie można zmienić skrótu autostartu systemu Windows:
+{0}
+
+{1}</value>
+  </data>
 </root>

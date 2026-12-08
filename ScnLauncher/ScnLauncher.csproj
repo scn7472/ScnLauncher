@@ -13,6 +13,8 @@
     <!-- Version, Authors, Company, Copyright, Product: ..\Directory.Build.props (3.4). -->
     <Title>Organize your desktop icons in categories</Title>
     <ApplicationIcon>ScnLauncher.ico</ApplicationIcon>
+    <!-- 3.8: PerMonitorV2 DPI awareness (BL-019). -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
   </PropertyGroup>
 

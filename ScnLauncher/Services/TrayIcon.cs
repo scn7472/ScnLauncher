@@ -67,6 +67,14 @@ namespace ScnLauncher.Services
                 menu.Items.Add(item);
             }
             menu.Items.Add(new WinForms.ToolStripSeparator());
+            // 3.8: the configurations folder button left the edit bar for this menu (BL-021); starting other configurations is here too.
+            var startOther = new WinForms.ToolStripMenuItem(Lang.TooltipStartOtherConfig);
+            startOther.Click += (_, __) => _window.StartOtherConfigs();
+            menu.Items.Add(startOther);
+            var folder = new WinForms.ToolStripMenuItem(Lang.TooltipOpenConfigsFolder);
+            folder.Click += (_, __) => _window.OpenConfigsFolder();
+            menu.Items.Add(folder);
+            menu.Items.Add(new WinForms.ToolStripSeparator());
             var help = new WinForms.ToolStripMenuItem(Lang.MenuHelp);
             help.Click += (_, __) => HelpService.Open();
             menu.Items.Add(help);

@@ -66,7 +66,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>Right-click a row (not an icon) to enter Edit mode. The top bar shows the edit-mode label, the app version and the name of the configuration file in use (hover the name to see its full path; a long name is shortened so the buttons stay visible). Use the exit-edit button to leave it.</li>
 <li>In Edit mode you can add a row, delete a shortcut or a row (the window always keeps at least one row), drag the grip on a row to reorder rows, resize the window with the edges or the bottom-right corner, and exit the application with the Exit button.</li>
-<li>In Edit mode the <strong>folder button</strong> in the top bar (next to Add row) opens the folder of the settings file in use in Windows Explorer: <code>%AppData%\ScnLauncher</code> by default, or the folder of the file given with <code>--config</code>. The folder is created if it does not exist yet.</li>
+<li>The <strong>Open configurations folder</strong> command is in the context menu of the notification-area icon (right-click it; 3.8, it used to be a button in the Edit-mode top bar). It opens the folder of the settings file in use in Windows Explorer: <code>%AppData%\ScnLauncher</code> by default, or the folder of the file given with <code>--config</code>. The folder is created if it does not exist yet.</li>
 <li>Drag an icon to move it in the same row or to another row. A thin gap shows the drop position. You can rearrange icons without being in Edit mode.</li>
 <li>Click empty space in the window and drag to move the window on the screen.</li>
 </ul>
@@ -136,10 +136,17 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>A running ScnLauncher window does not see changes made by the command line</strong>, and its next save overwrites them. Close it first, or use <code>--config</code> on a file the window does not use.</li>
 <li>Exit codes: 0 OK, 1 error or start failure, 2 usage error, 3 not found, 4 refused, 6 settings file invalid or not writable, 7 ambiguous name, 130 cancelled.</li>
 </ul>
+<h2>Sizes, start with Windows and other configurations (3.8)</h2>
+<ul>
+<li><strong>High-DPI screens:</strong> ScnLauncher is per-monitor DPI aware. Icons and text stay sharp and keep their size relative to the screen when the window is moved to a monitor with a different scaling.</li>
+<li><strong>Icon size and text size:</strong> two independent options of the settings file, edited by hand (close ScnLauncher first, or the file is rewritten when it exits): <code>"IconSize"</code> (the icon of a tile, 16 to 128, default 40) and <code>"TextSize"</code> (the name under it, 6 to 32, default 10). When an option is missing the default is used, so existing files look the same as before. Tiles grow or shrink with both values. Example: <code>"IconSize": 56, "TextSize": 12</code>.</li>
+<li><strong>Start with Windows</strong> (Edit-mode settings): ticked exactly when your own Startup folder (<code>shell:startup</code>) holds a shortcut that starts the configuration in use. Ticking creates that shortcut (<code>ScnLauncher.exe --config "&lt;file&gt;"</code>, with the icon of the configuration); unticking removes only that shortcut and keeps the configuration file. If the shortcut is added or removed outside ScnLauncher, the box shows the real state the next time the settings are displayed. No administrator rights are needed.</li>
+<li><strong>Start another configuration</strong> (button in the Edit-mode top bar, where the folder button used to be; also in the notification-area menu): opens a list with a check box per configuration found in the folder of the file in use and in <code>%AppData%\ScnLauncher</code> (only <code>.json</code> files that are ScnLauncher settings; the running one is not listed). Nothing is checked at first. <strong>Start</strong> launches each checked configuration as its own ScnLauncher window with <code>--config</code>.</li>
+</ul>
 <h2>Screenshots</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Normal mode" style="max-width:100%;height:auto"><figcaption>Normal mode</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Edit mode" style="max-width:100%;height:auto"><figcaption>Edit mode</figcaption></figure>
-<footer>Last updated: 2026-12-05</footer>
+<footer>Last updated: 2026-12-08</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

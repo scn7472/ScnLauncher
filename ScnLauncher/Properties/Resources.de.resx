@@ -394,4 +394,33 @@ aber die Anmelde-Verknüpfung konnte nicht erstellt, aktualisiert oder entfernt 
 
 {3}</value>
   </data>
+  <data name="TooltipStartOtherConfig" xml:space="preserve">
+    <value>Weitere Konfiguration starten</value>
+  </data>
+  <data name="LabelStartWithWindows" xml:space="preserve">
+    <value>Mit Windows starten</value>
+  </data>
+  <data name="TooltipStartWithWindows" xml:space="preserve">
+    <value>Aktiviert, wenn im Autostart-Ordner von Windows eine Verknüpfung existiert, die diese Konfiguration startet. Deaktivieren entfernt nur diese Verknüpfung.</value>
+  </data>
+  <data name="LabelStartConfigsPrompt" xml:space="preserve">
+    <value>Konfigurationen zum Starten auswählen:</value>
+  </data>
+  <data name="ButtonStartConfigs" xml:space="preserve">
+    <value>Starten</value>
+  </data>
+  <data name="MsgNoOtherConfigsFormat" xml:space="preserve">
+    <value>Im Ordner wurde keine weitere Konfiguration gefunden:
+{0}</value>
+  </data>
+  <data name="MsgStartConfigsFailedFormat" xml:space="preserve">
+    <value>Diese Konfigurationen konnten nicht gestartet werden:
+{0}</value>
+  </data>
+  <data name="MsgStartupToggleFailedFormat" xml:space="preserve">
+    <value>Die Autostart-Verknüpfung von Windows konnte nicht geändert werden:
+{0}
+
+{1}</value>
+  </data>
 </root>

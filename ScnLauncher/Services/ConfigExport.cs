@@ -98,7 +98,7 @@ namespace ScnLauncher.Services
                 foreach (var lnk in Directory.GetFiles(folder, "*.lnk"))
                 {
                     var r = ShortcutResolver.Resolve(lnk);
-                    if (r != null) list.Add(new StartupShortcutInfo(lnk, r.Arguments));
+                    if (r != null) list.Add(new StartupShortcutInfo(lnk, r.Arguments, r.TargetPath));
                 }
             }
             catch (Exception) { }

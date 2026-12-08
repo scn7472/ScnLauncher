@@ -74,7 +74,7 @@
         </Style>
         <DataTemplate x:Key="IconTile">
             <Border Style="{StaticResource IconChrome}"
-                    Width="{Binding TileWidth}" Height="68" Margin="3,3,1,3"
+                    Width="{Binding TileWidth}" Height="{Binding TileHeight}" Margin="3,3,1,3"
                     AllowDrop="True" Drop="Icon_Drop" DragOver="Group_DragOver"
                     Tag="{Binding}" ToolTip="{Binding Name}"
                     PreviewMouseLeftButtonDown="App_PreviewMouseDown"
@@ -84,18 +84,18 @@
                                Visibility="{Binding IsGap, Converter={StaticResource BoolVis}}"/>
                     <StackPanel VerticalAlignment="Center"
                                 Visibility="{Binding IsGap, Converter={StaticResource InverseBoolVis}}">
-                        <Grid Width="40" Height="40" HorizontalAlignment="Center">
-                            <Image Source="{Binding Icon}" Width="40" Height="40"
+                        <Grid Width="{Binding IconSize}" Height="{Binding IconSize}" HorizontalAlignment="Center">
+                            <Image Source="{Binding Icon}" Width="{Binding IconSize}" Height="{Binding IconSize}"
                                    RenderOptions.BitmapScalingMode="HighQuality"/>
                             <Grid Visibility="{Binding IsMissing, Converter={StaticResource BoolVis}}">
                                 <Ellipse Fill="#CCAA2020" Stroke="#EEFF6666" StrokeThickness="2"/>
                                 <TextBlock Text="!" Foreground="White" FontWeight="Bold"
-                                           FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                           FontSize="{Binding MissingMarkSize}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Grid>
                         </Grid>
-                        <TextBlock Text="{Binding Name}" Foreground="White" FontSize="10"
+                        <TextBlock Text="{Binding Name}" Foreground="White" FontSize="{Binding TextSize}"
                                    TextAlignment="Center" TextTrimming="CharacterEllipsis"
-                                   Width="72" Margin="0,3,0,0"/>
+                                   Width="{Binding LabelWidth}" Margin="0,3,0,0"/>
                     </StackPanel>
                     <Button Content="&#xE74D;" Width="16" Height="16"
                             HorizontalAlignment="Right" VerticalAlignment="Top"
@@ -118,7 +118,8 @@
                     <DockPanel>
                         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
                             <Button Style="{StaticResource Tiny}" Content="&#xE710;" Command="{Binding AddGroupCommand}" ToolTip="{x:Static props:Resources.TooltipAddRow}" Margin="8,0,0,0"/>
-                            <Button Style="{StaticResource Tiny}" Content="&#xE8B7;" Click="OpenConfigsFolder_Click" ToolTip="{x:Static props:Resources.TooltipOpenConfigsFolder}" Margin="8,0,0,0"/>
+                            <!-- 3.8 (BL-021): start other configurations (checked list); the "open configurations folder" button moved to the tray menu. -->
+                            <Button Style="{StaticResource Tiny}" Content="&#xE8A7;" Click="StartOtherConfigs_Click" ToolTip="{x:Static props:Resources.TooltipStartOtherConfig}" Margin="8,0,0,0"/>
                             <Button Style="{StaticResource Tiny}" Content="&#xE897;" Command="{Binding OpenHelpCommand}" ToolTip="{x:Static props:Resources.MenuHelp}" Margin="8,0,0,0"/>
                             <Button Style="{StaticResource Tiny}" Content="&#xE65F;" Command="{Binding ExitEditCommand}" ToolTip="{x:Static props:Resources.TooltipExitEditMode}"/>
                             <Button Style="{StaticResource Tiny}" Content="&#xE7E8;" Command="{Binding ExitCommand}" ToolTip="{x:Static props:Resources.MenuExit}" Margin="8,0,0,0"/>
@@ -167,6 +168,8 @@
                             <CheckBox Style="{StaticResource SetCheck}" Content="{x:Static props:Resources.LabelShowDesktopIcons}" IsChecked="{Binding DesktopIconsVisible}"/>
                             <CheckBox Style="{StaticResource SetCheck}" Content="{x:Static props:Resources.LabelAskRestoreDesktopIcons}" IsChecked="{Binding AskRestoreDesktopIcons}"/>
                             <CheckBox Style="{StaticResource SetCheck}" Content="{x:Static props:Resources.LabelLaunchSingleClick}" IsChecked="{Binding LaunchOnSingleClick}"/>
+                            <!-- 3.8 (BL-020): mirrors the shortcut in the user Startup folder (read from disk, not stored in the settings). -->
+                            <CheckBox x:Name="StartupCheck" Style="{StaticResource SetCheck}" Content="{x:Static props:Resources.LabelStartWithWindows}" ToolTip="{x:Static props:Resources.TooltipStartWithWindows}" Click="StartupCheck_Click"/>
                             <Button Style="{StaticResource TextBtn}" Content="{x:Static props:Resources.ButtonExportConfig}" Click="ExportConfig_Click"/>
                         </WrapPanel>
                         <WrapPanel Margin="0,6,0,0">

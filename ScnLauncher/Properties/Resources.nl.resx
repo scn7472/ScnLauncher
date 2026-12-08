@@ -394,4 +394,33 @@ maar de snelkoppeling voor het aanmelden kon niet worden gemaakt, bijgewerkt of 
 
 {3}</value>
   </data>
+  <data name="TooltipStartOtherConfig" xml:space="preserve">
+    <value>Nog een configuratie starten</value>
+  </data>
+  <data name="LabelStartWithWindows" xml:space="preserve">
+    <value>Starten met Windows</value>
+  </data>
+  <data name="TooltipStartWithWindows" xml:space="preserve">
+    <value>Aangevinkt als er in de map Opstarten van Windows een snelkoppeling bestaat die deze configuratie start. Uitvinken verwijdert alleen die snelkoppeling.</value>
+  </data>
+  <data name="LabelStartConfigsPrompt" xml:space="preserve">
+    <value>Vink de te starten configuraties aan:</value>
+  </data>
+  <data name="ButtonStartConfigs" xml:space="preserve">
+    <value>Starten</value>
+  </data>
+  <data name="MsgNoOtherConfigsFormat" xml:space="preserve">
+    <value>Er is geen andere configuratie gevonden in:
+{0}</value>
+  </data>
+  <data name="MsgStartConfigsFailedFormat" xml:space="preserve">
+    <value>Deze configuraties konden niet worden gestart:
+{0}</value>
+  </data>
+  <data name="MsgStartupToggleFailedFormat" xml:space="preserve">
+    <value>De opstartsnelkoppeling van Windows kon niet worden gewijzigd:
+{0}
+
+{1}</value>
+  </data>
 </root>

@@ -70,7 +70,12 @@ namespace ScnLauncher.Views
                     || ev.PropertyName == nameof(ShellViewModel.BackgroundOpacity)
                     || ev.PropertyName == nameof(ShellViewModel.BackgroundColor))
                     ApplyChrome();
+                // 3.8 (BL-020): the Start with Windows box mirrors the Startup folder each time the settings are shown.
+                if (ev.PropertyName == nameof(ShellViewModel.IsEditMode) && vm.IsEditMode)
+                    RefreshStartupCheck();
             };
+            // The shortcut can be removed outside the program while Edit mode is open: show the real state when coming back.
+            Activated += (_, __) => { if (_vm.IsEditMode) RefreshStartupCheck(); };
         }
 
         void Window_Loaded(object sender, RoutedEventArgs e)
@@ -375,8 +380,85 @@ namespace ScnLauncher.Views
             MessageBox.Show(this, done, Title, MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
-        /// <summary>3.7: edit-bar button: opens the folder of the active settings file in Explorer (created when missing).</summary>
-        void OpenConfigsFolder_Click(object sender, RoutedEventArgs e)
+        /// <summary>3.8 (BL-020): sets the Start with Windows box from the real content of the user Startup folder.</summary>
+        void RefreshStartupCheck()
+        {
+            try
+            {
+                if (!(System.Windows.Application.Current is App app)) return;
+                StartupCheck.IsChecked = StartupToggle.IsEnabled(app.ActiveConfigPath, SettingsStore.DefaultPath,
+                    ConfigExport.ReadStartupShortcuts(ConfigExport.StartupFolder));
+            }
+            catch (Exception)
+            {
+                StartupCheck.IsChecked = false;
+            }
+        }
+
+        /// <summary>
+        /// 3.8 (BL-020): ticking creates the Startup shortcut (<c>--config</c> of this configuration, its own icon); unticking
+        /// removes that one shortcut and keeps the configuration. The box is then set again from the disk, so it never shows a state that is not real.
+        /// </summary>
+        void StartupCheck_Click(object sender, RoutedEventArgs e)
+        {
+            if (!(System.Windows.Application.Current is App app)) return;
+            var wanted = StartupCheck.IsChecked == true;
+            try
+            {
+                StartupToggle.Apply(app.ActiveConfigPath, SettingsStore.DefaultPath, wanted, ConfigExport.StartupFolder,
+                    ConfigExport.ReadStartupShortcuts,
+                    lnk => ConfigExport.CreateShortcut(lnk, app.ActiveConfigPath, app.ActiveIconPath));
+            }
+            catch (Exception ex)
+            {
+                var msg = (ex as System.Reflection.TargetInvocationException)?.InnerException?.Message ?? ex.Message;
+                var where = string.IsNullOrWhiteSpace(ConfigExport.StartupFolder) ? "shell:startup" : ConfigExport.StartupFolder;
+                MessageBox.Show(this, string.Format(Lang.MsgStartupToggleFailedFormat, where, msg), Lang.MsgErrorTitle, MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+            RefreshStartupCheck();
+        }
+
+        void StartOtherConfigs_Click(object sender, RoutedEventArgs e) => StartOtherConfigs();
+
+        /// <summary>
+        /// 3.8 (BL-021): lists the other configurations (same folder as this one, and the default folder) with check boxes and
+        /// starts the checked ones, each as its own ScnLauncher.exe --config process (not waited for). Also called from the tray menu.
+        /// </summary>
+        public void StartOtherConfigs()
+        {
+            if (!(System.Windows.Application.Current is App app)) return;
+            var folders = ConfigCatalog.SearchFolders(app.ActiveConfigPath, SettingsStore.DefaultPath);
+            var entries = ConfigCatalog.Find(folders, app.ActiveConfigPath);
+            if (entries.Count == 0)
+            {
+                MessageBox.Show(this, string.Format(Lang.MsgNoOtherConfigsFormat, string.Join(Environment.NewLine, folders)), Title, MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            var chosen = StartConfigsDialog.Show(this, entries);
+            if (chosen == null) return;
+            var exeDir = Path.GetDirectoryName(ConfigExport.ExePath) ?? AppDomain.CurrentDomain.BaseDirectory;
+            var failed = new System.Collections.Generic.List<string>();
+            foreach (var file in ConfigCatalog.FilesToStart(chosen))
+            {
+                try
+                {
+                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(ConfigExport.ExePath, ExportRules.LaunchArguments(file))
+                    {
+                        UseShellExecute = false,
+                        WorkingDirectory = exeDir
+                    })?.Dispose();
+                }
+                catch (Exception ex)
+                {
+                    failed.Add(file + ": " + ex.Message);
+                }
+            }
+            if (failed.Count > 0)
+                MessageBox.Show(this, string.Format(Lang.MsgStartConfigsFailedFormat, string.Join(Environment.NewLine, failed)), Lang.MsgErrorTitle, MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+
+        /// <summary>3.7: opens the folder of the active settings file in Explorer (created when missing). 3.8: moved from the edit bar to the tray menu.</summary>
+        public void OpenConfigsFolder()
         {
             try
             {

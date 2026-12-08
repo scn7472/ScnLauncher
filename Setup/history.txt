@@ -1,9 +1,17 @@
-﻿ScnLauncher - version history
+ScnLauncher - version history
 =============================
 
 ScnLauncher is a small desktop launcher for Windows: a compact, borderless window with your shortcuts arranged in rows.
 Settings are stored per user in %AppData%\ScnLauncher\settings.json and are kept when you uninstall or upgrade.
 
+3.8.0.0 - sharper on high-DPI screens, sizes, start with Windows, other configurations
+-------------------------------------------------------------------------------------
+
+- ScnLauncher now follows the scaling of each monitor, so icons and text stay sharp when you move the window between screens with different scaling.
+- Two new settings, "IconSize" (default 40) and "TextSize" (default 10), set the size of the icons and of the names under them independently. Without them nothing changes.
+- New "Start with Windows" box in the Edit-mode settings: ticked when a shortcut for this configuration is in your Startup folder. Ticking creates it, unticking removes only the shortcut and keeps your configuration.
+- New button "Start another configuration" in the Edit-mode top bar: tick the configurations you want and start them together. "Open configurations folder" is now in the menu of the notification-area icon.
+- Help updated in English and French.
 3.7.1.0 - configuration file name in Edit mode
 ----------------------------------------------
 

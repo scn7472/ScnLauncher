@@ -394,4 +394,33 @@ but the sign-in shortcut could not be created, updated or removed:
 
 {3}</value>
   </data>
+  <data name="TooltipStartOtherConfig" xml:space="preserve">
+    <value>Start another configuration</value>
+  </data>
+  <data name="LabelStartWithWindows" xml:space="preserve">
+    <value>Start with Windows</value>
+  </data>
+  <data name="TooltipStartWithWindows" xml:space="preserve">
+    <value>Ticked when a shortcut that starts this configuration exists in your Windows Startup folder. Unticking removes only that shortcut.</value>
+  </data>
+  <data name="LabelStartConfigsPrompt" xml:space="preserve">
+    <value>Check the configurations to start:</value>
+  </data>
+  <data name="ButtonStartConfigs" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="MsgNoOtherConfigsFormat" xml:space="preserve">
+    <value>No other configuration was found in:
+{0}</value>
+  </data>
+  <data name="MsgStartConfigsFailedFormat" xml:space="preserve">
+    <value>These configurations could not be started:
+{0}</value>
+  </data>
+  <data name="MsgStartupToggleFailedFormat" xml:space="preserve">
+    <value>The Windows startup shortcut could not be changed:
+{0}
+
+{1}</value>
+  </data>
 </root>

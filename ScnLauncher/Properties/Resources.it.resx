@@ -394,4 +394,33 @@ ma non è stato possibile creare, aggiornare o rimuovere il collegamento di avvi
 
 {3}</value>
   </data>
+  <data name="TooltipStartOtherConfig" xml:space="preserve">
+    <value>Avvia un&apos;altra configurazione</value>
+  </data>
+  <data name="LabelStartWithWindows" xml:space="preserve">
+    <value>Avvia con Windows</value>
+  </data>
+  <data name="TooltipStartWithWindows" xml:space="preserve">
+    <value>Selezionata quando nella cartella Esecuzione automatica di Windows esiste un collegamento che avvia questa configurazione. Deselezionando si rimuove solo quel collegamento.</value>
+  </data>
+  <data name="LabelStartConfigsPrompt" xml:space="preserve">
+    <value>Seleziona le configurazioni da avviare:</value>
+  </data>
+  <data name="ButtonStartConfigs" xml:space="preserve">
+    <value>Avvia</value>
+  </data>
+  <data name="MsgNoOtherConfigsFormat" xml:space="preserve">
+    <value>Nessun&apos;altra configurazione trovata in:
+{0}</value>
+  </data>
+  <data name="MsgStartConfigsFailedFormat" xml:space="preserve">
+    <value>Impossibile avviare queste configurazioni:
+{0}</value>
+  </data>
+  <data name="MsgStartupToggleFailedFormat" xml:space="preserve">
+    <value>Impossibile modificare il collegamento di avvio di Windows:
+{0}
+
+{1}</value>
+  </data>
 </root>

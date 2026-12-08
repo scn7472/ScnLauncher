@@ -322,11 +322,13 @@ namespace ScnLauncher.Tests
 
         [Theory]
         [MemberData(nameof(AllCodes))]
-        public void Help_footer_date_is_2026_12_05_and_the_pill_toggle_is_kept(string code)
+        public void Help_footer_date_is_the_release_date_and_the_pill_toggle_is_kept(string code)
         {
             var c = code.Length == 0 ? "en" : code;
             var html = File.ReadAllText(Path.Combine(RepoDir("Help"), "help." + c + ".html"), Encoding.UTF8);
-            Assert.Matches(new Regex("<footer>[^<]*2026-12-05"), html);
+            // 3.8: English and French were updated on 2026-12-08; the other nine pages keep their 3.7 footer.
+            var date = c == "en" || c == "fr" ? "2026-12-08" : "2026-12-05";
+            Assert.Matches(new Regex("<footer>[^<]*" + date), html);
             Assert.Contains("prefers-color-scheme", html);
             Assert.Contains("localStorage", html);
         }
@@ -334,15 +336,15 @@ namespace ScnLauncher.Tests
         // ---- Version ----
 
         [Fact]
-        public void Version_is_3_7_1_0_in_Directory_Build_props_and_in_the_installer_script()
+        public void Version_is_3_8_0_0_in_Directory_Build_props_and_in_the_installer_script()
         {
             var root = Directory.GetParent(Path.GetDirectoryName(RepoDir("Help"))!)!.FullName;
             var props = File.ReadAllText(Path.Combine(root, "Directory.Build.props"), Encoding.UTF8);
-            Assert.Contains("<AssemblyVersion>3.7.1.0</AssemblyVersion>", props);
-            Assert.Contains("<FileVersion>3.7.1.0</FileVersion>", props);
-            Assert.Contains("<Version>3.7.1.0</Version>", props);
+            Assert.Contains("<AssemblyVersion>3.8.0.0</AssemblyVersion>", props);
+            Assert.Contains("<FileVersion>3.8.0.0</FileVersion>", props);
+            Assert.Contains("<Version>3.8.0.0</Version>", props);
             var iss = File.ReadAllText(Path.Combine(root, "Setup", "ScnLauncher_setup.iss"), Encoding.UTF8);
-            Assert.Contains("#define MyAppExpectedVersion \"3.7.1.0\"", iss);
+            Assert.Contains("#define MyAppExpectedVersion \"3.8.0.0\"", iss);
         }
 
         // ---- XAML (placeholder and opaque fill are verified by eye; these only guard the source) ----
@@ -370,14 +372,17 @@ namespace ScnLauncher.Tests
         }
 
         [Fact]
-        public void Edit_bar_has_a_folder_glyph_button_between_Add_row_and_Help_and_no_gear()
+        public void Edit_bar_has_the_start_another_configuration_button_between_Add_row_and_Help_and_no_gear()
         {
+            // 3.8 (BL-021): the folder button (E8B7) was replaced by the start-another-configuration button (E8A7).
             var x = Xaml();
             var add = x.IndexOf("Content=\"&#xE710;\"", StringComparison.Ordinal);
-            var folder = x.IndexOf("Content=\"&#xE8B7;\"", StringComparison.Ordinal);
+            var other = x.IndexOf("Content=\"&#xE8A7;\"", StringComparison.Ordinal);
             var help = x.IndexOf("Content=\"&#xE897;\"", StringComparison.Ordinal);
-            Assert.True(add > 0 && folder > add && help > folder);
-            Assert.Contains("TooltipOpenConfigsFolder", x);
+            Assert.True(add > 0 && other > add && help > other);
+            Assert.Contains("TooltipStartOtherConfig", x);
+            Assert.DoesNotContain("&#xE8B7;", x);
+            Assert.DoesNotContain("OpenConfigsFolder_Click", x);
             Assert.DoesNotContain("&#xE713;", x);
         }
     }

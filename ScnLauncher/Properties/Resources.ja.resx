@@ -394,4 +394,33 @@ Windows へのサインイン時にこの設定を開始していたショート
 
 {3}</value>
   </data>
+  <data name="TooltipStartOtherConfig" xml:space="preserve">
+    <value>別の構成を起動</value>
+  </data>
+  <data name="LabelStartWithWindows" xml:space="preserve">
+    <value>Windows と同時に起動</value>
+  </data>
+  <data name="TooltipStartWithWindows" xml:space="preserve">
+    <value>この構成を起動するショートカットが Windows のスタートアップ フォルダーにあるときオンになります。オフにすると、そのショートカットだけが削除されます。</value>
+  </data>
+  <data name="LabelStartConfigsPrompt" xml:space="preserve">
+    <value>起動する構成をオンにしてください:</value>
+  </data>
+  <data name="ButtonStartConfigs" xml:space="preserve">
+    <value>起動</value>
+  </data>
+  <data name="MsgNoOtherConfigsFormat" xml:space="preserve">
+    <value>次の場所に他の構成が見つかりません:
+{0}</value>
+  </data>
+  <data name="MsgStartConfigsFailedFormat" xml:space="preserve">
+    <value>次の構成を起動できませんでした:
+{0}</value>
+  </data>
+  <data name="MsgStartupToggleFailedFormat" xml:space="preserve">
+    <value>Windows のスタートアップ ショートカットを変更できませんでした:
+{0}
+
+{1}</value>
+  </data>
 </root>

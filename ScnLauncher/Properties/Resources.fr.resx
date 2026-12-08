@@ -394,4 +394,33 @@ mais le raccourci de démarrage n'a pas pu être créé, mis à jour ou supprim�
 
 {3}</value>
   </data>
+  <data name="TooltipStartOtherConfig" xml:space="preserve">
+    <value>Démarrer une autre configuration</value>
+  </data>
+  <data name="LabelStartWithWindows" xml:space="preserve">
+    <value>Démarrer avec Windows</value>
+  </data>
+  <data name="TooltipStartWithWindows" xml:space="preserve">
+    <value>Coché quand un raccourci qui démarre cette configuration existe dans votre dossier Démarrage de Windows. Décocher supprime uniquement ce raccourci.</value>
+  </data>
+  <data name="LabelStartConfigsPrompt" xml:space="preserve">
+    <value>Cochez les configurations à démarrer :</value>
+  </data>
+  <data name="ButtonStartConfigs" xml:space="preserve">
+    <value>Démarrer</value>
+  </data>
+  <data name="MsgNoOtherConfigsFormat" xml:space="preserve">
+    <value>Aucune autre configuration n&apos;a été trouvée dans :
+{0}</value>
+  </data>
+  <data name="MsgStartConfigsFailedFormat" xml:space="preserve">
+    <value>Ces configurations n&apos;ont pas pu être démarrées :
+{0}</value>
+  </data>
+  <data name="MsgStartupToggleFailedFormat" xml:space="preserve">
+    <value>Le raccourci de démarrage de Windows n&apos;a pas pu être modifié :
+{0}
+
+{1}</value>
+  </data>
 </root>

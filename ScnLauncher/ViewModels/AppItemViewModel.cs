@@ -22,8 +22,23 @@ namespace ScnLauncher.ViewModels
         /// <summary>True when the target cannot be found.</summary>
         public bool IsMissing { get; set; }
 
-        /// <summary>Tile width in DIPs.</summary>
-        public double TileWidth => IsGap ? 10 : 76;
+        /// <summary>Tile width in DIPs (3.8: from the icon and text sizes of the configuration; 76 by default).</summary>
+        public double TileWidth => IsGap ? DisplaySizes.GapWidth : DisplaySizes.TileWidth(DisplaySizes.IconSize, DisplaySizes.TextSize);
+
+        /// <summary>Tile height in DIPs (3.8; 68 by default).</summary>
+        public double TileHeight => DisplaySizes.TileHeight(DisplaySizes.IconSize, DisplaySizes.TextSize);
+
+        /// <summary>Icon width and height in DIPs (3.8; 40 by default).</summary>
+        public double IconSize => DisplaySizes.IconSize;
+
+        /// <summary>Label font size in DIPs (3.8; 10 by default).</summary>
+        public double TextSize => DisplaySizes.TextSize;
+
+        /// <summary>Label width in DIPs (3.8; 72 by default).</summary>
+        public double LabelWidth => DisplaySizes.LabelWidth(DisplaySizes.IconSize, DisplaySizes.TextSize);
+
+        /// <summary>Font size of the "!" over a missing icon (3.8; 22 by default).</summary>
+        public double MissingMarkSize => DisplaySizes.MissingMarkSize(DisplaySizes.IconSize);
 
         /// <summary>Settings DTO. Kind is written only for folders and shell items.</summary>
         public AppDto ToDto() => new AppDto
