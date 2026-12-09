@@ -25,3 +25,12 @@
 - E11 The column is 250 DIPs wide at any DPI (it scales with the system scaling, like the rest of the window), so at 150 % it is 375 px wide.
 - E12 `dotnet build` of `ScnLauncher.csproj` was run raw again (no BRIDGE tool for a WPF build).
 - E2 Section headers are shown in capitals like the mockup, with a small converter (`UpperText`, current culture); the resource strings stay in normal case, so Japanese and Chinese are unchanged and the help uses the normal-case names.
+
+## 2026-12-09 - ScnLauncher 3.9.1.0 decisions (ImplementBot)
+- F1 The settings column is always on the left (Stéphane). The side-flip code and its tests are removed.
+- F2 Shift distance: not the fixed 250 DIPs but the space the column really adds, measured as the change of the rows' horizontal offset inside the window between Normal and Edit mode. It is 250 + 8 (gap) = 258 DIPs, plus 2 DIPs for the edit-mode border of the window chrome, so the rows stay exactly where they are. Measured after layout (dispatcher, Loaded priority).
+- F3 Units: WPF window coordinates are DIPs; the monitor working area (Screen.FromHandle) is physical pixels and is converted with the window's device-to-DIP transform. On a monitor left of the primary one the working-area left is negative; the clamp handles it.
+- F4 Saved position: all saves (Persist, PersistAtomic, export snapshot, close) read the window position in `App.Snapshot`, which now uses `ShellWindow.LeftForSave` (window left + applied offset while shifted). The move handler stores the same value in the view model. If the user drags the window in Edit mode, the saved position follows the drag with the offset kept.
+- F5 Leaving Edit mode moves the window back by the applied offset while the column is still visible; the column then disappears and the window shrinks from the right, so the rows end where they were.
+- F6 The help screenshots are captured with PrintWindow (PW_RENDERFULLCONTENT) of the app window only, composited on a neutral dark background; no desktop icon or taskbar can be in them.
+- F7 Translations of the new help sentences in the 9 non-EN/FR languages are bot-written, native review advised.

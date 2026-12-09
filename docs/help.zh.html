@@ -139,7 +139,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <h2 id="settings-column">设置列、大小、随 Windows 启动和其他配置（3.8、3.9）</h2>
 <ul>
 <li><strong>高分辨率屏幕（3.8）：</strong>ScnLauncher 支持每个显示器各自的 DPI。把窗口移到缩放比例不同的显示器时，图标和文字依然清晰，并保持相对屏幕的大小。</li>
-<li><strong>设置列（3.9）：</strong>在编辑模式下，设置显示为行旁边一列，宽 250 像素：图标左对齐或居中时在右侧，右对齐时在左侧；更改对齐方式后立即换边。共有四个部分：<strong>外观</strong>、<strong>大小</strong>、<strong>行为</strong>和<strong>集与导出</strong>。较长的文字会在列内换行；窗口比这一列矮时，列可以滚动。</li>
+<li><strong>设置列（3.9）：</strong>在编辑模式下，设置显示为行旁边一列，宽 250 像素。从 3.9.1 起，无论图标如何对齐，它始终位于行的左侧。进入编辑模式时，窗口会向左移动这一列的宽度（及其旁边的间距），使各行在屏幕上保持原位；但如果窗口离显示器左边缘太近，它会停在该边缘。退出编辑模式时，窗口会向右移回相同的距离。设置文件中保存的位置始终是普通模式的位置，即使在编辑模式下关闭 ScnLauncher 也是如此。共有四个部分：<strong>外观</strong>、<strong>大小</strong>、<strong>行为</strong>和<strong>集与导出</strong>。较长的文字会在列内换行；窗口比这一列矮时，列可以滚动。</li>
 <li><strong>图标和文本大小（3.9）：</strong>“大小”部分有两个数字框：图标大小（16 到 128，步长 2，默认 40）和文本大小（6 到 32，默认 10）。可以输入数字、点击箭头、在框上滚动鼠标滚轮，或按上、下方向键。数值会保持在范围内，立即应用于所有图标，并与其他设置一起保存。按 Enter 或离开该框会接受输入的数字；按 Esc，或文本为空或不是数字时，恢复为上一个有效值。在设置文件中，这两个选项名为 <code>IconSize</code> 和 <code>TextSize</code>，也可以手动编辑（请先关闭 ScnLauncher）；缺少时使用默认值。</li>
 <li><strong>随 Windows 启动（3.8）：</strong>“行为”部分的复选框，恰好在您自己的启动文件夹（<code>shell:startup</code>）中存在启动当前配置的快捷方式时才处于勾选状态。勾选会创建该快捷方式（<code>ScnLauncher.exe --config "&lt;文件&gt;"</code>）；取消勾选只删除该快捷方式，并保留配置文件。不需要管理员权限。</li>
 <li><strong>启动其他配置（3.8）：</strong>编辑模式顶部栏中的按钮（通知区域菜单中也有）会打开一个列表，每个在当前所用文件所在文件夹和 <code>%AppData%\ScnLauncher</code> 中找到的配置前都有一个复选框（只列出属于 ScnLauncher 设置的 <code>.json</code> 文件；正在运行的配置不会列出）。起初没有任何勾选。点击<strong>启动</strong>会把每个勾选的配置在各自独立的 ScnLauncher 窗口中以 <code>--config</code> 启动。</li>

@@ -111,7 +111,8 @@ namespace ScnLauncher
             };
             if (_window?.DataContext is ShellViewModel vm)
             {
-                vm.Left = _window.Left;
+                // 3.9.1: the Normal-mode position, never the position shifted by the Edit-mode settings column.
+                vm.Left = _window.LeftForSave;
                 vm.Top = _window.Top;
                 vm.WriteTo(s, includeDraft);
             }

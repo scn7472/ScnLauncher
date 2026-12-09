@@ -14,7 +14,7 @@
 ; Version read from the compiled exe (AssemblyVersion/FileVersion in the .csproj)
 #define MyAppVersion GetVersionNumbersString(MyAppSourceDir + "\" + MyAppExeName)
 ; Expected version (keep in sync with the .csproj): compilation stops if the Release exe has another version
-#define MyAppExpectedVersion "3.9.0.0"
+#define MyAppExpectedVersion "3.9.1.0"
 #if MyAppVersion != MyAppExpectedVersion
   #error ScnLauncher.exe version does not match MyAppExpectedVersion - rebuild Release first
 #endif

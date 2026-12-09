@@ -2,6 +2,16 @@
 
 Developer changelog (newest first). The user-facing summary shown by the installer is `Setup/history.txt`. ScnLauncher started as a refactored copy of an older personal project, CactusLauncher.
 
+## 3.9.1.0 — settings column always on the left, window shift in Edit mode
+
+Patch asked by Stéphane (2026-12-09), on top of 3.9.0.0.
+
+- **Column always on the left:** the Edit-mode settings column no longer changes side with the icon alignment. The side-flip code (`ShellWindow.ApplySettingsSide`, `NumberBoxRules.SideFor`, `SettingsSide`) and its tests are removed; in `ShellWindow.xaml` the column is grid column 0 and the rows column 1.
+- **Window shift:** when Edit mode is entered, the window moves left by the space the column adds (its 250 DIPs plus the 8 DIP gap, plus the 2 DIP edit border when there is one; measured from the layout as the change of the rows' horizontal offset inside the window), so the rows stay where they are on the screen. The move is clamped to the left edge of the working area of the monitor the window is on (read in physical pixels and converted to DIPs with the window's DPI transform). When Edit mode is left, the window moves back to the right by the offset that was really applied, so a clamped shift is undone by the same smaller amount. The pure logic is `EditModeShift` (Core).
+- **Saved position:** the settings file always stores the Normal-mode left position. `App.Snapshot`, the single place where the window position is read for saving (Persist, PersistAtomic, the export snapshot and the close handler), uses `ShellWindow.LeftForSave`, which adds the applied offset back while the window is shifted; the `LocationChanged` handler does the same. Closing or saving while in Edit mode therefore writes the unshifted position.
+- Help (11 languages, `docs/` copy): the sentence about the column changing side is replaced by the new behaviour (always left, window shift, saved position). The help screenshots of Normal mode and Edit mode are retaken from the app window only (PrintWindow), on a neutral background.
+- Version 3.9.1.0.
+- Tests: `EditModeShiftTests` (shift and clamp, restore by the applied offset, saved position during and after Edit mode, wiring of the save paths, side-flip removed).
 ## 3.9.0.0 — settings column, icon and text size boxes
 
 BL-027 (Stéphane, 2026-12-09; spec `SPEC-3.9-settings-column.md`, variant 2 of the mockup).

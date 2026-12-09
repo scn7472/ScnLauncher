@@ -4,6 +4,12 @@ ScnLauncher - version history
 ScnLauncher is a small desktop launcher for Windows: a compact, borderless window with your shortcuts arranged in rows.
 Settings are stored per user in %AppData%\ScnLauncher\settings.json and are kept when you uninstall or upgrade.
 
+3.9.1.0 - settings column always on the left
+--------------------------------------------
+
+- In Edit mode the settings column is now always on the left of the rows, whatever the icon alignment.
+- When you enter Edit mode the window moves left so that the rows stay where they are; when you leave it, the window moves back. The position saved in the settings file is always the normal-mode position.
+- Help updated in all 11 languages, with new screenshots.
 3.9.0.0 - settings column, icon and text size boxes
 ---------------------------------------------------
 

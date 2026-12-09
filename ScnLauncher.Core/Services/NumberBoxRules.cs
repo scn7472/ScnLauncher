@@ -3,29 +3,14 @@ using System.Globalization;
 
 namespace ScnLauncher.Services
 {
-    /// <summary>Which side of the rows the Edit-mode settings column is on (3.9).</summary>
-    public enum SettingsSide
-    {
-        /// <summary>Column right of the rows (icons left-aligned or centred).</summary>
-        Right,
-
-        /// <summary>Column left of the rows (icons right-aligned).</summary>
-        Left
-    }
-
     /// <summary>
-    /// 3.9 (BL-027), UI-free rules of the Edit-mode settings column: the side it is on and the behaviour of the numeric
-    /// up-down boxes (Icon size, Text size). Text typed by the user is digits only; a number is parsed with the invariant
+    /// 3.9 (BL-027), UI-free rules of the numeric up-down boxes (Icon size, Text size) of the Edit-mode settings column. Text typed by the user is digits only; a number is parsed with the invariant
     /// culture (digits 0-9 have no regional variant), and shown with the current culture.
     /// </summary>
     public static class NumberBoxRules
     {
         /// <summary>Longest accepted typed number (more digits are refused, so nothing can overflow).</summary>
         public const int MaxDigits = 6;
-
-        /// <summary>Column side for the icon alignment name: <c>Right</c> puts the column on the left, anything else on the right.</summary>
-        public static SettingsSide SideFor(string? alignment) =>
-            string.Equals(alignment, "Right", StringComparison.OrdinalIgnoreCase) ? SettingsSide.Left : SettingsSide.Right;
 
         /// <summary>True when every character of <paramref name="text"/> is an ASCII digit (an empty text is accepted: it is a deletion).</summary>
         public static bool IsDigits(string? text)

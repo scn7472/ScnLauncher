@@ -36,21 +36,6 @@ namespace ScnLauncher.Tests
 
         static string Src(params string[] parts) => File.ReadAllText(Path.Combine(new[] { Root() }.Concat(parts).ToArray()), Encoding.UTF8);
 
-        // ---------- side rule ----------
-
-        [Theory]
-        [InlineData("Left", SettingsSide.Right)]
-        [InlineData("Center", SettingsSide.Right)]
-        [InlineData("Centre", SettingsSide.Right)]
-        [InlineData("Right", SettingsSide.Left)]
-        [InlineData("right", SettingsSide.Left)]
-        [InlineData("", SettingsSide.Right)]
-        [InlineData(null, SettingsSide.Right)]
-        public void Column_is_right_unless_the_icons_are_right_aligned(string? alignment, SettingsSide expected)
-        {
-            Assert.Equal(expected, NumberBoxRules.SideFor(alignment));
-        }
-
         // ---------- number box rules ----------
 
         [Theory]
@@ -157,13 +142,13 @@ namespace ScnLauncher.Tests
             var col = Named(d, "SettingsRow");
             Assert.Equal("Border", col.Name.LocalName);
             Assert.Equal("250", (string?)col.Attribute("Width"));
-            Assert.Equal("1", (string?)col.Attribute("Grid.Column"));
+            Assert.Equal("0", (string?)col.Attribute("Grid.Column"));   // 3.9.1: always on the left
             var scroll = col.Descendants().First(e => e.Name.LocalName == "ScrollViewer");
             Assert.Equal("Auto", (string?)scroll.Attribute("VerticalScrollBarVisibility"));
             Assert.Equal("Disabled", (string?)scroll.Attribute("HorizontalScrollBarVisibility"));
             var body = Named(d, "BodyGrid");
             Assert.Equal(2, body.Descendants().First(e => e.Name.LocalName == "Grid.ColumnDefinitions").Elements().Count());
-            Assert.Equal("0", (string?)Named(d, "GroupsHost").Attribute("Grid.Column"));
+            Assert.Equal("1", (string?)Named(d, "GroupsHost").Attribute("Grid.Column"));
             // the column is a body column, not a docked bar
             Assert.Null(col.Attribute("DockPanel.Dock"));
         }
@@ -234,22 +219,6 @@ namespace ScnLauncher.Tests
                 Assert.Contains(needle, x);
             Assert.Equal(2, Regex.Matches(x, "<ComboBox").Count);   // flash on focus + visible rows set
             Assert.Equal(3, Regex.Matches(x, "<RadioButton").Count); // alignment
-        }
-
-        // ---------- side swap and view model ----------
-
-        [Fact]
-        public void The_window_swaps_the_column_side_with_the_alignment_rule()
-        {
-            var cs = Src("ScnLauncher", "Views", "ShellWindow.xaml.cs");
-            Assert.Contains("void ApplySettingsSide()", cs);
-            Assert.Contains("NumberBoxRules.SideFor(_vm.Alignment)", cs);
-            Assert.Contains("nameof(ShellViewModel.Alignment)", cs);
-            Assert.Contains("Grid.SetColumn(SettingsRow", cs);
-            Assert.Contains("Grid.SetColumn(GroupsHost", cs);
-            Assert.Contains("SettingsRow.MaxHeight", cs);
-            // called once at start and again on alignment changes
-            Assert.True(Regex.Matches(cs, "ApplySettingsSide\\(\\)").Count >= 3);
         }
 
         [Fact]
@@ -367,15 +336,15 @@ namespace ScnLauncher.Tests
         public void Version_changelog_history_and_readmes_say_3_9_0_0()
         {
             var props = Src("Directory.Build.props");
-            Assert.Contains("<Version>3.9.0.0</Version>", props);
-            Assert.Contains("MyAppExpectedVersion \"3.9.0.0\"", Src("Setup", "ScnLauncher_setup.iss"));
+            Assert.Contains("<Version>3.9.1.0</Version>", props);
+            Assert.Contains("MyAppExpectedVersion \"3.9.1.0\"", Src("Setup", "ScnLauncher_setup.iss"));
             var changes = Src("CHANGES.md");
             Assert.Contains("## 3.9.0.0", changes);
             Assert.Contains("BL-027", changes);
             Assert.True(changes.IndexOf("## 3.9.0.0", StringComparison.Ordinal) < changes.IndexOf("## 3.8.0.0", StringComparison.Ordinal));
             Assert.Contains("3.9.0.0", Src("Setup", "history.txt"));
-            Assert.Contains("(3.9)", Src("README.md"));
-            Assert.Contains("(3.9)", Src("ScnLauncher", "README.md"));
+            Assert.Contains("3.9.1", Src("README.md"));
+            Assert.Contains("3.9.1", Src("ScnLauncher", "README.md"));
         }
     }
 }

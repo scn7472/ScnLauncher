@@ -174,13 +174,13 @@
                     </DockPanel>
                 </Border>
 
-                <!-- 3.9 (BL-027): rows on one side, the settings column (Edit mode only) on the other; the side follows the icon alignment (ShellWindow.ApplySettingsSide). -->
+                <!-- 3.9 (BL-027): rows on one side, the settings column (Edit mode only) always on the left of the rows (3.9.1). -->
                 <Grid x:Name="BodyGrid">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <ItemsControl x:Name="GroupsHost" Grid.Column="0" ItemsSource="{Binding Groups}">
+                <ItemsControl x:Name="GroupsHost" Grid.Column="1" ItemsSource="{Binding Groups}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <StackPanel Visibility="{Binding RowVisibility}" Opacity="{Binding RowOpacity}">
@@ -255,7 +255,7 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <Border x:Name="SettingsRow" Grid.Column="1" Width="250" Margin="8,0,0,0" Padding="0"
+                <Border x:Name="SettingsRow" Grid.Column="0" Width="250" Margin="0,0,8,0" Padding="0"
                         CornerRadius="8" Background="#CC2A2A2A"
                         Visibility="{Binding EditVisibility}">
                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
