@@ -66,7 +66,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>Fai clic destro su una riga (non su un’icona) per entrare in modalità modifica. La barra in alto mostra l’etichetta della modalità, la versione e il nome del file di configurazione in uso (passa il mouse sul nome per vedere il percorso completo; un nome lungo viene accorciato così i pulsanti restano visibili). Usa il pulsante per uscire.</li>
 <li>In modalità modifica puoi aggiungere una riga, eliminare un collegamento o una riga (la finestra conserva sempre almeno una riga), trascinare la maniglia di una riga per riordinarle, ridimensionare la finestra dai bordi o dall’angolo in basso a destra e uscire dall’applicazione con il pulsante Esci.</li>
-<li>In modalità modifica, il <strong>pulsante cartella</strong> nella barra superiore (accanto ad Aggiungi riga) apre in Esplora risorse la cartella del file di impostazioni in uso: <code>%AppData%\ScnLauncher</code> per impostazione predefinita, oppure la cartella del file indicato con <code>--config</code>. La cartella viene creata se non esiste ancora.</li>
+<li>Il comando <strong>Apri la cartella delle configurazioni</strong> si trova nel menu contestuale dell'icona nell'area di notifica (clic destro; dalla 3.8, prima era un pulsante della barra superiore della modalità modifica). Apre in Esplora risorse la cartella del file di impostazioni in uso: <code>%AppData%\ScnLauncher</code> per impostazione predefinita, oppure la cartella del file indicato con <code>--config</code>. La cartella viene creata se non esiste ancora.</li>
 <li>Trascina un’icona per spostarala nella stessa riga o in un’altra. Uno spazio sottile indica la posizione di rilascio. Puoi riordinare le icone anche fuori dalla modalità modifica.</li>
 <li>Fai clic in uno spazio vuoto della finestra e trascina per spostarla sullo schermo.</li>
 </ul>
@@ -136,10 +136,18 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>Una finestra di ScnLauncher aperta non vede le modifiche fatte dalla riga di comando</strong>, e il suo salvataggio successivo le sovrascrive. Chiudetela prima, oppure usate <code>--config</code> su un file che la finestra non usa.</li>
 <li>Codici di uscita: 0 OK, 1 errore o avvio non riuscito, 2 errore di utilizzo, 3 non trovato, 4 rifiutato, 6 file delle impostazioni non valido o non scrivibile, 7 nome ambiguo, 130 annullato.</li>
 </ul>
+<h2 id="settings-column">Colonna delle impostazioni, dimensioni, avvio con Windows e altre configurazioni (3.8, 3.9)</h2>
+<ul>
+<li><strong>Schermi ad alta risoluzione (3.8):</strong> ScnLauncher gestisce il DPI per monitor. Icone e testo restano nitidi e mantengono la dimensione relativa quando la finestra passa a un monitor con scala diversa.</li>
+<li><strong>Colonna delle impostazioni (3.9):</strong> in modalità modifica le impostazioni formano una colonna larga 250 pixel accanto alle righe: a destra se le icone sono allineate a sinistra o centrate, a sinistra se sono allineate a destra; cambia lato appena cambia l'allineamento. Ha quattro sezioni: <strong>Aspetto</strong>, <strong>Dimensioni</strong>, <strong>Comportamento</strong> e <strong>Set ed esportazione</strong>. I testi lunghi vanno a capo nella colonna, e la colonna scorre se la finestra è più bassa di essa.</li>
+<li><strong>Dimensione di icone e testo (3.9):</strong> due caselle numeriche della sezione Dimensioni: Dimensione icone (da 16 a 128, a passi di 2, 40 predefinita) e Dimensione testo (da 6 a 32, 10 predefinita). Digitare cifre, fare clic sulle frecce, girare la rotellina sopra la casella o premere Su e Giù. Il valore resta nell'intervallo, cambia subito tutte le icone e viene salvato con le altre impostazioni. Invio, o uscire dalla casella, accetta il numero digitato; Esc, o un testo vuoto o non numerico, torna all'ultimo valore valido. Nel file di impostazioni le opzioni sono <code>IconSize</code> e <code>TextSize</code> e si possono modificare a mano (chiudere prima ScnLauncher); se mancano si usano i valori predefiniti.</li>
+<li><strong>Avvia con Windows (3.8):</strong> la casella della sezione Comportamento è selezionata esattamente quando la cartella Esecuzione automatica dell'utente (<code>shell:startup</code>) contiene un collegamento che avvia la configurazione in uso. Selezionandola lo si crea (<code>ScnLauncher.exe --config "&lt;file&gt;"</code>); deselezionandola si rimuove solo quel collegamento e si conserva il file di configurazione. Non servono diritti di amministratore.</li>
+<li><strong>Avvia un'altra configurazione (3.8):</strong> il pulsante nella barra superiore della modalità modifica (anche nel menu dell'area di notifica) apre un elenco con una casella per ogni configurazione trovata nella cartella del file in uso e in <code>%AppData%\ScnLauncher</code> (solo file <code>.json</code> che sono impostazioni di ScnLauncher; quella in esecuzione non compare). All'inizio nulla è selezionato. <strong>Avvia</strong> apre ogni configurazione selezionata in una finestra ScnLauncher separata con <code>--config</code>.</li>
+</ul>
 <h2>Schermate</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Modalità normale" style="max-width:100%;height:auto"><figcaption>Modalità normale</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Modalità modifica" style="max-width:100%;height:auto"><figcaption>Modalità modifica</figcaption></figure>
-<footer>Ultimo aggiornamento: 2026-12-05</footer>
+<footer>Ultimo aggiornamento: 2026-12-09</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

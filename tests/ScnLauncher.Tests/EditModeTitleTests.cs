@@ -164,11 +164,11 @@ namespace ScnLauncher.Tests
         {
             var root = Directory.GetParent(Path.GetDirectoryName(RepoDir("Help"))!)!.FullName;
             var props = File.ReadAllText(Path.Combine(root, "Directory.Build.props"), Encoding.UTF8);
-            Assert.Contains("<AssemblyVersion>3.8.0.0</AssemblyVersion>", props);
-            Assert.Contains("<FileVersion>3.8.0.0</FileVersion>", props);
-            Assert.Contains("<Version>3.8.0.0</Version>", props);
+            Assert.Contains("<AssemblyVersion>3.9.0.0</AssemblyVersion>", props);
+            Assert.Contains("<FileVersion>3.9.0.0</FileVersion>", props);
+            Assert.Contains("<Version>3.9.0.0</Version>", props);
             var iss = File.ReadAllText(Path.Combine(root, "Setup", "ScnLauncher_setup.iss"), Encoding.UTF8);
-            Assert.Contains("#define MyAppExpectedVersion \"3.8.0.0\"", iss);
+            Assert.Contains("#define MyAppExpectedVersion \"3.9.0.0\"", iss);
         }
     }
 }

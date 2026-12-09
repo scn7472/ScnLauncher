@@ -147,10 +147,9 @@ namespace ScnLauncher.Tests
             Assert.DoesNotContain("IsGap ? 10 : 76", item);
             var vm = Src("ScnLauncher", "ViewModels", "ShellViewModel.cs");
             Assert.Contains("DisplaySizes.Configure(s.IconSize, s.TextSize)", vm);
-            // Persist must not drop the options
-            var app = Src("ScnLauncher", "App.xaml.cs");
-            Assert.Contains("IconSize = _settings.IconSize", app);
-            Assert.Contains("TextSize = _settings.TextSize", app);
+            // 3.9: the view model owns the sizes, so Persist (WriteTo) must still write them
+            Assert.Contains("s.IconSize = IconSize;", vm);
+            Assert.Contains("s.TextSize = TextSize;", vm);
         }
 
         [Fact]
@@ -523,7 +522,7 @@ namespace ScnLauncher.Tests
                 Assert.Contains(startup, html);
                 Assert.Contains(other, html);
                 Assert.DoesNotContain("data:image", html);
-                Assert.Matches(new Regex("<footer>[^<]*2026-12-08"), html);
+                Assert.Matches(new Regex("<footer>[^<]*2026-12-09"), html);
             }
         }
 

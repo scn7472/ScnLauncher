@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:props="clr-namespace:ScnLauncher.Properties"
         xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        xmlns:local="clr-namespace:ScnLauncher.Views"
         Title="ScnLauncher"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ResizeMode="NoResize" ShowInTaskbar="True"
@@ -25,12 +26,20 @@
         <SolidColorBrush x:Key="InsertMarkerBrush" Color="#EEFFFFFF"/>
         <sys:Double x:Key="InsertMarkerThickness">4</sys:Double>
         <Style x:Key="SetLabel" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap"/>
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontSize" Value="11"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="Margin" Value="0,0,6,0"/>
         </Style>
         <Style x:Key="SetCheck" TargetType="CheckBox">
+            <Setter Property="ContentTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontSize" Value="11"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
@@ -54,6 +63,36 @@
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <!-- 3.9 (BL-027): settings column styles. Texts wrap inside the 250 DIP column (no clipping in any language). -->
+        <Style x:Key="SectionHeader" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#B0FFFFFF"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,2,0,2"/>
+        </Style>
+        <Style x:Key="SectionLine" TargetType="Rectangle">
+            <Setter Property="Height" Value="1"/>
+            <Setter Property="Fill" Value="#33FFFFFF"/>
+            <Setter Property="Margin" Value="0,10,0,8"/>
+        </Style>
+        <Style x:Key="ColCheck" TargetType="CheckBox" BasedOn="{StaticResource SetCheck}">
+            <Setter Property="Margin" Value="0,4,0,4"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+        </Style>
+        <Style x:Key="ColBtn" TargetType="Button" BasedOn="{StaticResource TextBtn}">
+            <Setter Property="Height" Value="NaN"/>
+            <Setter Property="MinHeight" Value="24"/>
+            <Setter Property="Padding" Value="8,3"/>
+            <Setter Property="Margin" Value="0,0,6,6"/>
+            <Setter Property="ContentTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="200"/>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
         <Style x:Key="Swatch" TargetType="Button">
             <Setter Property="Width" Value="22"/>
@@ -135,57 +174,13 @@
                     </DockPanel>
                 </Border>
 
-                <Border x:Name="SettingsRow" DockPanel.Dock="Top" Margin="0,0,0,8" Padding="8,6"
-                        CornerRadius="8" Background="#CC2A2A2A"
-                        Visibility="{Binding EditVisibility}">
-                    <StackPanel>
-                        <WrapPanel>
-                            <TextBlock Style="{StaticResource SetLabel}" Text="{x:Static props:Resources.LabelOpacity}"/>
-                            <Slider Width="110" Minimum="0" Maximum="100" VerticalAlignment="Center"
-                                    IsSnapToTickEnabled="True" TickFrequency="5"
-                                    Value="{Binding BackgroundOpacity}"/>
-                            <TextBlock Style="{StaticResource SetLabel}" Width="38" Margin="4,0,4,0"
-                                       Text="{Binding BackgroundOpacityText}"/>
-                            <Button Style="{StaticResource Swatch}" Background="{Binding BackgroundSwatch}"
-                                    ToolTip="{x:Static props:Resources.TooltipWindowColor}" Click="WindowColor_Click"/>
-                            <TextBlock Style="{StaticResource SetLabel}" Text="{x:Static props:Resources.LabelRowBackground}"/>
-                            <Slider Width="110" Minimum="10" Maximum="100" VerticalAlignment="Center"
-                                    IsSnapToTickEnabled="True" TickFrequency="5"
-                                    Value="{Binding RowBackgroundOpacity}"/>
-                            <TextBlock Style="{StaticResource SetLabel}" Width="38" Margin="4,0,4,0"
-                                       Text="{Binding RowBackgroundOpacityText}"/>
-                            <Button Style="{StaticResource Swatch}" Background="{Binding RowBackgroundSwatch}"
-                                    ToolTip="{x:Static props:Resources.TooltipRowColor}" Click="RowColor_Click"/>
-                            <TextBlock Style="{StaticResource SetLabel}" Text="{x:Static props:Resources.LabelAlignment}"/>
-                            <RadioButton Style="{StaticResource AlignBtn}" GroupName="Align" Content="&#xE8E4;" IsChecked="{Binding AlignLeft}" ToolTip="{x:Static props:Resources.TooltipAlignLeft}"/>
-                            <RadioButton Style="{StaticResource AlignBtn}" GroupName="Align" Content="&#xE8E3;" IsChecked="{Binding AlignCenter}" ToolTip="{x:Static props:Resources.TooltipAlignCenter}"/>
-                            <RadioButton Style="{StaticResource AlignBtn}" GroupName="Align" Content="&#xE8E2;" IsChecked="{Binding AlignRight}" ToolTip="{x:Static props:Resources.TooltipAlignRight}" Margin="0,0,12,0"/>
-                            <TextBlock Style="{StaticResource SetLabel}" Text="{x:Static props:Resources.LabelRaiseEffect}"/>
-                            <ComboBox Width="130" VerticalAlignment="Center" FontSize="11"
-                                      ItemsSource="{Binding RaiseEffectNames}" SelectedIndex="{Binding RaiseEffectIndex}"/>
-                        </WrapPanel>
-                        <WrapPanel Margin="0,6,0,0">
-                            <CheckBox Style="{StaticResource SetCheck}" Content="{x:Static props:Resources.LabelShowDesktopIcons}" IsChecked="{Binding DesktopIconsVisible}"/>
-                            <CheckBox Style="{StaticResource SetCheck}" Content="{x:Static props:Resources.LabelAskRestoreDesktopIcons}" IsChecked="{Binding AskRestoreDesktopIcons}"/>
-                            <CheckBox Style="{StaticResource SetCheck}" Content="{x:Static props:Resources.LabelLaunchSingleClick}" IsChecked="{Binding LaunchOnSingleClick}"/>
-                            <!-- 3.8 (BL-020): mirrors the shortcut in the user Startup folder (read from disk, not stored in the settings). -->
-                            <CheckBox x:Name="StartupCheck" Style="{StaticResource SetCheck}" Content="{x:Static props:Resources.LabelStartWithWindows}" ToolTip="{x:Static props:Resources.TooltipStartWithWindows}" Click="StartupCheck_Click"/>
-                            <Button Style="{StaticResource TextBtn}" Content="{x:Static props:Resources.ButtonExportConfig}" Click="ExportConfig_Click"/>
-                        </WrapPanel>
-                        <WrapPanel Margin="0,6,0,0">
-                            <TextBlock Style="{StaticResource SetLabel}" Text="{x:Static props:Resources.LabelVisibleRows}"/>
-                            <ComboBox Width="140" VerticalAlignment="Center" FontSize="11"
-                                      ItemsSource="{Binding Profiles}" DisplayMemberPath="Name"
-                                      SelectedItem="{Binding SelectedProfile}"/>
-                            <Button Style="{StaticResource Tiny}" Content="&#xE8AC;" Command="{Binding RenameProfileCommand}" ToolTip="{x:Static props:Resources.TooltipRenameSet}" IsEnabled="{Binding IsProfileEditable}"/>
-                            <Button Style="{StaticResource Tiny}" Content="&#xE74D;" Command="{Binding DeleteProfileCommand}" ToolTip="{x:Static props:Resources.TooltipDeleteSet}" IsEnabled="{Binding IsProfileEditable}" Margin="3,0,12,0"/>
-                            <Button Style="{StaticResource TextBtn}" Content="{x:Static props:Resources.ButtonUpdateProfile}" Command="{Binding UpdateProfileCommand}" IsEnabled="{Binding CanUpdateProfile}"/>
-                            <Button Style="{StaticResource TextBtn}" Content="{x:Static props:Resources.ButtonSaveAsNewProfile}" Command="{Binding SaveAsNewProfileCommand}"/>
-                        </WrapPanel>
-                    </StackPanel>
-                </Border>
-
-                <ItemsControl x:Name="GroupsHost" ItemsSource="{Binding Groups}">
+                <!-- 3.9 (BL-027): rows on one side, the settings column (Edit mode only) on the other; the side follows the icon alignment (ShellWindow.ApplySettingsSide). -->
+                <Grid x:Name="BodyGrid">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <ItemsControl x:Name="GroupsHost" Grid.Column="0" ItemsSource="{Binding Groups}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <StackPanel Visibility="{Binding RowVisibility}" Opacity="{Binding RowOpacity}">
@@ -260,7 +255,118 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-            </DockPanel>
+                <Border x:Name="SettingsRow" Grid.Column="1" Width="250" Margin="8,0,0,0" Padding="0"
+                        CornerRadius="8" Background="#CC2A2A2A"
+                        Visibility="{Binding EditVisibility}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="12,8,12,10">
+                        <!-- Appearance -->
+                        <TextBlock Style="{StaticResource SectionHeader}" Text="{Binding Source={x:Static props:Resources.SectionAppearance}, Converter={StaticResource UpperText}, Mode=OneWay}" Margin="0,0,0,4"/>
+                        <Grid Margin="0,3">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="78"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="26"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Style="{StaticResource SetLabel}" Text="{x:Static props:Resources.LabelOpacity}"/>
+                            <Slider Grid.Column="1" Minimum="0" Maximum="100" VerticalAlignment="Center"
+                                    IsSnapToTickEnabled="True" TickFrequency="5"
+                                    Value="{Binding BackgroundOpacity}"/>
+                            <TextBlock Grid.Column="2" Style="{StaticResource SetLabel}" Margin="6,0,0,0" TextWrapping="NoWrap"
+                                       Text="{Binding BackgroundOpacityText}"/>
+                            <Button Grid.Column="3" Style="{StaticResource Swatch}" Margin="0" Background="{Binding BackgroundSwatch}"
+                                    ToolTip="{x:Static props:Resources.TooltipWindowColor}" Click="WindowColor_Click"/>
+                        </Grid>
+                        <Grid Margin="0,3">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="78"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="26"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Style="{StaticResource SetLabel}" Text="{x:Static props:Resources.LabelRowBackground}"/>
+                            <Slider Grid.Column="1" Minimum="10" Maximum="100" VerticalAlignment="Center"
+                                    IsSnapToTickEnabled="True" TickFrequency="5"
+                                    Value="{Binding RowBackgroundOpacity}"/>
+                            <TextBlock Grid.Column="2" Style="{StaticResource SetLabel}" Margin="6,0,0,0" TextWrapping="NoWrap"
+                                       Text="{Binding RowBackgroundOpacityText}"/>
+                            <Button Grid.Column="3" Style="{StaticResource Swatch}" Margin="0" Background="{Binding RowBackgroundSwatch}"
+                                    ToolTip="{x:Static props:Resources.TooltipRowColor}" Click="RowColor_Click"/>
+                        </Grid>
+                        <Grid Margin="0,3">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="78"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Style="{StaticResource SetLabel}" Text="{x:Static props:Resources.LabelAlignment}"/>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <RadioButton Style="{StaticResource AlignBtn}" GroupName="Align" Content="&#xE8E4;" IsChecked="{Binding AlignLeft}" ToolTip="{x:Static props:Resources.TooltipAlignLeft}"/>
+                                <RadioButton Style="{StaticResource AlignBtn}" GroupName="Align" Content="&#xE8E3;" IsChecked="{Binding AlignCenter}" ToolTip="{x:Static props:Resources.TooltipAlignCenter}"/>
+                                <RadioButton Style="{StaticResource AlignBtn}" GroupName="Align" Content="&#xE8E2;" IsChecked="{Binding AlignRight}" ToolTip="{x:Static props:Resources.TooltipAlignRight}"/>
+                            </StackPanel>
+                        </Grid>
+                        <Grid Margin="0,3">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="78"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Style="{StaticResource SetLabel}" Text="{x:Static props:Resources.LabelRaiseEffect}"/>
+                            <ComboBox Grid.Column="1" VerticalAlignment="Center" FontSize="11"
+                                      ItemsSource="{Binding RaiseEffectNames}" SelectedIndex="{Binding RaiseEffectIndex}"/>
+                        </Grid>
+                        <Rectangle Style="{StaticResource SectionLine}"/>
+
+                        <!-- Size (3.9): live, saved with the other settings; also editable in the JSON (IconSize, TextSize) -->
+                        <TextBlock Style="{StaticResource SectionHeader}" Text="{Binding Source={x:Static props:Resources.SectionSize}, Converter={StaticResource UpperText}, Mode=OneWay}" Margin="0,0,0,4"/>
+                        <Grid Margin="0,3">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Style="{StaticResource SetLabel}" Text="{x:Static props:Resources.LabelIconSize}"/>
+                            <local:NumberBox x:Name="IconSizeBox" Grid.Column="1" Minimum="16" Maximum="128" Step="2" Value="{Binding IconSize, Mode=TwoWay}"/>
+                        </Grid>
+                        <Grid Margin="0,3">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Style="{StaticResource SetLabel}" Text="{x:Static props:Resources.LabelTextSize}"/>
+                            <local:NumberBox x:Name="TextSizeBox" Grid.Column="1" Minimum="6" Maximum="32" Step="1" Value="{Binding TextSize, Mode=TwoWay}"/>
+                        </Grid>
+                        <Rectangle Style="{StaticResource SectionLine}"/>
+
+                        <!-- Behaviour -->
+                        <TextBlock Style="{StaticResource SectionHeader}" Text="{Binding Source={x:Static props:Resources.SectionBehaviour}, Converter={StaticResource UpperText}, Mode=OneWay}" Margin="0,0,0,4"/>
+                        <CheckBox Style="{StaticResource ColCheck}" Content="{x:Static props:Resources.LabelShowDesktopIcons}" IsChecked="{Binding DesktopIconsVisible}"/>
+                        <CheckBox Style="{StaticResource ColCheck}" Content="{x:Static props:Resources.LabelAskRestoreDesktopIcons}" IsChecked="{Binding AskRestoreDesktopIcons}"/>
+                        <CheckBox Style="{StaticResource ColCheck}" Content="{x:Static props:Resources.LabelLaunchSingleClick}" IsChecked="{Binding LaunchOnSingleClick}"/>
+                        <!-- 3.8 (BL-020): mirrors the shortcut in the user Startup folder (read from disk, not stored in the settings). -->
+                        <CheckBox x:Name="StartupCheck" Style="{StaticResource ColCheck}" Content="{x:Static props:Resources.LabelStartWithWindows}" ToolTip="{x:Static props:Resources.TooltipStartWithWindows}" Click="StartupCheck_Click"/>
+                        <Rectangle Style="{StaticResource SectionLine}"/>
+
+                        <!-- Sets & export -->
+                        <TextBlock Style="{StaticResource SectionHeader}" Text="{Binding Source={x:Static props:Resources.SectionSetsExport}, Converter={StaticResource UpperText}, Mode=OneWay}" Margin="0,0,0,4"/>
+                        <DockPanel Margin="0,3">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <Button Style="{StaticResource Tiny}" Content="&#xE8AC;" Command="{Binding RenameProfileCommand}" ToolTip="{x:Static props:Resources.TooltipRenameSet}" IsEnabled="{Binding IsProfileEditable}" Margin="4,0,0,0"/>
+                                <Button Style="{StaticResource Tiny}" Content="&#xE74D;" Command="{Binding DeleteProfileCommand}" ToolTip="{x:Static props:Resources.TooltipDeleteSet}" IsEnabled="{Binding IsProfileEditable}" Margin="3,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource SetLabel}" Width="62" Text="{x:Static props:Resources.LabelVisibleRows}"/>
+                            <ComboBox VerticalAlignment="Center" FontSize="11"
+                                      ItemsSource="{Binding Profiles}" DisplayMemberPath="Name"
+                                      SelectedItem="{Binding SelectedProfile}"/>
+                        </DockPanel>
+                        <WrapPanel Margin="0,4,0,0">
+                            <Button Style="{StaticResource ColBtn}" Content="{x:Static props:Resources.ButtonUpdateProfile}" Command="{Binding UpdateProfileCommand}" IsEnabled="{Binding CanUpdateProfile}"/>
+                            <Button Style="{StaticResource ColBtn}" Content="{x:Static props:Resources.ButtonSaveAsNewProfile}" Command="{Binding SaveAsNewProfileCommand}"/>
+                            <Button Style="{StaticResource ColBtn}" Content="{x:Static props:Resources.ButtonExportConfig}" Click="ExportConfig_Click"/>
+                        </WrapPanel>
+                    </StackPanel>
+                    </ScrollViewer>
+                </Border>
+                </Grid>            </DockPanel>
 
             <Border x:Name="FlashFill" CornerRadius="6" Opacity="0" IsHitTestVisible="False"/>
             <Border x:Name="PulseBorder" CornerRadius="6" BorderThickness="3" Opacity="0" IsHitTestVisible="False"/>

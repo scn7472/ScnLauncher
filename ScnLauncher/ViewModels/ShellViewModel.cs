@@ -50,6 +50,8 @@ namespace ScnLauncher.ViewModels
         string _rowColor = ColorText.Default;
         double _rowOpacity;
         bool _singleClick;
+        double _iconSize = DisplaySizes.DefaultIconSize;
+        double _textSize = DisplaySizes.DefaultTextSize;
 
         public double Left { get; set; } = 80;
         public double Top { get; set; } = 80;
@@ -202,6 +204,44 @@ namespace ScnLauncher.ViewModels
             set { if (Set(ref _singleClick, value)) Changed?.Invoke(); }
         }
 
+        /// <summary>
+        /// 3.9: icon size in DIPs (16-128). Changing it (settings column) applies at once to every tile and is saved with the other
+        /// settings. Set by <see cref="FromSettings"/> from the file (missing = 40).
+        /// </summary>
+        public double IconSize
+        {
+            get => _iconSize;
+            set
+            {
+                var v = DisplaySizes.NormalizeIcon(value);
+                if (!Set(ref _iconSize, v)) return;
+                ApplySizes();
+                Changed?.Invoke();
+            }
+        }
+
+        /// <summary>3.9: label size in DIPs (6-32); like <see cref="IconSize"/>.</summary>
+        public double TextSize
+        {
+            get => _textSize;
+            set
+            {
+                var v = DisplaySizes.NormalizeText(value);
+                if (!Set(ref _textSize, v)) return;
+                ApplySizes();
+                Changed?.Invoke();
+            }
+        }
+
+        /// <summary>Gives the sizes to the layout rules and refreshes every tile.</summary>
+        void ApplySizes()
+        {
+            DisplaySizes.Configure(_iconSize, _textSize);
+            foreach (var g in Groups)
+                foreach (var a in g.Apps)
+                    a.RefreshSizes();
+        }
+
         /// <summary>Ask on exit whether to show hidden desktop icons again.</summary>
         public bool AskRestoreDesktopIcons
         {
@@ -303,6 +343,8 @@ namespace ScnLauncher.ViewModels
             s.RowBackgroundColor = RowBackgroundColor == ColorText.Default ? null : RowBackgroundColor;
             s.RowBackgroundOpacity = RowBackgroundOpacity;
             s.LaunchOnSingleClick = LaunchOnSingleClick;
+            s.IconSize = IconSize;
+            s.TextSize = TextSize;
             WriteExtra(s, includeDraft);
         }
 
@@ -333,6 +375,8 @@ namespace ScnLauncher.ViewModels
             vm._rowOpacity = double.IsNaN(s.RowBackgroundOpacity) ? AppSettings.MinRowBackgroundOpacity
                 : Math.Max(AppSettings.MinRowBackgroundOpacity, Math.Min(100, s.RowBackgroundOpacity));
             vm._singleClick = s.LaunchOnSingleClick;
+            vm._iconSize = DisplaySizes.IconSize;
+            vm._textSize = DisplaySizes.TextSize;
             vm.ReadExtra(s);
             vm.RefreshDesktopIcons();
             return vm;

@@ -423,4 +423,22 @@ pero no se pudo crear, actualizar o eliminar el acceso directo de inicio de sesi
 
 {1}</value>
   </data>
+  <data name="SectionAppearance" xml:space="preserve">
+    <value>Apariencia</value>
+  </data>
+  <data name="SectionSize" xml:space="preserve">
+    <value>Tamaño</value>
+  </data>
+  <data name="SectionBehaviour" xml:space="preserve">
+    <value>Comportamiento</value>
+  </data>
+  <data name="SectionSetsExport" xml:space="preserve">
+    <value>Conjuntos y exportación</value>
+  </data>
+  <data name="LabelIconSize" xml:space="preserve">
+    <value>Tamaño de los iconos</value>
+  </data>
+  <data name="LabelTextSize" xml:space="preserve">
+    <value>Tamaño del texto</value>
+  </data>
 </root>

@@ -40,6 +40,13 @@ namespace ScnLauncher.ViewModels
         /// <summary>Font size of the "!" over a missing icon (3.8; 22 by default).</summary>
         public double MissingMarkSize => DisplaySizes.MissingMarkSize(DisplaySizes.IconSize);
 
+        /// <summary>3.9: tells the tile to read the icon and text sizes again (they are changed live from the settings column).</summary>
+        public void RefreshSizes()
+        {
+            foreach (var n in new[] { nameof(TileWidth), nameof(TileHeight), nameof(IconSize), nameof(TextSize), nameof(LabelWidth), nameof(MissingMarkSize) })
+                Raise(n);
+        }
+
         /// <summary>Settings DTO. Kind is written only for folders and shell items.</summary>
         public AppDto ToDto() => new AppDto
         {

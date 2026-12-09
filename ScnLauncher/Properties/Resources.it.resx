@@ -423,4 +423,22 @@ ma non è stato possibile creare, aggiornare o rimuovere il collegamento di avvi
 
 {1}</value>
   </data>
+  <data name="SectionAppearance" xml:space="preserve">
+    <value>Aspetto</value>
+  </data>
+  <data name="SectionSize" xml:space="preserve">
+    <value>Dimensioni</value>
+  </data>
+  <data name="SectionBehaviour" xml:space="preserve">
+    <value>Comportamento</value>
+  </data>
+  <data name="SectionSetsExport" xml:space="preserve">
+    <value>Set ed esportazione</value>
+  </data>
+  <data name="LabelIconSize" xml:space="preserve">
+    <value>Dimensione icone</value>
+  </data>
+  <data name="LabelTextSize" xml:space="preserve">
+    <value>Dimensione testo</value>
+  </data>
 </root>

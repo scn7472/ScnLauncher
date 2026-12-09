@@ -423,4 +423,22 @@ ScnLauncher будет закрыт.</value>
 
 {1}</value>
   </data>
+  <data name="SectionAppearance" xml:space="preserve">
+    <value>Внешний вид</value>
+  </data>
+  <data name="SectionSize" xml:space="preserve">
+    <value>Размер</value>
+  </data>
+  <data name="SectionBehaviour" xml:space="preserve">
+    <value>Поведение</value>
+  </data>
+  <data name="SectionSetsExport" xml:space="preserve">
+    <value>Наборы и экспорт</value>
+  </data>
+  <data name="LabelIconSize" xml:space="preserve">
+    <value>Размер значков</value>
+  </data>
+  <data name="LabelTextSize" xml:space="preserve">
+    <value>Размер текста</value>
+  </data>
 </root>

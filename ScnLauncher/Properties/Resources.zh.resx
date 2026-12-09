@@ -423,4 +423,22 @@ ScnLauncher 将关闭。</value>
 
 {1}</value>
   </data>
+  <data name="SectionAppearance" xml:space="preserve">
+    <value>外观</value>
+  </data>
+  <data name="SectionSize" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="SectionBehaviour" xml:space="preserve">
+    <value>行为</value>
+  </data>
+  <data name="SectionSetsExport" xml:space="preserve">
+    <value>集与导出</value>
+  </data>
+  <data name="LabelIconSize" xml:space="preserve">
+    <value>图标大小</value>
+  </data>
+  <data name="LabelTextSize" xml:space="preserve">
+    <value>文本大小</value>
+  </data>
 </root>

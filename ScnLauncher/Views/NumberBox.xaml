@@ -1,0 +1,24 @@
+<UserControl x:Class="ScnLauncher.Views.NumberBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="False" HorizontalAlignment="Left" VerticalAlignment="Center">
+    <!-- 3.9 (BL-027): numeric up-down. Digits only, arrows / wheel / Up / Down, clamp to Minimum-Maximum, Enter or leaving the box commits, Esc or invalid text goes back to the last valid value. -->
+    <Grid Width="78" Height="28">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="20"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBox x:Name="Box" Grid.RowSpan="2" FontSize="12" Padding="4,0" VerticalContentAlignment="Center" HorizontalContentAlignment="Right"
+                 Background="#FF202020" Foreground="White" CaretBrush="White" BorderBrush="#55FFFFFF"
+                 MaxLength="6" InputMethod.IsInputMethodEnabled="False"
+                 PreviewTextInput="Box_PreviewTextInput" PreviewKeyDown="Box_PreviewKeyDown" LostKeyboardFocus="Box_LostKeyboardFocus"/>
+        <RepeatButton x:Name="UpButton" Grid.Column="1" Grid.Row="0" Focusable="False" Click="Up_Click"
+                      FontFamily="Segoe MDL2 Assets" FontSize="8" Content="&#xE70E;" Background="#55FFFFFF" Foreground="White" BorderThickness="0" Padding="0"/>
+        <RepeatButton x:Name="DownButton" Grid.Column="1" Grid.Row="1" Focusable="False" Click="Down_Click"
+                      FontFamily="Segoe MDL2 Assets" FontSize="8" Content="&#xE70D;" Background="#55FFFFFF" Foreground="White" BorderThickness="0" Padding="0"/>
+    </Grid>
+</UserControl>

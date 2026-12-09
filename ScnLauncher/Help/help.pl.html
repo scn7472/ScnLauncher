@@ -66,7 +66,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>Kliknij wiersz prawym przyciskiem myszy (nie ikonę), aby wejść w tryb edycji. Górny pasek pokazuje etykietę trybu edycji, wersję i nazwę używanego pliku konfiguracji (najedź na nazwę, aby zobaczyć pełną ścieżkę; długa nazwa jest skracana, aby przyciski pozostały widoczne). Użyj przycisku, aby go opuścić.</li>
 <li>W trybie edycji możesz dodać wiersz, usunąć skrót lub wiersz (okno zawsze zachowuje co najmniej jeden wiersz), przeciągnąć uchwyt wiersza, aby zmienić kolejność, zmienić rozmiar okna krawędziami lub prawym dolnym rogiem oraz zakończyć aplikację przyciskiem Zakończ.</li>
-<li>W trybie edycji <strong>przycisk folderu</strong> na górnym pasku (obok Dodaj wiersz) otwiera w Eksploratorze Windows folder używanego pliku ustawień: domyślnie <code>%AppData%\ScnLauncher</code> albo folder pliku podanego w <code>--config</code>. Folder jest tworzony, jeśli jeszcze nie istnieje.</li>
+<li>Polecenie <strong>Otwórz folder konfiguracji</strong> znajduje się w menu kontekstowym ikony w obszarze powiadomień (kliknij prawym przyciskiem; od wersji 3.8, wcześniej był to przycisk na górnym pasku trybu edycji). Otwiera w Eksploratorze Windows folder używanego pliku ustawień: domyślnie <code>%AppData%\ScnLauncher</code> albo folder pliku podanego w <code>--config</code>. Folder jest tworzony, jeśli jeszcze nie istnieje.</li>
 <li>Przeciągnij ikonę, aby przenieść ją w tym samym wierszu lub do innego. Wąska szczelina pokazuje miejsce upuszczenia. Ikony można przestawiać także poza trybem edycji.</li>
 <li>Kliknij pusty obszar okna i przeciągnij, aby przesunąć je na ekranie.</li>
 </ul>
@@ -136,10 +136,18 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>Otwarte okno ScnLauncher nie widzi zmian wprowadzonych z wiersza poleceń</strong>, a jego następny zapis je nadpisuje. Najpierw je zamknij albo użyj <code>--config</code> z plikiem, którego okno nie używa.</li>
 <li>Kody wyjścia: 0 OK, 1 błąd lub błąd uruchomienia, 2 błąd użycia, 3 nie znaleziono, 4 odmowa, 6 plik ustawień nieprawidłowy lub niezapisywalny, 7 niejednoznaczna nazwa, 130 anulowano.</li>
 </ul>
+<h2 id="settings-column">Kolumna ustawień, rozmiary, uruchamianie z systemem Windows i inne konfiguracje (3.8, 3.9)</h2>
+<ul>
+<li><strong>Ekrany wysokiej rozdzielczości (3.8):</strong> ScnLauncher obsługuje DPI dla każdego monitora. Ikony i tekst pozostają ostre i zachowują względny rozmiar, gdy okno trafia na monitor o innej skali.</li>
+<li><strong>Kolumna ustawień (3.9):</strong> w trybie edycji ustawienia tworzą kolumnę o szerokości 250 pikseli obok wierszy: po prawej, gdy ikony są wyrównane do lewej lub wyśrodkowane, po lewej, gdy są wyrównane do prawej; kolumna zmienia stronę zaraz po zmianie wyrównania. Ma cztery sekcje: <strong>Wygląd</strong>, <strong>Rozmiar</strong>, <strong>Zachowanie</strong> oraz <strong>Zestawy i eksport</strong>. Długie teksty zawijają się w kolumnie, a kolumna przewija się, gdy okno jest niższe od niej.</li>
+<li><strong>Rozmiar ikon i tekstu (3.9):</strong> dwa pola liczbowe w sekcji Rozmiar: Rozmiar ikon (od 16 do 128, co 2, domyślnie 40) i Rozmiar tekstu (od 6 do 32, domyślnie 10). Wpisz cyfry, kliknij strzałki, obróć kółko myszy nad polem albo naciśnij strzałkę w górę lub w dół. Wartość pozostaje w zakresie, zmienia od razu wszystkie ikony i jest zapisywana razem z innymi ustawieniami. Enter lub opuszczenie pola zatwierdza wpisaną liczbę; Esc albo pusty lub nienumeryczny tekst przywraca ostatnią poprawną wartość. W pliku ustawień opcje nazywają się <code>IconSize</code> i <code>TextSize</code> i można je edytować ręcznie (najpierw zamknij ScnLauncher); gdy ich brak, używane są wartości domyślne.</li>
+<li><strong>Uruchamiaj z systemem Windows (3.8):</strong> pole wyboru w sekcji Zachowanie jest zaznaczone dokładnie wtedy, gdy Twój folder Autostart (<code>shell:startup</code>) zawiera skrót uruchamiający używaną konfigurację. Zaznaczenie tworzy skrót (<code>ScnLauncher.exe --config "&lt;plik&gt;"</code>); odznaczenie usuwa tylko ten skrót i zachowuje plik konfiguracji. Nie są potrzebne uprawnienia administratora.</li>
+<li><strong>Uruchom inną konfigurację (3.8):</strong> przycisk na górnym pasku trybu edycji (także w menu obszaru powiadomień) otwiera listę z polem wyboru przy każdej konfiguracji znalezionej w folderze używanego pliku i w <code>%AppData%\ScnLauncher</code> (tylko pliki <code>.json</code> będące ustawieniami ScnLauncher; działająca konfiguracja nie jest wyświetlana). Na początku nic nie jest zaznaczone. <strong>Uruchom</strong> uruchamia każdą zaznaczoną konfigurację w osobnym oknie ScnLauncher z <code>--config</code>.</li>
+</ul>
 <h2>Zrzuty ekranu</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Tryb normalny" style="max-width:100%;height:auto"><figcaption>Tryb normalny</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Tryb edycji" style="max-width:100%;height:auto"><figcaption>Tryb edycji</figcaption></figure>
-<footer>Ostatnia aktualizacja: 2026-12-05</footer>
+<footer>Ostatnia aktualizacja: 2026-12-09</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

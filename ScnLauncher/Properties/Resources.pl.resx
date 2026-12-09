@@ -423,4 +423,22 @@ ale nie można utworzyć, zaktualizować ani usunąć skrótu uruchamianego po z
 
 {1}</value>
   </data>
+  <data name="SectionAppearance" xml:space="preserve">
+    <value>Wygląd</value>
+  </data>
+  <data name="SectionSize" xml:space="preserve">
+    <value>Rozmiar</value>
+  </data>
+  <data name="SectionBehaviour" xml:space="preserve">
+    <value>Zachowanie</value>
+  </data>
+  <data name="SectionSetsExport" xml:space="preserve">
+    <value>Zestawy i eksport</value>
+  </data>
+  <data name="LabelIconSize" xml:space="preserve">
+    <value>Rozmiar ikon</value>
+  </data>
+  <data name="LabelTextSize" xml:space="preserve">
+    <value>Rozmiar tekstu</value>
+  </data>
 </root>

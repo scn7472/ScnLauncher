@@ -4,6 +4,12 @@ ScnLauncher - version history
 ScnLauncher is a small desktop launcher for Windows: a compact, borderless window with your shortcuts arranged in rows.
 Settings are stored per user in %AppData%\ScnLauncher\settings.json and are kept when you uninstall or upgrade.
 
+3.9.0.0 - settings column, icon and text size boxes
+---------------------------------------------------
+
+- In Edit mode the settings are now a column next to the rows instead of a bar: on the right when the icons are left-aligned or centred, on the left when they are right-aligned. It has four sections: Appearance, Size, Behaviour, Sets & export.
+- New "Icon size" and "Text size" boxes in the Size section: type a number, use the arrows, the mouse wheel or the Up and Down keys. The change is immediate and saved with your other settings.
+- Help updated in all 11 languages.
 3.8.0.0 - sharper on high-DPI screens, sizes, start with Windows, other configurations
 -------------------------------------------------------------------------------------
 

@@ -66,7 +66,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>Haz clic derecho en una fila (no en un icono) para entrar en el modo de edición. La barra superior muestra la etiqueta del modo de edición, la versión y el nombre del archivo de configuración en uso (pasa el cursor por el nombre para ver la ruta completa; un nombre largo se acorta para que los botones sigan visibles). Usa el botón para salir de él.</li>
 <li>En el modo de edición puedes añadir una fila, eliminar un acceso directo o una fila (la ventana siempre conserva al menos una fila), arrastrar el asa de una fila para reordenarlas, cambiar el tamaño de la ventana por los bordes o la esquina inferior derecha, y salir de la aplicación con el botón Salir.</li>
-<li>En el modo de edición, el <strong>botón de carpeta</strong> de la barra superior (junto a Añadir fila) abre en el Explorador de Windows la carpeta del archivo de configuración en uso: <code>%AppData%\ScnLauncher</code> de forma predeterminada, o la carpeta del archivo indicado con <code>--config</code>. La carpeta se crea si todavía no existe.</li>
+<li>El comando <strong>Abrir la carpeta de configuraciones</strong> está en el menú contextual del icono del área de notificación (clic derecho; desde 3.8, antes era un botón de la barra superior del modo de edición). Abre en el Explorador de Windows la carpeta del archivo de configuración en uso: <code>%AppData%\ScnLauncher</code> de forma predeterminada, o la carpeta del archivo indicado con <code>--config</code>. La carpeta se crea si todavía no existe.</li>
 <li>Arrastra un icono para moverlo en la misma fila o a otra. Un hueco estrecho indica la posición de colocación. Puedes reorganizar iconos sin estar en el modo de edición.</li>
 <li>Haz clic en un espacio vacío de la ventana y arrastra para moverla por la pantalla.</li>
 </ul>
@@ -136,10 +136,18 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>Una ventana de ScnLauncher abierta no ve los cambios hechos por la línea de comandos</strong>, y su próximo guardado los sobrescribe. Ciérrela antes o use <code>--config</code> con un archivo que la ventana no use.</li>
 <li>Códigos de salida: 0 correcto, 1 error o fallo de inicio, 2 error de uso, 3 no encontrado, 4 rechazado, 6 archivo de configuración no válido o no escribible, 7 nombre ambiguo, 130 cancelado.</li>
 </ul>
+<h2 id="settings-column">Columna de ajustes, tamaños, inicio con Windows y otras configuraciones (3.8, 3.9)</h2>
+<ul>
+<li><strong>Pantallas de alta resolución (3.8):</strong> ScnLauncher admite DPI por monitor. Los iconos y el texto siguen nítidos y mantienen su tamaño relativo cuando la ventana pasa a un monitor con otra escala.</li>
+<li><strong>Columna de ajustes (3.9):</strong> en el modo de edición, los ajustes forman una columna de 250 píxeles junto a las filas: a la derecha si los iconos están alineados a la izquierda o centrados, a la izquierda si están alineados a la derecha; cambia de lado en cuanto cambia la alineación. Tiene cuatro secciones: <strong>Apariencia</strong>, <strong>Tamaño</strong>, <strong>Comportamiento</strong> y <strong>Conjuntos y exportación</strong>. Los textos largos se ajustan a la columna, y esta se desplaza si la ventana es más baja que ella.</li>
+<li><strong>Tamaño de los iconos y del texto (3.9):</strong> dos cuadros numéricos de la sección Tamaño: Tamaño de los iconos (16 a 128, de 2 en 2, 40 por defecto) y Tamaño del texto (6 a 32, 10 por defecto). Escriba cifras, pulse las flechas, gire la rueda del ratón sobre el cuadro o use Arriba y Abajo. El valor se mantiene en su rango, cambia todos los iconos al instante y se guarda con los demás ajustes. Intro, o salir del cuadro, acepta lo escrito; Esc, o un texto vacío o no numérico, vuelve al último valor válido. En el archivo de configuración las opciones son <code>IconSize</code> y <code>TextSize</code> y se pueden editar a mano (cierre antes ScnLauncher); si faltan, se usan los valores predeterminados.</li>
+<li><strong>Iniciar con Windows (3.8):</strong> la casilla de la sección Comportamiento está marcada exactamente cuando su propia carpeta Inicio (<code>shell:startup</code>) contiene un acceso directo que inicia la configuración en uso. Al marcarla se crea (<code>ScnLauncher.exe --config "&lt;archivo&gt;"</code>); al desmarcarla se elimina solo ese acceso directo y se conserva el archivo de configuración. No se necesitan derechos de administrador.</li>
+<li><strong>Iniciar otra configuración (3.8):</strong> el botón de la barra superior del modo de edición (también en el menú del área de notificación) abre una lista con una casilla por cada configuración encontrada en la carpeta del archivo en uso y en <code>%AppData%\ScnLauncher</code> (solo archivos <code>.json</code> que sean ajustes de ScnLauncher; la que está en marcha no aparece). Al principio no hay nada marcado. <strong>Iniciar</strong> abre cada configuración marcada en su propia ventana de ScnLauncher con <code>--config</code>.</li>
+</ul>
 <h2>Capturas de pantalla</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Modo normal" style="max-width:100%;height:auto"><figcaption>Modo normal</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Modo de edición" style="max-width:100%;height:auto"><figcaption>Modo de edición</figcaption></figure>
-<footer>Última actualización: 2026-12-05</footer>
+<footer>Última actualización: 2026-12-09</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

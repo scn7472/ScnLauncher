@@ -66,7 +66,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>在某一行上右键单击（不要点在图标上）可进入编辑模式。顶部栏会显示编辑模式标签、版本号以及当前所用配置文件的名称（将指针悬停在名称上可查看完整路径；过长的名称会被缩短，以便按钮保持可见）。使用退出编辑按钮即可离开。</li>
 <li>在编辑模式中，可以添加一行、删除快捷方式或整行（窗口至少保留一行）、拖动行上的手柄重新排序、通过边缘或右下角调整窗口大小，以及使用“退出”按钮退出应用。</li>
-<li>在编辑模式下，顶部栏中的<strong>文件夹按钮</strong>（位于“添加行”旁边）会在 Windows 资源管理器中打开当前所用设置文件所在的文件夹：默认为 <code>%AppData%\ScnLauncher</code>，或 <code>--config</code> 所指定文件所在的文件夹。如果该文件夹尚不存在，会自动创建。</li>
+<li><strong>打开配置文件夹</strong>命令位于通知区域图标的右键菜单中（自 3.8 起；以前是编辑模式顶部栏中的一个按钮）。它会在 Windows 资源管理器中打开当前所用设置文件所在的文件夹：默认为 <code>%AppData%\ScnLauncher</code>，或 <code>--config</code> 所指定文件所在的文件夹。如果该文件夹尚不存在，会自动创建。</li>
 <li>拖动图标可在同一行或另一行中移动。一条细缝会标出放置位置。不必进入编辑模式也可以重新排列图标。</li>
 <li>在窗口的空白处单击并拖动，即可在屏幕上移动窗口。</li>
 </ul>
@@ -136,10 +136,18 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>正在运行的 ScnLauncher 窗口看不到命令行所做的更改</strong>，其下一次保存会覆盖这些更改。请先关闭窗口，或对窗口未使用的文件使用 <code>--config</code>。</li>
 <li>退出代码：0 成功，1 错误或启动失败，2 用法错误，3 未找到，4 被拒绝，6 设置文件无效或不可写，7 名称不明确，130 已取消。</li>
 </ul>
+<h2 id="settings-column">设置列、大小、随 Windows 启动和其他配置（3.8、3.9）</h2>
+<ul>
+<li><strong>高分辨率屏幕（3.8）：</strong>ScnLauncher 支持每个显示器各自的 DPI。把窗口移到缩放比例不同的显示器时，图标和文字依然清晰，并保持相对屏幕的大小。</li>
+<li><strong>设置列（3.9）：</strong>在编辑模式下，设置显示为行旁边一列，宽 250 像素：图标左对齐或居中时在右侧，右对齐时在左侧；更改对齐方式后立即换边。共有四个部分：<strong>外观</strong>、<strong>大小</strong>、<strong>行为</strong>和<strong>集与导出</strong>。较长的文字会在列内换行；窗口比这一列矮时，列可以滚动。</li>
+<li><strong>图标和文本大小（3.9）：</strong>“大小”部分有两个数字框：图标大小（16 到 128，步长 2，默认 40）和文本大小（6 到 32，默认 10）。可以输入数字、点击箭头、在框上滚动鼠标滚轮，或按上、下方向键。数值会保持在范围内，立即应用于所有图标，并与其他设置一起保存。按 Enter 或离开该框会接受输入的数字；按 Esc，或文本为空或不是数字时，恢复为上一个有效值。在设置文件中，这两个选项名为 <code>IconSize</code> 和 <code>TextSize</code>，也可以手动编辑（请先关闭 ScnLauncher）；缺少时使用默认值。</li>
+<li><strong>随 Windows 启动（3.8）：</strong>“行为”部分的复选框，恰好在您自己的启动文件夹（<code>shell:startup</code>）中存在启动当前配置的快捷方式时才处于勾选状态。勾选会创建该快捷方式（<code>ScnLauncher.exe --config "&lt;文件&gt;"</code>）；取消勾选只删除该快捷方式，并保留配置文件。不需要管理员权限。</li>
+<li><strong>启动其他配置（3.8）：</strong>编辑模式顶部栏中的按钮（通知区域菜单中也有）会打开一个列表，每个在当前所用文件所在文件夹和 <code>%AppData%\ScnLauncher</code> 中找到的配置前都有一个复选框（只列出属于 ScnLauncher 设置的 <code>.json</code> 文件；正在运行的配置不会列出）。起初没有任何勾选。点击<strong>启动</strong>会把每个勾选的配置在各自独立的 ScnLauncher 窗口中以 <code>--config</code> 启动。</li>
+</ul>
 <h2>屏幕截图</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="普通模式" style="max-width:100%;height:auto"><figcaption>普通模式</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="编辑模式" style="max-width:100%;height:auto"><figcaption>编辑模式</figcaption></figure>
-<footer>最后更新：2026-12-05</footer>
+<footer>最后更新：2026-12-09</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

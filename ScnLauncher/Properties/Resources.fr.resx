@@ -423,4 +423,22 @@ mais le raccourci de démarrage n'a pas pu être créé, mis à jour ou supprim�
 
 {1}</value>
   </data>
+  <data name="SectionAppearance" xml:space="preserve">
+    <value>Apparence</value>
+  </data>
+  <data name="SectionSize" xml:space="preserve">
+    <value>Taille</value>
+  </data>
+  <data name="SectionBehaviour" xml:space="preserve">
+    <value>Comportement</value>
+  </data>
+  <data name="SectionSetsExport" xml:space="preserve">
+    <value>Jeux et export</value>
+  </data>
+  <data name="LabelIconSize" xml:space="preserve">
+    <value>Taille des icônes</value>
+  </data>
+  <data name="LabelTextSize" xml:space="preserve">
+    <value>Taille du texte</value>
+  </data>
 </root>

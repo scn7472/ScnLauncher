@@ -423,4 +423,22 @@ mas não foi possível criar, atualizar ou remover o atalho de início de sessã
 
 {1}</value>
   </data>
+  <data name="SectionAppearance" xml:space="preserve">
+    <value>Aparência</value>
+  </data>
+  <data name="SectionSize" xml:space="preserve">
+    <value>Tamanho</value>
+  </data>
+  <data name="SectionBehaviour" xml:space="preserve">
+    <value>Comportamento</value>
+  </data>
+  <data name="SectionSetsExport" xml:space="preserve">
+    <value>Conjuntos e exportação</value>
+  </data>
+  <data name="LabelIconSize" xml:space="preserve">
+    <value>Tamanho dos ícones</value>
+  </data>
+  <data name="LabelTextSize" xml:space="preserve">
+    <value>Tamanho do texto</value>
+  </data>
 </root>

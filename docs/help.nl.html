@@ -66,7 +66,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>Klik met de rechtermuisknop op een rij (niet op een pictogram) om de bewerkingsmodus te openen. De bovenbalk toont het label van de bewerkingsmodus, de versie en de naam van het gebruikte configuratiebestand (wijs naar de naam om het volledige pad te zien; een lange naam wordt ingekort zodat de knoppen zichtbaar blijven). Verlaat de modus met de bijbehorende knop.</li>
 <li>In de bewerkingsmodus kun je een rij toevoegen, een snelkoppeling of een rij verwijderen (het venster houdt altijd minstens één rij), rijen herschikken via de greep, het venster vergroten of verkleinen via de randen of de rechterbenedenhoek, en de toepassing afsluiten met de knop Afsluiten.</li>
-<li>In de bewerkingsmodus opent de <strong>mapknop</strong> in de bovenbalk (naast Rij toevoegen) in Windows Verkenner de map van het gebruikte instellingenbestand: standaard <code>%AppData%\ScnLauncher</code>, of de map van het bestand dat met <code>--config</code> is opgegeven. De map wordt gemaakt als die nog niet bestaat.</li>
+<li>De opdracht <strong>Configuratiemap openen</strong> staat in het contextmenu van het pictogram in het systeemvak (rechtsklikken; sinds 3.8, voorheen was het een knop in de bovenbalk van de bewerkingsmodus). Ze opent in Windows Verkenner de map van het gebruikte instellingenbestand: standaard <code>%AppData%\ScnLauncher</code>, of de map van het bestand dat met <code>--config</code> is opgegeven. De map wordt gemaakt als die nog niet bestaat.</li>
 <li>Sleep een pictogram om het in dezelfde rij of naar een andere rij te verplaatsen. Een smalle opening toont de neerzetpositie. Pictogrammen kun je ook buiten de bewerkingsmodus herschikken.</li>
 <li>Klik in een leeg gebied van het venster en sleep om het venster op het scherm te verplaatsen.</li>
 </ul>
@@ -136,10 +136,18 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>Een actief ScnLauncher-venster ziet wijzigingen van de opdrachtregel niet</strong>, en de volgende opslag ervan overschrijft ze. Sluit het eerst, of gebruik <code>--config</code> met een bestand dat het venster niet gebruikt.</li>
 <li>Afsluitcodes: 0 OK, 1 fout of startfout, 2 gebruiksfout, 3 niet gevonden, 4 geweigerd, 6 instellingenbestand ongeldig of niet schrijfbaar, 7 dubbelzinnige naam, 130 geannuleerd.</li>
 </ul>
+<h2 id="settings-column">Instellingenkolom, groottes, starten met Windows en andere configuraties (3.8, 3.9)</h2>
+<ul>
+<li><strong>Schermen met hoge resolutie (3.8):</strong> ScnLauncher ondersteunt DPI per monitor. Pictogrammen en tekst blijven scherp en behouden hun relatieve grootte wanneer het venster naar een monitor met een andere schaal gaat.</li>
+<li><strong>Instellingenkolom (3.9):</strong> in de bewerkingsmodus vormen de instellingen een kolom van 250 pixels naast de rijen: rechts als de pictogrammen links uitgelijnd of gecentreerd zijn, links als ze rechts uitgelijnd zijn; de kolom wisselt van kant zodra u de uitlijning wijzigt. Vier secties: <strong>Weergave</strong>, <strong>Grootte</strong>, <strong>Gedrag</strong> en <strong>Sets en export</strong>. Lange teksten lopen door op de volgende regel binnen de kolom, en de kolom scrolt als het venster lager is dan de kolom.</li>
+<li><strong>Pictogram- en tekstgrootte (3.9):</strong> twee getalvelden in de sectie Grootte: Pictogramgrootte (16 tot 128, stap 2, standaard 40) en Tekstgrootte (6 tot 32, standaard 10). Typ cijfers, klik op de pijltjes, draai het muiswiel boven het veld of druk op Omhoog en Omlaag. De waarde blijft binnen het bereik, wijzigt alle pictogrammen meteen en wordt met de andere instellingen opgeslagen. Enter, of het veld verlaten, accepteert een getypt getal; Esc, of een lege of niet-numerieke tekst, herstelt de laatste geldige waarde. In het instellingenbestand heten de opties <code>IconSize</code> en <code>TextSize</code> en ze kunnen met de hand worden bewerkt (sluit eerst ScnLauncher); ontbreken ze, dan gelden de standaardwaarden.</li>
+<li><strong>Starten met Windows (3.8):</strong> het selectievakje in de sectie Gedrag is precies aangevinkt als uw eigen map Opstarten (<code>shell:startup</code>) een snelkoppeling bevat die de gebruikte configuratie start. Aanvinken maakt haar (<code>ScnLauncher.exe --config "&lt;bestand&gt;"</code>); uitvinken verwijdert alleen die snelkoppeling en behoudt het configuratiebestand. Beheerdersrechten zijn niet nodig.</li>
+<li><strong>Nog een configuratie starten (3.8):</strong> de knop in de bovenbalk van de bewerkingsmodus (ook in het menu van het systeemvak) opent een lijst met een selectievakje per configuratie die in de map van het gebruikte bestand en in <code>%AppData%\ScnLauncher</code> is gevonden (alleen <code>.json</code>-bestanden met ScnLauncher-instellingen; de actieve staat er niet in). In het begin is niets aangevinkt. <strong>Starten</strong> start elke aangevinkte configuratie in een eigen ScnLauncher-venster met <code>--config</code>.</li>
+</ul>
 <h2>Schermafbeeldingen</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Normale modus" style="max-width:100%;height:auto"><figcaption>Normale modus</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Bewerkingsmodus" style="max-width:100%;height:auto"><figcaption>Bewerkingsmodus</figcaption></figure>
-<footer>Laatst bijgewerkt: 2026-12-05</footer>
+<footer>Laatst bijgewerkt: 2026-12-09</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

@@ -423,4 +423,22 @@ Windows へのサインイン時にこの設定を開始していたショート
 
 {1}</value>
   </data>
+  <data name="SectionAppearance" xml:space="preserve">
+    <value>外観</value>
+  </data>
+  <data name="SectionSize" xml:space="preserve">
+    <value>サイズ</value>
+  </data>
+  <data name="SectionBehaviour" xml:space="preserve">
+    <value>動作</value>
+  </data>
+  <data name="SectionSetsExport" xml:space="preserve">
+    <value>セットとエクスポート</value>
+  </data>
+  <data name="LabelIconSize" xml:space="preserve">
+    <value>アイコンのサイズ</value>
+  </data>
+  <data name="LabelTextSize" xml:space="preserve">
+    <value>テキストのサイズ</value>
+  </data>
 </root>

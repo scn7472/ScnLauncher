@@ -56,6 +56,9 @@ namespace ScnLauncher.Views
             _vm = vm;
             DataContext = vm;
             InitializeComponent();
+            ApplySettingsSide();
+            // 3.9: the column never makes the window taller than the screen; it scrolls instead.
+            SettingsRow.MaxHeight = Math.Max(200, SystemParameters.WorkArea.Height - 40);
             Left = vm.Left;
             Top = vm.Top;
             vm.RequestName = (title, initial) => InputDialog.Ask(this, title, Lang.LabelSetName, initial);
@@ -73,6 +76,9 @@ namespace ScnLauncher.Views
                 // 3.8 (BL-020): the Start with Windows box mirrors the Startup folder each time the settings are shown.
                 if (ev.PropertyName == nameof(ShellViewModel.IsEditMode) && vm.IsEditMode)
                     RefreshStartupCheck();
+                // 3.9 (BL-027): the settings column changes side live with the icon alignment.
+                if (ev.PropertyName == nameof(ShellViewModel.Alignment))
+                    ApplySettingsSide();
             };
             // The shortcut can be removed outside the program while Edit mode is open: show the real state when coming back.
             Activated += (_, __) => { if (_vm.IsEditMode) RefreshStartupCheck(); };
@@ -378,6 +384,20 @@ namespace ScnLauncher.Views
                 : startupRemoved ? string.Format(Lang.MsgExportDoneStartupRemovedFormat, file, lnk)
                 : string.Format(Lang.MsgExportDoneFormat, file, lnk);
             MessageBox.Show(this, done, Title, MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        /// <summary>
+        /// 3.9 (BL-027): puts the settings column on the right of the rows (icons left-aligned or centred) or on the left (icons right-aligned),
+        /// by swapping the grid columns. The rule is <see cref="NumberBoxRules.SideFor"/>.
+        /// </summary>
+        void ApplySettingsSide()
+        {
+            bool left = NumberBoxRules.SideFor(_vm.Alignment) == SettingsSide.Left;
+            Grid.SetColumn(GroupsHost, left ? 1 : 0);
+            Grid.SetColumn(SettingsRow, left ? 0 : 1);
+            BodyGrid.ColumnDefinitions[0].Width = left ? GridLength.Auto : new GridLength(1, GridUnitType.Star);
+            BodyGrid.ColumnDefinitions[1].Width = left ? new GridLength(1, GridUnitType.Star) : GridLength.Auto;
+            SettingsRow.Margin = left ? new Thickness(0, 0, 8, 0) : new Thickness(8, 0, 0, 0);
         }
 
         /// <summary>3.8 (BL-020): sets the Start with Windows box from the real content of the user Startup folder.</summary>

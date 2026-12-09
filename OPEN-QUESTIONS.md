@@ -12,3 +12,16 @@
 - D9 Help: English and French updated as asked; the other nine pages keep the 3.7 text, which still says the configurations-folder button is in the top bar. The nine UI resx files have the new strings (translated by the bot, to be reviewed by a native speaker).
 - D10 Tests use fake shortcut reader/writer delegates and a temp Startup folder; there is no environment variable for the Startup path, because the Core logic receives the folder as a parameter. The WPF code only passes the real folder.
 - D11 BRIDGE has no tool for building a WPF project: `dotnet build` of `ScnLauncher.csproj` was run raw (dotnet_test on the solution does not rebuild the WPF exe).
+## 2026-12-09 - ScnLauncher 3.9.0.0 decisions (ImplementBot)
+- E1 Version 3.9.0.0 (next minor); tag `v3.9.0.0`; pushed to Gitea and GitHub `scn7472/ScnLauncher`; no GitHub Release.
+- E3 Number boxes: arrows, mouse wheel and Up/Down apply immediately; typed text is accepted on Enter or when the box loses focus (not on every key, so typing "2" on the way to "24" does not shrink the icons). Esc, empty or invalid text goes back to the last valid value. The box only accepts digits, so a minus sign or a decimal point cannot be typed.
+- E4 The box shows whole numbers. A hand-edited fractional `IconSize` (for example 12.5) is shown rounded and kept as written until the user changes the box; this is the only case where the display and the file differ.
+- E5 `ShellViewModel` now owns `IconSize` and `TextSize` and always writes them, so the settings file gets both options (40 and 10 by default) after the first save from 3.9, no longer only when the user edited them. Existing files still load with the same defaults.
+- E6 Mouse wheel over a box takes the wheel (it does not scroll the column) so a stray scroll never changes a size without the pointer being on a box; scrolling elsewhere in the column works.
+- E7 The column height is limited to the work area height minus 40 DIPs and scrolls; with very few rows the column drives the window height (accepted in the spec).
+- E8 Labels wrap rather than shrink: check boxes and buttons use wrapping content templates and have no fixed width, so long German, Russian or Polish texts grow in height instead of being clipped.
+- E9 Help: no screenshot was added or retaken (no screen capture is allowed on the PC); the two screenshots in the help still show the older Edit mode. To retake them (Normal mode and Edit mode, 3.9) is a task for Stéphane or a session where he agrees to capture. The "Size" part is documented in text.
+- E10 The nine non-EN/FR help pages got the pending 3.8 text and the 3.9 text in one section, with the same structure in each language. The translations are bot-written and need a native-speaker review (as for the UI strings).
+- E11 The column is 250 DIPs wide at any DPI (it scales with the system scaling, like the rest of the window), so at 150 % it is 375 px wide.
+- E12 `dotnet build` of `ScnLauncher.csproj` was run raw again (no BRIDGE tool for a WPF build).
+- E2 Section headers are shown in capitals like the mockup, with a small converter (`UpperText`, current culture); the resource strings stay in normal case, so Japanese and Chinese are unchanged and the help uses the normal-case names.

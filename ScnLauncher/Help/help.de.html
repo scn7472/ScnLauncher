@@ -66,7 +66,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>Klicken Sie mit der rechten Maustaste auf eine Zeile (nicht auf ein Symbol), um den Bearbeitungsmodus zu öffnen. Die obere Leiste zeigt die Bezeichnung des Bearbeitungsmodus, die Version und den Namen der verwendeten Konfigurationsdatei (zeigen Sie auf den Namen, um den vollständigen Pfad zu sehen; ein langer Name wird gekürzt, damit die Schaltflächen sichtbar bleiben). Verlassen Sie ihn mit der entsprechenden Schaltfläche.</li>
 <li>Im Bearbeitungsmodus können Sie eine Zeile hinzufügen, eine Verknüpfung oder eine Zeile löschen (das Fenster behält immer mindestens eine Zeile), Zeilen über den Anfasser neu anordnen, das Fenster an den Rändern oder an der unteren rechten Ecke skalieren und die Anwendung mit der Schaltfläche Beenden verlassen.</li>
-<li>Im Bearbeitungsmodus öffnet die <strong>Ordner-Schaltfläche</strong> in der oberen Leiste (neben „Zeile hinzufügen“) im Windows-Explorer den Ordner der verwendeten Einstellungsdatei: standardmäßig <code>%AppData%\ScnLauncher</code>, oder der Ordner der mit <code>--config</code> angegebenen Datei. Der Ordner wird angelegt, falls er noch nicht existiert.</li>
+<li>Der Befehl <strong>Konfigurationsordner öffnen</strong> befindet sich im Kontextmenü des Symbols im Infobereich (rechtsklicken; seit 3.8, vorher war es eine Schaltfläche in der oberen Leiste des Bearbeitungsmodus). Er öffnet im Windows-Explorer den Ordner der verwendeten Einstellungsdatei: standardmäßig <code>%AppData%\ScnLauncher</code>, oder der Ordner der mit <code>--config</code> angegebenen Datei. Der Ordner wird angelegt, falls er noch nicht existiert.</li>
 <li>Ziehen Sie ein Symbol, um es in derselben Zeile oder in eine andere Zeile zu verschieben. Eine schmale Lücke zeigt die Ablegeposition. Symbole lassen sich auch außerhalb des Bearbeitungsmodus umordnen.</li>
 <li>Klicken Sie in einen leeren Bereich des Fensters und ziehen Sie, um das Fenster auf dem Bildschirm zu verschieben.</li>
 </ul>
@@ -136,10 +136,18 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>Ein laufendes ScnLauncher-Fenster sieht Änderungen der Befehlszeile nicht</strong>, und sein nächstes Speichern überschreibt sie. Schließen Sie es vorher oder verwenden Sie <code>--config</code> mit einer Datei, die das Fenster nicht verwendet.</li>
 <li>Exitcodes: 0 OK, 1 Fehler oder Startfehler, 2 Aufruffehler, 3 nicht gefunden, 4 abgelehnt, 6 Einstellungsdatei ungültig oder nicht schreibbar, 7 mehrdeutiger Name, 130 abgebrochen.</li>
 </ul>
+<h2 id="settings-column">Einstellungsspalte, Größen, Start mit Windows und weitere Konfigurationen (3.8, 3.9)</h2>
+<ul>
+<li><strong>Hochauflösende Bildschirme (3.8):</strong> ScnLauncher unterstützt DPI pro Monitor. Symbole und Text bleiben scharf und behalten ihre relative Größe, wenn das Fenster auf einen Monitor mit anderer Skalierung verschoben wird.</li>
+<li><strong>Einstellungsspalte (3.9):</strong> Im Bearbeitungsmodus bilden die Einstellungen eine 250 Pixel breite Spalte neben den Zeilen: rechts bei linksbündigen oder zentrierten Symbolen, links bei rechtsbündigen; sie wechselt die Seite, sobald Sie die Ausrichtung ändern. Vier Abschnitte: <strong>Darstellung</strong>, <strong>Größe</strong>, <strong>Verhalten</strong> und <strong>Sätze &amp; Export</strong>. Lange Texte werden umbrochen; ist das Fenster niedriger als die Spalte, lässt sie sich scrollen.</li>
+<li><strong>Symbolgröße und Textgröße (3.9):</strong> zwei Zahlenfelder im Abschnitt Größe: Symbolgröße (16 bis 128, Schritt 2, Standard 40) und Textgröße (6 bis 32, Standard 10). Ziffern eingeben, Pfeile anklicken, das Mausrad über dem Feld drehen oder Auf/Ab drücken. Der Wert bleibt im Bereich, wirkt sofort auf alle Symbole und wird mit den anderen Einstellungen gespeichert. Eingabetaste oder Verlassen des Felds übernimmt die Eingabe; Esc oder ein leerer oder ungültiger Text stellt den letzten gültigen Wert wieder her. In der Einstellungsdatei heißen die Optionen <code>IconSize</code> und <code>TextSize</code> und können von Hand geändert werden (ScnLauncher vorher schließen); fehlen sie, gelten die Standardwerte.</li>
+<li><strong>Mit Windows starten (3.8):</strong> Das Kontrollkästchen im Abschnitt Verhalten ist genau dann aktiviert, wenn Ihr eigener Autostart-Ordner (<code>shell:startup</code>) eine Verknüpfung enthält, die die verwendete Konfiguration startet. Aktivieren erstellt sie (<code>ScnLauncher.exe --config "&lt;Datei&gt;"</code>); Deaktivieren entfernt nur diese Verknüpfung und behält die Konfigurationsdatei. Administratorrechte sind nicht nötig.</li>
+<li><strong>Weitere Konfiguration starten (3.8):</strong> Die Schaltfläche in der oberen Leiste des Bearbeitungsmodus (auch im Menü des Infobereichs) öffnet eine Liste mit einem Kontrollkästchen pro Konfiguration, die im Ordner der verwendeten Datei und in <code>%AppData%\ScnLauncher</code> gefunden wird (nur <code>.json</code>-Dateien mit ScnLauncher-Einstellungen; die laufende steht nicht darin). Zunächst ist nichts aktiviert. <strong>Starten</strong> startet jede aktivierte Konfiguration in einem eigenen ScnLauncher-Fenster mit <code>--config</code>.</li>
+</ul>
 <h2>Screenshots</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Normalmodus" style="max-width:100%;height:auto"><figcaption>Normalmodus</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Bearbeitungsmodus" style="max-width:100%;height:auto"><figcaption>Bearbeitungsmodus</figcaption></figure>
-<footer>Zuletzt aktualisiert: 2026-12-05</footer>
+<footer>Zuletzt aktualisiert: 2026-12-09</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

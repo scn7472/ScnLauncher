@@ -5,6 +5,7 @@
     <Application.Resources>
         <BooleanToVisibilityConverter x:Key="BoolVis"/>
         <views:InverseBoolVis xmlns:views="clr-namespace:ScnLauncher.Views" x:Key="InverseBoolVis"/>
+        <views:UpperText xmlns:views="clr-namespace:ScnLauncher.Views" x:Key="UpperText"/>
         <Style x:Key="Glyph" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
             <Setter Property="FontSize" Value="14"/>

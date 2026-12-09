@@ -423,4 +423,22 @@ aber die Anmelde-Verknüpfung konnte nicht erstellt, aktualisiert oder entfernt 
 
 {1}</value>
   </data>
+  <data name="SectionAppearance" xml:space="preserve">
+    <value>Darstellung</value>
+  </data>
+  <data name="SectionSize" xml:space="preserve">
+    <value>Größe</value>
+  </data>
+  <data name="SectionBehaviour" xml:space="preserve">
+    <value>Verhalten</value>
+  </data>
+  <data name="SectionSetsExport" xml:space="preserve">
+    <value>Sätze &amp; Export</value>
+  </data>
+  <data name="LabelIconSize" xml:space="preserve">
+    <value>Symbolgröße</value>
+  </data>
+  <data name="LabelTextSize" xml:space="preserve">
+    <value>Textgröße</value>
+  </data>
 </root>

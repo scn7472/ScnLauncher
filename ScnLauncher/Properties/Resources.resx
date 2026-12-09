@@ -423,4 +423,22 @@ but the sign-in shortcut could not be created, updated or removed:
 
 {1}</value>
   </data>
+  <data name="SectionAppearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="SectionSize" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="SectionBehaviour" xml:space="preserve">
+    <value>Behaviour</value>
+  </data>
+  <data name="SectionSetsExport" xml:space="preserve">
+    <value>Sets &amp; export</value>
+  </data>
+  <data name="LabelIconSize" xml:space="preserve">
+    <value>Icon size</value>
+  </data>
+  <data name="LabelTextSize" xml:space="preserve">
+    <value>Text size</value>
+  </data>
 </root>

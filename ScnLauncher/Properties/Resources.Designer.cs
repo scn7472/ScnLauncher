@@ -740,5 +740,53 @@ namespace ScnLauncher.Properties {
                 return ResourceManager.GetString("MsgStartupToggleFailedFormat", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Appearance
+        /// </summary>
+        public static string SectionAppearance {
+            get {
+                return ResourceManager.GetString("SectionAppearance", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Size
+        /// </summary>
+        public static string SectionSize {
+            get {
+                return ResourceManager.GetString("SectionSize", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Behaviour
+        /// </summary>
+        public static string SectionBehaviour {
+            get {
+                return ResourceManager.GetString("SectionBehaviour", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Sets &amp; export
+        /// </summary>
+        public static string SectionSetsExport {
+            get {
+                return ResourceManager.GetString("SectionSetsExport", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Icon size
+        /// </summary>
+        public static string LabelIconSize {
+            get {
+                return ResourceManager.GetString("LabelIconSize", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Text size
+        /// </summary>
+        public static string LabelTextSize {
+            get {
+                return ResourceManager.GetString("LabelTextSize", resourceCulture);
+            }
+        }
     }
 }

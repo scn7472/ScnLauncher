@@ -423,4 +423,22 @@ maar de snelkoppeling voor het aanmelden kon niet worden gemaakt, bijgewerkt of 
 
 {1}</value>
   </data>
+  <data name="SectionAppearance" xml:space="preserve">
+    <value>Weergave</value>
+  </data>
+  <data name="SectionSize" xml:space="preserve">
+    <value>Grootte</value>
+  </data>
+  <data name="SectionBehaviour" xml:space="preserve">
+    <value>Gedrag</value>
+  </data>
+  <data name="SectionSetsExport" xml:space="preserve">
+    <value>Sets en export</value>
+  </data>
+  <data name="LabelIconSize" xml:space="preserve">
+    <value>Pictogramgrootte</value>
+  </data>
+  <data name="LabelTextSize" xml:space="preserve">
+    <value>Tekstgrootte</value>
+  </data>
 </root>

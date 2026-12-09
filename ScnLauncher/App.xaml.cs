@@ -104,8 +104,6 @@ namespace ScnLauncher
             var s = new AppSettings
             {
                 WindowIcon = _settings.WindowIcon,
-                IconSize = _settings.IconSize,
-                TextSize = _settings.TextSize,
                 ScreenWidth = _settings.ScreenWidth,
                 ScreenHeight = _settings.ScreenHeight,
                 LeftRatio = _settings.LeftRatio,
