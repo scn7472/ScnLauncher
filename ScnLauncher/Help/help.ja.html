@@ -99,7 +99,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>編集モードでは、各行の名前の横に <strong>表示</strong> チェック ボックスがあります。チェックのない行は淡色表示になります。チェック ボックスは下書きです。<strong>セットを更新</strong>（<strong>すべて</strong> では使用不可）または <strong>新しいセットとして保存</strong> をクリックしたときだけセットが変わります。</li>
 <li>チェック ボックスの変更を保存しないまま編集モードを終了したり別のセットに切り替えたりすると、ScnLauncher は確認します。<strong>破棄</strong> は変更を捨て、<strong>キャンセル</strong> は変更を残します。</li>
-<li>設定行には、ウィンドウ背景の色見本（通常モードのみ）と、<strong>行</strong> の下に各行の背景の不透明度スライダーと色見本（両モード）があります。アイコンとラベルは不透明のままです。</li>
+<li>設定行には、ウィンドウ背景の色見本と、<strong>行</strong> の下に各行の背景の不透明度スライダーと色見本（両モード）があります。アイコンとラベルは不透明のままです。</li>
 <li><strong>終了時に再表示するか確認</strong>（<strong>デスクトップ アイコンを表示</strong> の横）: オンの場合、デスクトップ アイコンが非表示なら終了時に確認します。オフの場合は確認せずに終了し、アイコンはそのままです。</li>
 </ul>
 <h2>終了時の確認と行の並べ替え (3.2.1)</h2>
@@ -135,6 +135,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li>安全対策: アプリを含む行の <code>remove-row</code> には <code>--confirm</code> が必要です。アイコンが 1 つもないファイルは書き込みません。最初の変更の前にファイルのコピーを <code>&lt;ファイル&gt;.bak</code> として残します。ファイルは 1 回の操作で置き換えます。読み込めないファイルは上書きしません。</li>
 <li><strong>実行中の ScnLauncher ウィンドウはコマンド ラインでの変更を認識せず</strong>、次の保存で上書きします。先にウィンドウを閉じるか、ウィンドウが使っていないファイルに <code>--config</code> を使ってください。</li>
 <li>終了コード: 0 正常、1 エラーまたは起動失敗、2 使用法エラー、3 見つからない、4 拒否、6 設定ファイルが無効または書き込み不可、7 名前があいまい、130 キャンセル。</li>
+<li>3.10 の新機能: <code>add-app</code> で <code>--row</code> が不要になりました（省略すると最初の行に、ファイルに行がなければ名前のない新しい行に追加されます）。<code>--if-missing</code> は、同じパスの項目がどれかの行に既にあれば何もしません（終了コード 0、「already present」。<code>--json</code> では結果に <code>"added": false</code> が入ります）。<code>--icon</code> はありません。アイコンは対象ファイルから取得されます。<code>ScnLauncher.Cli.exe --agent-help [コマンド]</code> は、スクリプトや AI エージェント向けの英語の簡潔な要約を表示します。</li>
 </ul>
 <h2 id="settings-column">設定列、サイズ、Windows と同時に起動、ほかの構成 (3.8、3.9)</h2>
 <ul>
@@ -144,10 +145,17 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>Windows と同時に起動 (3.8):</strong> 動作セクションのチェック ボックスは、ご自分のスタートアップ フォルダー (<code>shell:startup</code>) に、使用中の構成を起動するショートカットがあるときだけオンになります。オンにするとショートカット (<code>ScnLauncher.exe --config "&lt;ファイル&gt;"</code>) を作成し、オフにするとそのショートカットだけを削除して構成ファイルは残します。管理者権限は不要です。</li>
 <li><strong>別の構成を起動 (3.8):</strong> 編集モードの上部バーのボタン (通知領域のメニューにもあります) を押すと、使用中のファイルのフォルダーと <code>%AppData%\ScnLauncher</code> で見つかった構成が、チェック ボックス付きの一覧で表示されます (ScnLauncher の設定である <code>.json</code> ファイルのみ。実行中の構成は表示されません)。最初は何もオンになっていません。<strong>起動</strong>を押すと、オンにした構成がそれぞれ独自の ScnLauncher ウィンドウで <code>--config</code> 付きで起動します。</li>
 </ul>
+<h2>編集モード (3.10)</h2>
+<ul>
+<li>ウィンドウ背景の色と透明度が、編集モードでもその場で反映されるようになりました。背景のスライダーを動かすか別の色を選ぶと、行と同じようにすぐウィンドウが変わります。編集モードの白い枠はそのままです。</li>
+<li>設定列は不透明になり（透けなくなり）、どの背景の上でも読みやすくなりました。</li>
+<li>列の下にある 3 つのボタン（<strong>セットを更新</strong>、<strong>新しいセットとして保存</strong>、<strong>設定をエクスポート</strong>）は 1 行に並び、同じ幅になります。</li>
+<li>編集モードのバーには <strong>ScnLauncher v&lt;バージョン&gt; - 編集モード</strong> に続けて設定ファイル名が表示されます。</li>
+</ul>
 <h2>スクリーンショット</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="通常モード" style="max-width:100%;height:auto"><figcaption>通常モード</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="編集モード" style="max-width:100%;height:auto"><figcaption>編集モード</figcaption></figure>
-<footer>最終更新: 2026-12-09</footer>
+<footer>最終更新: 2026-12-11</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

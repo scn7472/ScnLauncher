@@ -99,7 +99,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>W trybie edycji obok nazwy każdego wiersza jest pole wyboru <strong>Widoczny</strong>. Niezaznaczone wiersze są przyciemnione. Pola wyboru to szkic: zestaw zmienia się dopiero po kliknięciu <strong>Aktualizuj zestaw</strong> (niedostępne dla <strong>Wszystkie</strong>) lub <strong>Zapisz jako nowy zestaw</strong>.</li>
 <li>Jeśli opuścisz tryb edycji lub przełączysz zestaw, mając niezapisane zmiany pól wyboru, ScnLauncher najpierw pyta: <strong>Odrzuć</strong> porzuca zmiany, <strong>Anuluj</strong> je zachowuje.</li>
-<li>Wiersz ustawień ma próbkę koloru tła okna (tylko w trybie normalnym), a w sekcji <strong>Wiersze</strong> suwak krycia i próbkę koloru tła każdego wiersza (w obu trybach). Ikony i etykiety pozostają nieprzezroczyste.</li>
+<li>Wiersz ustawień ma próbkę koloru tła okna, a w sekcji <strong>Wiersze</strong> suwak krycia i próbkę koloru tła każdego wiersza (w obu trybach). Ikony i etykiety pozostają nieprzezroczyste.</li>
 <li><strong>Pytaj przy wyjściu o ponowne pokazanie</strong> (obok <strong>Pokaż ikony pulpitu</strong>): gdy zaznaczone, ScnLauncher przy wyjściu pyta, jeśli ikony pulpitu są ukryte; gdy odznaczone, kończy pracę bez pytania i zostawia ikony bez zmian.</li>
 </ul>
 <h2>Pytanie przy wyjściu i zmiana kolejności wierszy (3.2.1)</h2>
@@ -135,6 +135,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li>Bezpieczeństwo: <code>remove-row</code> dla wiersza z aplikacjami wymaga <code>--confirm</code>; plik bez ikon nigdy nie jest zapisywany; przed pierwszą zmianą zachowywana jest kopia <code>&lt;plik&gt;.bak</code>; plik jest zastępowany w jednym kroku; plik, którego nie da się odczytać, nigdy nie jest nadpisywany.</li>
 <li><strong>Otwarte okno ScnLauncher nie widzi zmian wprowadzonych z wiersza poleceń</strong>, a jego następny zapis je nadpisuje. Najpierw je zamknij albo użyj <code>--config</code> z plikiem, którego okno nie używa.</li>
 <li>Kody wyjścia: 0 OK, 1 błąd lub błąd uruchomienia, 2 błąd użycia, 3 nie znaleziono, 4 odmowa, 6 plik ustawień nieprawidłowy lub niezapisywalny, 7 niejednoznaczna nazwa, 130 anulowano.</li>
+<li>Nowość w 3.10: <code>add-app</code> nie wymaga już <code>--row</code> (bez niej aplikacja trafia do pierwszego wiersza albo do nowego wiersza bez nazwy, jeśli plik nie ma żadnego). <code>--if-missing</code> nic nie robi, gdy wpis o tej samej ścieżce istnieje już w dowolnym wierszu (kod wyjścia 0, „already present”; z <code>--json</code> wynik zawiera <code>"added": false</code>). Nie ma opcji <code>--icon</code>: ikona pochodzi z pliku docelowego. <code>ScnLauncher.Cli.exe --agent-help [polecenie]</code> wypisuje zwięzłe angielskie podsumowanie dla skryptów i agentów AI.</li>
 </ul>
 <h2 id="settings-column">Kolumna ustawień, rozmiary, uruchamianie z systemem Windows i inne konfiguracje (3.8, 3.9)</h2>
 <ul>
@@ -144,10 +145,17 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>Uruchamiaj z systemem Windows (3.8):</strong> pole wyboru w sekcji Zachowanie jest zaznaczone dokładnie wtedy, gdy Twój folder Autostart (<code>shell:startup</code>) zawiera skrót uruchamiający używaną konfigurację. Zaznaczenie tworzy skrót (<code>ScnLauncher.exe --config "&lt;plik&gt;"</code>); odznaczenie usuwa tylko ten skrót i zachowuje plik konfiguracji. Nie są potrzebne uprawnienia administratora.</li>
 <li><strong>Uruchom inną konfigurację (3.8):</strong> przycisk na górnym pasku trybu edycji (także w menu obszaru powiadomień) otwiera listę z polem wyboru przy każdej konfiguracji znalezionej w folderze używanego pliku i w <code>%AppData%\ScnLauncher</code> (tylko pliki <code>.json</code> będące ustawieniami ScnLauncher; działająca konfiguracja nie jest wyświetlana). Na początku nic nie jest zaznaczone. <strong>Uruchom</strong> uruchamia każdą zaznaczoną konfigurację w osobnym oknie ScnLauncher z <code>--config</code>.</li>
 </ul>
+<h2>Tryb edycji (3.10)</h2>
+<ul>
+<li>Kolor i przezroczystość tła okna działają teraz od razu także w trybie edycji: przesuń suwak tła lub wybierz inny kolor, a okno zmieni się natychmiast, tak jak wiersze. Biała ramka trybu edycji pozostaje.</li>
+<li>Kolumna ustawień jest nieprzezroczysta (nie jest już półprzezroczysta), więc jest czytelna na każdym tle.</li>
+<li>Trzy przyciski na dole kolumny (<strong>Aktualizuj zestaw</strong>, <strong>Zapisz jako nowy zestaw</strong>, <strong>Eksportuj konfigurację</strong>) mieszczą się w jednym rzędzie i mają taką samą szerokość.</li>
+<li>Pasek trybu edycji pokazuje <strong>ScnLauncher v&lt;wersja&gt; - tryb edycji</strong>, a po nim nazwę pliku konfiguracji.</li>
+</ul>
 <h2>Zrzuty ekranu</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Tryb normalny" style="max-width:100%;height:auto"><figcaption>Tryb normalny</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Tryb edycji" style="max-width:100%;height:auto"><figcaption>Tryb edycji</figcaption></figure>
-<footer>Ostatnia aktualizacja: 2026-12-09</footer>
+<footer>Ostatnia aktualizacja: 2026-12-11</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

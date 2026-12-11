@@ -441,4 +441,7 @@ ale nie można utworzyć, zaktualizować ani usunąć skrótu uruchamianego po z
   <data name="LabelTextSize" xml:space="preserve">
     <value>Rozmiar tekstu</value>
   </data>
+  <data name="LabelEditorModeLower" xml:space="preserve">
+    <value>tryb edycji</value>
+  </data>
 </root>

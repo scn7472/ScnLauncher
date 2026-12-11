@@ -99,7 +99,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>In Edit mode a <strong>Visible</strong> check box sits beside each row name. Unchecked rows are dimmed. The check boxes are a draft: the set changes only when you click <strong>Update profile</strong> (not available for <strong>All</strong>) or <strong>Save as new profile</strong>.</li>
 <li>If you leave Edit mode or switch to another set with unsaved check-box changes, ScnLauncher asks first: <strong>Discard</strong> drops the changes, <strong>Cancel</strong> keeps them.</li>
-<li>The settings row has a colour swatch for the window background (normal mode only) and, under <strong>Rows</strong>, an opacity slider and a colour swatch for the background of each row (both modes). Icons and labels stay opaque.</li>
+<li>The settings row has a colour swatch for the window background and, under <strong>Rows</strong>, an opacity slider and a colour swatch for the background of each row (both modes). Icons and labels stay opaque.</li>
 <li><strong>Ask to show desktop icons again when closing</strong> (formerly “Ask on exit”): when checked, ScnLauncher asks on exit if desktop icons are hidden; when unchecked, it quits without asking and leaves the icons as they are.</li>
 </ul>
 <h2>Exit question and row reordering (3.2.1)</h2>
@@ -135,6 +135,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li>Safety: <code>remove-row</code> of a row that contains apps needs <code>--confirm</code>; a file with no icons left is never written; before its first change a copy of the file is kept as <code>&lt;file&gt;.bak</code>; the file is replaced in one step; an unreadable file is never overwritten.</li>
 <li><strong>A running ScnLauncher window does not see changes made by the command line</strong>, and its next save overwrites them. Close it first, or use <code>--config</code> on a file the window does not use.</li>
 <li>Exit codes: 0 OK, 1 error or start failure, 2 usage error, 3 not found, 4 refused, 6 settings file invalid or not writable, 7 ambiguous name, 130 cancelled.</li>
+<li>New in 3.10: <code>add-app</code> no longer needs <code>--row</code> (without it the app goes to the first row, or to a new unnamed row when the file has none). <code>--if-missing</code> does nothing when an entry with the same path already exists in any row (exit code 0, “already present”; with <code>--json</code> the result has <code>"added": false</code>). There is no <code>--icon</code>: the icon comes from the target file. <code>ScnLauncher.Cli.exe --agent-help [command]</code> prints a compact English summary for scripts and AI agents.</li>
 </ul>
 <h2>Sizes, start with Windows and other configurations (3.8)</h2>
 <ul>
@@ -148,10 +149,17 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li>In Edit mode the settings are a column, 250 pixels wide, next to the rows. Since 3.9.1 it is always on the left of the rows, whatever the icon alignment. When you enter Edit mode, the window moves left by the width of the column (and the gap beside it) so that the rows stay where they are on the screen, unless the window is too close to the left edge of the monitor: then it stops at that edge. When you leave Edit mode, the window moves back to the right by the same distance. The position saved in the settings file is always the Normal-mode position, even if ScnLauncher is closed while in Edit mode. It has four sections: <strong>Appearance</strong> (background and rows sliders with their colours, alignment, flash on focus), <strong>Size</strong>, <strong>Behaviour</strong> (show desktop icons, ask again when closing, launch with a single click, start with Windows) and <strong>Sets &amp; export</strong> (visible-rows set with rename and delete, Update profile, Save as new profile, Export config). Long texts wrap inside the column, and the column scrolls when the window is shorter than it.</li>
 <li><strong>Icon size</strong> (16 to 128, step 2) and <strong>Text size</strong> (6 to 32, step 1) are number boxes: type digits, click the arrows, turn the mouse wheel over the box or press Up and Down. The value stays inside its range, changes every icon at once (no restart) and is saved with the other settings. Enter, or leaving the box, accepts a typed number; Esc, or a text that is empty or not a number, goes back to the last valid value.</li>
 </ul>
+<h2>Edit mode (3.10)</h2>
+<ul>
+<li>The window background colour and transparency now apply live in Edit mode too: move the background slider or pick another colour and the window changes at once, like the rows. The white frame of Edit mode stays.</li>
+<li>The settings column is opaque (it is no longer see-through), so it stays readable over any background.</li>
+<li>The three buttons at the bottom of the column (<strong>Update profile</strong>, <strong>Save as new profile</strong>, <strong>Export config</strong>) share one row and have the same width.</li>
+<li>The Edit-mode bar reads <strong>ScnLauncher v&lt;version&gt; - editor mode</strong>, followed by the name of the configuration file.</li>
+</ul>
 <h2>Screenshots</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Normal mode" style="max-width:100%;height:auto"><figcaption>Normal mode</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Edit mode" style="max-width:100%;height:auto"><figcaption>Edit mode</figcaption></figure>
-<footer>Last updated: 2026-12-09</footer>
+<footer>Last updated: 2026-12-11</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

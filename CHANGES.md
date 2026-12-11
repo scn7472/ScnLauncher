@@ -2,8 +2,22 @@
 
 Developer changelog (newest first). The user-facing summary shown by the installer is `Setup/history.txt`. ScnLauncher started as a refactored copy of an older personal project, CactusLauncher.
 
-## 3.9.1.0 — settings column always on the left, window shift in Edit mode
+## 3.10.0.0 — live Edit-mode background, opaque column, CLI add-app and --agent-help
 
+Release asked by Stéphane (2026-12-11), on top of 3.9.1.0. Backlog items BL-045, BL-036, BL-035, BL-031.
+
+- **Live background in Edit mode (BL-045):** the Edit branch of `ShellWindow.ApplyChrome()` now uses `ColorText.ToBrush(BackgroundColor, BackgroundOpacity)`, the same call as Normal mode, instead of the fixed `#55202020`. The white 2 px frame and the `GroupsHost` margin are unchanged; the existing `PropertyChanged` hook is the only path.
+- **Opaque settings column:** the column background is `#FF2A2A2A` (was `#CC2A2A2A`). Width stays 250 px; no Reset or Cancel button.
+- **Bottom buttons:** Update profile, Save as new profile and Export config sit in a `UniformGrid Rows=1 Columns=3` (equal widths, 6 px gap, filling the 226 px content width). New style `ColBtnFill` (based on `ColBtn`, the label wraps inside the button, no `MaxWidth`, 10 px text, 2 px side padding, buttons stretch to the same height; measured headless in 5 languages: the longest word, Italian "configurazione" and Russian "конфигурации", fits at 10 px but not at 11 px).
+- **Title bar (BL-031):** one text block, `ScnLauncher v<version> - <mode>`, then the existing ` - <file>` suffix. New resource `LabelEditorModeLower` (lower case: editor mode, mode éditeur, Bearbeitungsmodus, modo de edición, modalità modifica, modo de edição, bewerkingsmodus, tryb edycji, режим редактирования, 編集モード, 编辑模式) in the 11 resx and `Resources.Designer.cs`; the pure text is `EditModeConfigTitle.Prefix`. `LabelEditVersionFormat` and `LabelEditMode` stay in the resources (not used by the bar any more).
+- **CLI `add-app` (BL-036):** `--row` is optional (first row; a file with no row gets one new unnamed row; with `--row` nothing changes). New `--if-missing`: when an entry with the same path exists in any row, nothing is written, the text is `add-app: already present '<name>' in row #n <row>, nothing written`, exit code 0, and with `--json` `"added": false, "alreadyPresent": true` plus the `row` and `app` objects. Path comparison (`SettingsEditor.SamePath`): spaces and quotes trimmed; both rooted = `Path.GetFullPath`; ordinal, ignore case. `--json` always has `"added"`. There is no `--icon`: the icon comes from the target file.
+- **Installer include (BL-036):** `Setup/ProjectTemplates-pending/setup/includes/AddToScnLauncher.iss` (UTF-8 BOM, CRLF) for the ProjectTemplates installer layer: unchecked task `addtoscnlauncher`, shown only when ScnLauncher.Cli.exe is found (uninstall key HKCU then HKLM, then `{localappdata}\Programs\ScnLauncher`), runs `add-app --path ... --name ... --if-missing --quiet` after the install, never blocks the install (log only), logs when ScnLauncher is running, 10 translations of the task text. Not used by ScnLauncher's own setup. The ProjectTemplates repo is not on the PC: the file waits there to be copied to `setup/includes/`.
+- **`--agent-help` (BL-035):** `ScnLauncher.Cli.exe --agent-help [command]` prints a compact English summary (NAME, PURPOSE, USAGE, COMMANDS, OPTIONS, EXIT CODES, FORMATS, COMMON MISTAKES; ASCII, LF, no colour) and exits 0 before `--config` is extracted or any file is read. `CliDef`, `LauncherCliDef` and `AgentHelpRenderer` are in Core (`Cli/`); a drift test compares them with `CliApp.BuildRoot()`.
+- Help (11 languages, `docs/` copy): "(normal mode only)" removed for the window-background swatch, new section Edit mode (3.10), command-line item for `--agent-help`, `--if-missing` and optional `--row`, footer 2026-12-11. The help screenshots were not retaken (no screen capture): `help-edit-mode.png` still shows the old title bar and the see-through column.
+- Version 3.10.0.0.
+- Tests: `Release310Tests` (layout, title bar, resources, installer include), `AddAppTests` (`--if-missing`, optional `--row`), `AgentHelpTests` (format, drift, no GUI, culture independence).
+
+## 3.9.1.0 — settings column always on the left, window shift in Edit mode
 Patch asked by Stéphane (2026-12-09), on top of 3.9.0.0.
 
 - **Column always on the left:** the Edit-mode settings column no longer changes side with the icon alignment. The side-flip code (`ShellWindow.ApplySettingsSide`, `NumberBoxRules.SideFor`, `SettingsSide`) and its tests are removed; in `ShellWindow.xaml` the column is grid column 0 and the rows column 1.

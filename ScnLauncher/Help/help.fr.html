@@ -99,7 +99,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>En mode Édition, une case <strong>Visible</strong> se trouve à côté du nom de chaque ligne. Les lignes décochées sont estompées. Les cases sont un brouillon : l’ensemble n’est modifié que par <strong>Mettre à jour le profil</strong> (indisponible pour <strong>Toutes</strong>) ou <strong>Enregistrer comme nouveau profil</strong>.</li>
 <li>Si vous quittez le mode Édition ou changez d’ensemble avec des cases modifiées non enregistrées, ScnLauncher demande d’abord : <strong>Abandonner</strong> annule les modifications, <strong>Annuler</strong> les conserve.</li>
-<li>La ligne de réglages propose une pastille de couleur pour le fond de la fenêtre (mode normal uniquement) et, sous <strong>Lignes</strong>, un curseur d’opacité et une pastille de couleur pour le fond de chaque ligne (dans les deux modes). Les icônes et les libellés restent opaques.</li>
+<li>La ligne de réglages propose une pastille de couleur pour le fond de la fenêtre et, sous <strong>Lignes</strong>, un curseur d’opacité et une pastille de couleur pour le fond de chaque ligne (dans les deux modes). Les icônes et les libellés restent opaques.</li>
 <li><strong>Demander à réafficher les icônes du bureau à la fermeture</strong> (anciennement « Demander à la sortie ») : coché, ScnLauncher pose la question à la sortie si les icônes du bureau sont masquées ; décoché, il quitte sans rien demander et laisse les icônes telles quelles.</li>
 </ul>
 <h2>Question à la sortie et réorganisation des lignes (3.2.1)</h2>
@@ -135,6 +135,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li>Sécurité : <code>remove-row</code> sur une ligne qui contient des applications demande <code>--confirm</code> ; un fichier sans aucune icône n’est jamais écrit ; avant la première modification, une copie du fichier est gardée sous <code>&lt;fichier&gt;.bak</code> ; le fichier est remplacé en une seule fois ; un fichier illisible n’est jamais écrasé.</li>
 <li><strong>Une fenêtre ScnLauncher ouverte ne voit pas les modifications faites en ligne de commande</strong>, et son prochain enregistrement les écrase. Fermez-la d’abord, ou utilisez <code>--config</code> sur un fichier que la fenêtre n’utilise pas.</li>
 <li>Codes de sortie : 0 OK, 1 erreur ou échec du lancement, 2 erreur d’usage, 3 introuvable, 4 refusé, 6 fichier de paramètres invalide ou non inscriptible, 7 nom ambigu, 130 annulé.</li>
+<li>Nouveau en 3.10 : <code>add-app</code> n’exige plus <code>--row</code> (sans elle, l’application va dans la première ligne, ou dans une nouvelle ligne sans nom si le fichier n’en a pas). <code>--if-missing</code> ne fait rien si une entrée avec le même chemin existe déjà dans une ligne quelconque (code de sortie 0, « already present » ; avec <code>--json</code> le résultat contient <code>"added": false</code>). Il n’y a pas de <code>--icon</code> : l’icône vient du fichier cible. <code>ScnLauncher.Cli.exe --agent-help [commande]</code> affiche un résumé anglais compact pour les scripts et les agents IA.</li>
 </ul>
 <h2>Tailles, démarrage avec Windows et autres configurations (3.8)</h2>
 <ul>
@@ -148,10 +149,17 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li>En mode Édition, les réglages forment une colonne de 250 pixels de large à côté des lignes. Depuis la 3.9.1, elle est toujours à gauche des lignes, quel que soit l’alignement des icônes. Quand vous passez en mode Édition, la fenêtre se décale vers la gauche de la largeur de la colonne (et de l’espace à côté d’elle) pour que les lignes restent à leur place à l’écran, sauf si la fenêtre est trop près du bord gauche du moniteur : elle s’arrête alors à ce bord. Quand vous quittez le mode Édition, la fenêtre revient vers la droite de la même distance. La position enregistrée dans le fichier de paramètres est toujours celle du mode Normal, même si ScnLauncher est fermé en mode Édition. Elle a quatre sections : <strong>Apparence</strong> (curseurs du fond et des lignes avec leurs couleurs, alignement, effet au premier plan), <strong>Taille</strong>, <strong>Comportement</strong> (afficher les icônes du Bureau, redemander à la fermeture, lancer avec un simple clic, démarrer avec Windows) et <strong>Jeux et export</strong> (jeu de lignes visibles avec renommer et supprimer, Mettre à jour le profil, Enregistrer comme nouveau profil, Exporter la configuration). Les textes longs passent à la ligne dans la colonne, et la colonne défile quand la fenêtre est plus courte qu’elle.</li>
 <li><strong>Taille des icônes</strong> (de 16 à 128, par pas de 2) et <strong>Taille du texte</strong> (de 6 à 32, par pas de 1) sont des zones numériques : tapez des chiffres, cliquez sur les flèches, tournez la molette au-dessus de la zone ou appuyez sur Haut et Bas. La valeur reste dans sa plage, change toutes les icônes immédiatement (sans redémarrer) et est enregistrée avec les autres réglages. Entrée, ou quitter la zone, valide un nombre tapé ; Échap, ou un texte vide ou qui n’est pas un nombre, revient à la dernière valeur valide.</li>
 </ul>
+<h2>Mode Édition (3.10)</h2>
+<ul>
+<li>La couleur et la transparence du fond de la fenêtre s’appliquent maintenant en direct en mode Édition aussi : déplacez le curseur du fond ou choisissez une autre couleur et la fenêtre change aussitôt, comme les lignes. Le cadre blanc du mode Édition reste.</li>
+<li>La colonne de réglages est opaque (elle n’est plus transparente) et reste donc lisible sur n’importe quel fond.</li>
+<li>Les trois boutons en bas de la colonne (<strong>Mettre à jour le profil</strong>, <strong>Enregistrer comme nouveau profil</strong>, <strong>Exporter la config</strong>) tiennent sur une seule ligne et ont la même largeur.</li>
+<li>La barre du mode Édition affiche <strong>ScnLauncher v&lt;version&gt; - mode éditeur</strong>, suivi du nom du fichier de configuration.</li>
+</ul>
 <h2>Captures d’écran</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Mode normal" style="max-width:100%;height:auto"><figcaption>Mode normal</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Mode édition" style="max-width:100%;height:auto"><figcaption>Mode édition</figcaption></figure>
-<footer>Dernière mise à jour : 2026-12-09</footer>
+<footer>Dernière mise à jour : 2026-12-11</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

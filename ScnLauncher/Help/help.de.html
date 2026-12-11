@@ -99,7 +99,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>Im Bearbeitungsmodus steht neben jedem Zeilennamen ein Kontrollkästchen <strong>Sichtbar</strong>. Nicht angehakte Zeilen werden abgeblendet. Die Kontrollkästchen sind ein Entwurf: Der Satz ändert sich erst, wenn Sie auf <strong>Satz aktualisieren</strong> (nicht für <strong>Alle</strong>) oder <strong>Als neuen Satz speichern</strong> klicken.</li>
 <li>Wenn Sie den Bearbeitungsmodus verlassen oder zu einem anderen Satz wechseln, während Änderungen an den Kontrollkästchen nicht gespeichert sind, fragt ScnLauncher zuerst: <strong>Verwerfen</strong> verwirft die Änderungen, <strong>Abbrechen</strong> behält sie.</li>
-<li>Die Einstellungszeile hat ein Farbfeld für den Fensterhintergrund (nur im Normalmodus) und unter <strong>Zeilen</strong> einen Deckkraftregler und ein Farbfeld für den Hintergrund jeder Zeile (in beiden Modi). Symbole und Beschriftungen bleiben deckend.</li>
+<li>Die Einstellungszeile hat ein Farbfeld für den Fensterhintergrund und unter <strong>Zeilen</strong> einen Deckkraftregler und ein Farbfeld für den Hintergrund jeder Zeile (in beiden Modi). Symbole und Beschriftungen bleiben deckend.</li>
 <li><strong>Beim Beenden fragen, ob sie wieder angezeigt werden</strong>: Wenn aktiviert, fragt ScnLauncher beim Beenden, falls die Desktopsymbole ausgeblendet sind; wenn deaktiviert, wird ohne Frage beendet und die Symbole bleiben, wie sie sind.</li>
 </ul>
 <h2>Frage beim Beenden und Zeilen verschieben (3.2.1)</h2>
@@ -135,6 +135,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li>Sicherheit: <code>remove-row</code> einer Zeile mit Apps braucht <code>--confirm</code>; eine Datei ohne Symbole wird nie geschrieben; vor der ersten Änderung wird eine Kopie als <code>&lt;Datei&gt;.bak</code> behalten; die Datei wird in einem Schritt ersetzt; eine unlesbare Datei wird nie überschrieben.</li>
 <li><strong>Ein laufendes ScnLauncher-Fenster sieht Änderungen der Befehlszeile nicht</strong>, und sein nächstes Speichern überschreibt sie. Schließen Sie es vorher oder verwenden Sie <code>--config</code> mit einer Datei, die das Fenster nicht verwendet.</li>
 <li>Exitcodes: 0 OK, 1 Fehler oder Startfehler, 2 Aufruffehler, 3 nicht gefunden, 4 abgelehnt, 6 Einstellungsdatei ungültig oder nicht schreibbar, 7 mehrdeutiger Name, 130 abgebrochen.</li>
+<li>Neu in 3.10: <code>add-app</code> braucht <code>--row</code> nicht mehr (ohne die Option kommt die Anwendung in die erste Zeile, oder in eine neue unbenannte Zeile, wenn die Datei keine hat). <code>--if-missing</code> tut nichts, wenn in irgendeiner Zeile schon ein Eintrag mit demselben Pfad vorhanden ist (Exitcode 0, „already present“; mit <code>--json</code> enthält das Ergebnis <code>"added": false</code>). Es gibt kein <code>--icon</code>: Das Symbol stammt aus der Zieldatei. <code>ScnLauncher.Cli.exe --agent-help [Befehl]</code> gibt eine kompakte englische Zusammenfassung für Skripte und KI-Agenten aus.</li>
 </ul>
 <h2 id="settings-column">Einstellungsspalte, Größen, Start mit Windows und weitere Konfigurationen (3.8, 3.9)</h2>
 <ul>
@@ -144,10 +145,17 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>Mit Windows starten (3.8):</strong> Das Kontrollkästchen im Abschnitt Verhalten ist genau dann aktiviert, wenn Ihr eigener Autostart-Ordner (<code>shell:startup</code>) eine Verknüpfung enthält, die die verwendete Konfiguration startet. Aktivieren erstellt sie (<code>ScnLauncher.exe --config "&lt;Datei&gt;"</code>); Deaktivieren entfernt nur diese Verknüpfung und behält die Konfigurationsdatei. Administratorrechte sind nicht nötig.</li>
 <li><strong>Weitere Konfiguration starten (3.8):</strong> Die Schaltfläche in der oberen Leiste des Bearbeitungsmodus (auch im Menü des Infobereichs) öffnet eine Liste mit einem Kontrollkästchen pro Konfiguration, die im Ordner der verwendeten Datei und in <code>%AppData%\ScnLauncher</code> gefunden wird (nur <code>.json</code>-Dateien mit ScnLauncher-Einstellungen; die laufende steht nicht darin). Zunächst ist nichts aktiviert. <strong>Starten</strong> startet jede aktivierte Konfiguration in einem eigenen ScnLauncher-Fenster mit <code>--config</code>.</li>
 </ul>
+<h2>Bearbeitungsmodus (3.10)</h2>
+<ul>
+<li>Farbe und Transparenz des Fensterhintergrunds wirken jetzt auch im Bearbeitungsmodus sofort: Regler für den Hintergrund verschieben oder eine andere Farbe wählen, und das Fenster ändert sich gleich, wie die Zeilen. Der weiße Rahmen des Bearbeitungsmodus bleibt.</li>
+<li>Die Einstellungsspalte ist deckend (nicht mehr durchsichtig) und bleibt auf jedem Hintergrund lesbar.</li>
+<li>Die drei Schaltflächen unten in der Spalte (<strong>Satz aktualisieren</strong>, <strong>Als neuen Satz speichern</strong>, <strong>Konfiguration exportieren</strong>) stehen in einer Zeile und sind gleich breit.</li>
+<li>Die Leiste des Bearbeitungsmodus zeigt <strong>ScnLauncher v&lt;Version&gt; - Bearbeitungsmodus</strong>, danach den Namen der Konfigurationsdatei.</li>
+</ul>
 <h2>Screenshots</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Normalmodus" style="max-width:100%;height:auto"><figcaption>Normalmodus</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Bearbeitungsmodus" style="max-width:100%;height:auto"><figcaption>Bearbeitungsmodus</figcaption></figure>
-<footer>Zuletzt aktualisiert: 2026-12-09</footer>
+<footer>Zuletzt aktualisiert: 2026-12-11</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

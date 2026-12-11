@@ -441,4 +441,7 @@ aber die Anmelde-Verknüpfung konnte nicht erstellt, aktualisiert oder entfernt 
   <data name="LabelTextSize" xml:space="preserve">
     <value>Textgröße</value>
   </data>
+  <data name="LabelEditorModeLower" xml:space="preserve">
+    <value>Bearbeitungsmodus</value>
+  </data>
 </root>

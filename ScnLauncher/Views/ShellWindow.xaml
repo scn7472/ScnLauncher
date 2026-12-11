@@ -94,6 +94,20 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <!-- 3.10 (BL-045): like ColBtn, but the label wraps inside the button (no MaxWidth cap) so three buttons fit one row. -->
+        <Style x:Key="ColBtnFill" TargetType="Button" BasedOn="{StaticResource ColBtn}">
+            <!-- 10 px text and 2 px side padding so the longest word (it, ru: ~73 px at 11 px) fits the 69 px of the narrowest button -->
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Padding" Value="2,3"/>
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="ContentTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center"/>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <Style x:Key="Swatch" TargetType="Button">
             <Setter Property="Width" Value="22"/>
             <Setter Property="Height" Value="18"/>
@@ -163,8 +177,8 @@
                             <Button Style="{StaticResource Tiny}" Content="&#xE65F;" Command="{Binding ExitEditCommand}" ToolTip="{x:Static props:Resources.TooltipExitEditMode}"/>
                             <Button Style="{StaticResource Tiny}" Content="&#xE7E8;" Command="{Binding ExitCommand}" ToolTip="{x:Static props:Resources.MenuExit}" Margin="8,0,0,0"/>
                         </StackPanel>
-                        <TextBlock VerticalAlignment="Center" Foreground="White" FontSize="11" Text="{Binding Version, StringFormat={x:Static props:Resources.LabelEditVersionFormat}}" Margin="8,0,8,0" DockPanel.Dock="Left"/>
-                        <TextBlock VerticalAlignment="Center" Foreground="White" FontSize="11" Text="{x:Static props:Resources.LabelEditMode}" DockPanel.Dock="Left"/>
+                        <!-- 3.10 (BL-031): "ScnLauncher v<version> - <mode>" (file name suffix follows). -->
+                        <TextBlock VerticalAlignment="Center" Foreground="White" FontSize="11" Text="{Binding EditBarTitle, Mode=OneWay}" Margin="8,0,0,0" DockPanel.Dock="Left"/>
                         <!-- 3.7.1: file name after "Edit mode" (suffix includes the untranslated " - "); last child fills the leftover width and ellipsizes so the right-hand buttons stay visible. Tooltip is the full path. -->
                         <TextBlock VerticalAlignment="Center" Foreground="White" FontSize="11"
                                    Text="{Binding ActiveConfigTitleSuffix}"
@@ -256,7 +270,7 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
                 <Border x:Name="SettingsRow" Grid.Column="0" Width="250" Margin="0,0,8,0" Padding="0"
-                        CornerRadius="8" Background="#CC2A2A2A"
+                        CornerRadius="8" Background="#FF2A2A2A"
                         Visibility="{Binding EditVisibility}">
                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel Margin="12,8,12,10">
@@ -358,11 +372,12 @@
                                       ItemsSource="{Binding Profiles}" DisplayMemberPath="Name"
                                       SelectedItem="{Binding SelectedProfile}"/>
                         </DockPanel>
-                        <WrapPanel Margin="0,4,0,0">
-                            <Button Style="{StaticResource ColBtn}" Content="{x:Static props:Resources.ButtonUpdateProfile}" Command="{Binding UpdateProfileCommand}" IsEnabled="{Binding CanUpdateProfile}"/>
-                            <Button Style="{StaticResource ColBtn}" Content="{x:Static props:Resources.ButtonSaveAsNewProfile}" Command="{Binding SaveAsNewProfileCommand}"/>
-                            <Button Style="{StaticResource ColBtn}" Content="{x:Static props:Resources.ButtonExportConfig}" Click="ExportConfig_Click"/>
-                        </WrapPanel>
+                        <!-- 3.10 (BL-045): the three buttons share one row, equal widths, 6 px gap, filling the column. -->
+                        <UniformGrid Rows="1" Columns="3" Margin="0,4,0,0">
+                            <Button Style="{StaticResource ColBtnFill}" Margin="0,0,6,0" Content="{x:Static props:Resources.ButtonUpdateProfile}" Command="{Binding UpdateProfileCommand}" IsEnabled="{Binding CanUpdateProfile}"/>
+                            <Button Style="{StaticResource ColBtnFill}" Margin="0,0,6,0" Content="{x:Static props:Resources.ButtonSaveAsNewProfile}" Command="{Binding SaveAsNewProfileCommand}"/>
+                            <Button Style="{StaticResource ColBtnFill}" Margin="0" Content="{x:Static props:Resources.ButtonExportConfig}" Click="ExportConfig_Click"/>
+                        </UniformGrid>
                     </StackPanel>
                     </ScrollViewer>
                 </Border>

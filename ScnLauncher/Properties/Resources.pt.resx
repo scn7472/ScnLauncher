@@ -441,4 +441,7 @@ mas não foi possível criar, atualizar ou remover o atalho de início de sessã
   <data name="LabelTextSize" xml:space="preserve">
     <value>Tamanho do texto</value>
   </data>
+  <data name="LabelEditorModeLower" xml:space="preserve">
+    <value>modo de edição</value>
+  </data>
 </root>

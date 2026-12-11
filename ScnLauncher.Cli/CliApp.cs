@@ -68,6 +68,8 @@ namespace ScnLauncher.Cli
         };
         readonly Option<bool> _json = new Option<bool>("--json") { Description = "Write the result as JSON (UTF-8, schemaVersion 1).", Recursive = true };
         readonly Option<bool> _quiet = new Option<bool>("--quiet", "-q") { Description = "No warnings on stderr (errors are still written).", Recursive = true };
+        // 3.10 (BL-035): handled in Run() before anything else; declared so that --help and the drift test see it.
+        readonly Option<bool> _agentHelp = new Option<bool>("--agent-help") { Description = "Print a compact English summary for AI agents and scripts (optionally followed by a command name) and exit 0. Reads and writes nothing.", Recursive = true };
 
         Option<bool> DryRun() => new Option<bool>("--dry-run") { Description = "Show what would change (or start) and write nothing." };
         Option<string?> RowOpt(string description, bool required = false) =>
@@ -85,6 +87,7 @@ namespace ScnLauncher.Cli
             root.Add(_config);
             root.Add(_json);
             root.Add(_quiet);
+            root.Add(_agentHelp);
 
             var list = new Command("list", "Show the rows with their apps, and which rows the active set shows.");
             var lRows = new Option<bool>("--rows") { Description = "Rows only (no apps)." };
@@ -96,14 +99,15 @@ namespace ScnLauncher.Cli
             root.Add(list);
 
             var addApp = new Command("add-app", "Add an app (file, folder or shell item) to a row.");
-            var aRow = RowOpt("Row that receives the app.", required: true);
+            var aRow = RowOpt("Row that receives the app (default: the first row; a file with no row gets a new unnamed row).");
             var aPath = new Option<string>("--path") { Description = "Path stored as given (shell:::{GUID} allowed). A missing file is a warning, not an error.", HelpName = "PATH", Required = true };
             var aName = new Option<string?>("--name") { Description = "Label (default: file or folder name).", HelpName = "NAME" };
             var aKind = new Option<string?>("--kind") { Description = "file, folder or shell (default: inferred from the path, as the GUI does).", HelpName = "file|folder|shell" };
             var aIndex = new Option<int?>("--index") { Description = "0-based position in the row (default: end).", HelpName = "N" };
+            var aIfMissing = new Option<bool>("--if-missing") { Description = "Do nothing (exit 0, nothing written) when an entry with the same path already exists in any row." };
             var aDry = DryRun();
-            foreach (var o in new Option[] { aRow, aPath, aName, aKind, aIndex, aDry }) addApp.Add(o);
-            addApp.SetAction(pr => Guard(pr, () => AddApp(pr, pr.GetValue(aRow)!, pr.GetValue(aPath)!, pr.GetValue(aName), pr.GetValue(aKind), pr.GetValue(aIndex), pr.GetValue(aDry))));
+            foreach (var o in new Option[] { aRow, aPath, aName, aKind, aIndex, aIfMissing, aDry }) addApp.Add(o);
+            addApp.SetAction(pr => Guard(pr, () => AddApp(pr, pr.GetValue(aRow), pr.GetValue(aPath)!, pr.GetValue(aName), pr.GetValue(aKind), pr.GetValue(aIndex), pr.GetValue(aIfMissing), pr.GetValue(aDry))));
             root.Add(addApp);
 
             var removeApp = new Command("remove-app", "Remove an app reference from its row (the target file is never touched).");
@@ -164,6 +168,15 @@ namespace ScnLauncher.Cli
         public int Run(string[] args)
         {
             args ??= Array.Empty<string>();
+            // 3.10 (BL-035): --agent-help is answered first, before --config is extracted, any file is read or anything is written.
+            var help = Array.FindIndex(args, a => string.Equals(a, "--agent-help", StringComparison.OrdinalIgnoreCase));
+            if (help >= 0)
+            {
+                string? topic = null;
+                for (int i = help + 1; i < args.Length; i++) if (!args[i].StartsWith("-", StringComparison.Ordinal)) { topic = args[i]; break; }
+                _out.Write(AgentHelpRenderer.Render(LauncherCliDef.Create(), Version, topic));
+                return ExitCodes.Ok;
+            }
             var wantsJson = args.Any(a => string.Equals(a, "--json", StringComparison.OrdinalIgnoreCase));
             if (!StartupOptions.TryExtract(args, out var options, out var rest, out var configError))
                 return Fail(wantsJson, ExitCodes.Usage, configError);
@@ -389,24 +402,52 @@ namespace ScnLauncher.Cli
             return ExitCodes.Ok;
         }
 
-        int AddApp(ParseResult pr, string row, string path, string? name, string? kind, int? index, bool dryRun)
+        int AddApp(ParseResult pr, string? row, string path, string? name, string? kind, int? index, bool ifMissing, bool dryRun)
         {
             if (string.IsNullOrWhiteSpace(path)) throw new CliFailure(ExitCodes.Usage, "--path is empty.");
             var k = ParseKind(kind);
             var store = Store();
             var s = Load(store);
-            var ri = RowIndex(s, row);
+            var cleanPath = path.Trim().Trim('"');
+            // 3.10 (BL-036): --if-missing looks at every row, before a row is chosen or created; a hit writes nothing.
+            if (ifMissing)
+            {
+                var found = SettingsEditor.FindAppByPath(s, cleanPath);
+                if (found != null)
+                {
+                    var fname = SettingsEditor.DisplayName(found.App);
+                    var fpos = found.RowPosition.ToString(CultureInfo.InvariantCulture);
+                    var flabel = SettingsEditor.RowLabel(found.Row, found.RowPosition);
+                    if (pr.GetValue(_json))
+                    {
+                        var j = Header("add-app", store.ActivePath).Prop("dryRun", dryRun).Prop("changed", false).Prop("added", false).Prop("alreadyPresent", true);
+                        j.Name("row"); RowJson(j, found.Row, found.RowPosition, true, false);
+                        j.Name("app"); AppJson(j, found.App, found.Index);
+                        _out.WriteLine(j.EndObject().ToString());
+                    }
+                    else _out.WriteLine("add-app: already present '" + fname + "' in row #" + fpos + " " + flabel + ", nothing written");
+                    return ExitCodes.Ok;
+                }
+            }
+            // No --row: the first row; a file with no row at all gets one new unnamed row (BL-036).
+            int ri;
+            if (string.IsNullOrWhiteSpace(row))
+            {
+                if (s.Groups.Count == 0) SettingsEditor.AddRow(s, null, null);
+                ri = 0;
+            }
+            else ri = RowIndex(s, row!);
             var g = s.Groups[ri];
             if (index.HasValue && (index.Value < 0 || index.Value > g.Apps.Count))
                 throw new CliFailure(ExitCodes.Usage, string.Format(CultureInfo.InvariantCulture, "--index must be between 0 and {0}.", g.Apps.Count));
-            var dto = SettingsEditor.AddApp(g, path.Trim().Trim('"'), name, k, index);
+            var dto = SettingsEditor.AddApp(g, cleanPath, name, k, index);
             var at = g.Apps.IndexOf(dto);
             var resolved = AppKinds.Resolve(dto.Kind, dto.Path);
             if (SettingsEditor.IsMissing(dto.Path, resolved)) Warn(pr, "target not found (kept, as the GUI does): " + dto.Path);
             if (!dryRun) Save(pr, store, s);
             return Done(pr, "add-app", store, dryRun,
                 "add-app: added '" + dto.Name + "' (" + resolved + ") to row #" + (ri + 1).ToString(CultureInfo.InvariantCulture) + " " + SettingsEditor.RowLabel(g, ri + 1) + " at index " + at.ToString(CultureInfo.InvariantCulture),
-                j => { j.Name("row"); RowJson(j, g, ri + 1, true, false); j.Name("app"); AppJson(j, dto, at); });
+                j => { j.Prop("added", true).Prop("alreadyPresent", false); j.Name("row"); RowJson(j, g, ri + 1, true, false); j.Name("app"); AppJson(j, dto, at); });
         }
 
         int RemoveApp(ParseResult pr, string app, string? row, bool dryRun)

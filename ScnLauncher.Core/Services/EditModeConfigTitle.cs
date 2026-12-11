@@ -25,6 +25,17 @@ namespace ScnLauncher.Services
         /// </summary>
         public string Suffix => FileName.Length == 0 ? "" : " - " + FileName;
 
+        /// <summary>
+        /// 3.10 (BL-031): the start of the Edit-mode title, <c>ScnLauncher v&lt;version&gt; - &lt;mode&gt;</c>. <paramref name="mode"/> is the localized lowercase
+        /// mode text; the app name and the separators are not translated. The file name <see cref="Suffix"/> follows.
+        /// </summary>
+        public static string Prefix(string? version, string? mode)
+        {
+            var v = (version ?? "").Trim();
+            var m = (mode ?? "").Trim();
+            return "ScnLauncher" + (v.Length == 0 ? "" : " v" + v) + (m.Length == 0 ? "" : " - " + m);
+        }
+
         /// <summary>True when a file name should be shown after "Edit mode".</summary>
         public bool HasFile => FileName.Length > 0;
 

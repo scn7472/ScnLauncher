@@ -441,4 +441,7 @@ Windows へのサインイン時にこの設定を開始していたショート
   <data name="LabelTextSize" xml:space="preserve">
     <value>テキストのサイズ</value>
   </data>
+  <data name="LabelEditorModeLower" xml:space="preserve">
+    <value>編集モード</value>
+  </data>
 </root>

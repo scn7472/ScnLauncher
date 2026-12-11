@@ -135,7 +135,7 @@ namespace ScnLauncher.Tests
         public void Title_bar_shows_the_file_name_after_Edit_mode_with_ellipsis_and_a_path_tooltip()
         {
             var x = Xaml();
-            var edit = x.IndexOf("Text=\"{x:Static props:Resources.LabelEditMode}\"", StringComparison.Ordinal);
+            var edit = x.IndexOf("Text=\"{Binding EditBarTitle, Mode=OneWay}\"", StringComparison.Ordinal);
             var suffix = x.IndexOf("Text=\"{Binding ActiveConfigTitleSuffix}\"", StringComparison.Ordinal);
             var buttons = x.IndexOf("DockPanel.Dock=\"Right\"", StringComparison.Ordinal);
             Assert.True(edit > 0 && suffix > edit);
@@ -160,15 +160,15 @@ namespace ScnLauncher.Tests
         }
 
         [Fact]
-        public void Version_is_3_8_0_0_in_Directory_Build_props_and_in_the_installer_script()
+        public void Version_is_3_10_0_0_in_Directory_Build_props_and_in_the_installer_script()
         {
             var root = Directory.GetParent(Path.GetDirectoryName(RepoDir("Help"))!)!.FullName;
             var props = File.ReadAllText(Path.Combine(root, "Directory.Build.props"), Encoding.UTF8);
-            Assert.Contains("<AssemblyVersion>3.9.1.0</AssemblyVersion>", props);
-            Assert.Contains("<FileVersion>3.9.1.0</FileVersion>", props);
-            Assert.Contains("<Version>3.9.1.0</Version>", props);
+            Assert.Contains("<AssemblyVersion>3.10.0.0</AssemblyVersion>", props);
+            Assert.Contains("<FileVersion>3.10.0.0</FileVersion>", props);
+            Assert.Contains("<Version>3.10.0.0</Version>", props);
             var iss = File.ReadAllText(Path.Combine(root, "Setup", "ScnLauncher_setup.iss"), Encoding.UTF8);
-            Assert.Contains("#define MyAppExpectedVersion \"3.9.1.0\"", iss);
+            Assert.Contains("#define MyAppExpectedVersion \"3.10.0.0\"", iss);
         }
     }
 }

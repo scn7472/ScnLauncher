@@ -277,14 +277,15 @@ namespace ScnLauncher.Views
         {
             if (_vm.IsEditMode)
             {
-                Chrome.Background = new SolidColorBrush(Color.FromArgb(0x55, 0x20, 0x20, 0x20));
+                // 3.10 (BL-045): the background colour and opacity apply live in Edit mode too.
+                Chrome.Background = ColorText.ToBrush(_vm.BackgroundColor, _vm.BackgroundOpacity);
                 Chrome.BorderBrush = Brushes.White;
                 Chrome.BorderThickness = new Thickness(2);
                 GroupsHost.Margin = new Thickness(0);
             }
             else
             {
-                // 3.2: window colour and opacity apply in normal mode only.
+                // 3.2: window colour and opacity (3.10: in Edit mode as well, see above).
                 Chrome.Background = ColorText.ToBrush(_vm.BackgroundColor, _vm.BackgroundOpacity);
                 Chrome.BorderBrush = Brushes.Transparent;
                 Chrome.BorderThickness = new Thickness(0);

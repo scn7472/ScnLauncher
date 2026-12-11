@@ -99,7 +99,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>在编辑模式下，每个行名称旁边有一个 <strong>可见</strong> 复选框。未勾选的行会变暗。这些复选框只是草稿：只有单击 <strong>更新集合</strong>（<strong>全部</strong> 不可用）或 <strong>另存为新集合</strong> 时，集合才会改变。</li>
 <li>如果在复选框有未保存更改时退出编辑模式或切换到其他集合，ScnLauncher 会先询问：<strong>放弃</strong> 丢弃更改，<strong>取消</strong> 保留更改。</li>
-<li>设置行中有窗口背景的颜色块（仅普通模式），以及 <strong>行</strong> 下的透明度滑块和每行背景的颜色块（两种模式）。图标和标签保持不透明。</li>
+<li>设置行中有窗口背景的颜色块，以及 <strong>行</strong> 下的透明度滑块和每行背景的颜色块（两种模式）。图标和标签保持不透明。</li>
 <li><strong>退出时询问是否重新显示</strong>（位于 <strong>显示桌面图标</strong> 旁）：勾选时，如果桌面图标已隐藏，ScnLauncher 会在退出时询问；未勾选时，直接退出，图标保持原样。</li>
 </ul>
 <h2>退出询问和行重新排序 (3.2.1)</h2>
@@ -135,6 +135,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li>安全：删除包含应用的行（<code>remove-row</code>）需要 <code>--confirm</code>；从不写入没有任何图标的文件；第一次更改前会保留副本 <code>&lt;文件&gt;.bak</code>；文件一次性替换；无法读取的文件从不被覆盖。</li>
 <li><strong>正在运行的 ScnLauncher 窗口看不到命令行所做的更改</strong>，其下一次保存会覆盖这些更改。请先关闭窗口，或对窗口未使用的文件使用 <code>--config</code>。</li>
 <li>退出代码：0 成功，1 错误或启动失败，2 用法错误，3 未找到，4 被拒绝，6 设置文件无效或不可写，7 名称不明确，130 已取消。</li>
+<li>3.10 新增：<code>add-app</code> 不再需要 <code>--row</code>（省略时应用加入第一行；文件没有行时加入一个新的无名行）。<code>--if-missing</code> 在任一行中已存在相同路径的条目时什么也不做（退出代码 0，“already present”；使用 <code>--json</code> 时结果含 <code>"added": false</code>）。没有 <code>--icon</code>：图标取自目标文件。<code>ScnLauncher.Cli.exe --agent-help [命令]</code> 输出面向脚本和 AI 代理的简洁英文摘要。</li>
 </ul>
 <h2 id="settings-column">设置列、大小、随 Windows 启动和其他配置（3.8、3.9）</h2>
 <ul>
@@ -144,10 +145,17 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>随 Windows 启动（3.8）：</strong>“行为”部分的复选框，恰好在您自己的启动文件夹（<code>shell:startup</code>）中存在启动当前配置的快捷方式时才处于勾选状态。勾选会创建该快捷方式（<code>ScnLauncher.exe --config "&lt;文件&gt;"</code>）；取消勾选只删除该快捷方式，并保留配置文件。不需要管理员权限。</li>
 <li><strong>启动其他配置（3.8）：</strong>编辑模式顶部栏中的按钮（通知区域菜单中也有）会打开一个列表，每个在当前所用文件所在文件夹和 <code>%AppData%\ScnLauncher</code> 中找到的配置前都有一个复选框（只列出属于 ScnLauncher 设置的 <code>.json</code> 文件；正在运行的配置不会列出）。起初没有任何勾选。点击<strong>启动</strong>会把每个勾选的配置在各自独立的 ScnLauncher 窗口中以 <code>--config</code> 启动。</li>
 </ul>
+<h2>编辑模式 (3.10)</h2>
+<ul>
+<li>窗口背景的颜色和透明度现在在编辑模式下也会实时生效：移动背景滑块或选择另一种颜色，窗口会立即变化，与各行一样。编辑模式的白色边框保持不变。</li>
+<li>设置列现在是不透明的（不再透出背景），在任何背景上都清晰可读。</li>
+<li>列底部的三个按钮（<strong>更新集合</strong>、<strong>另存为新集合</strong>、<strong>导出配置</strong>）排在同一行，宽度相同。</li>
+<li>编辑模式栏显示 <strong>ScnLauncher v&lt;版本&gt; - 编辑模式</strong>，后面是配置文件名。</li>
+</ul>
 <h2>屏幕截图</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="普通模式" style="max-width:100%;height:auto"><figcaption>普通模式</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="编辑模式" style="max-width:100%;height:auto"><figcaption>编辑模式</figcaption></figure>
-<footer>最后更新：2026-12-09</footer>
+<footer>最后更新：2026-12-11</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

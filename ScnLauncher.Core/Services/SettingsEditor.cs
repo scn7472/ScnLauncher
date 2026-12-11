@@ -156,6 +156,44 @@ namespace ScnLauncher.Services
             return dto;
         }
 
+        /// <summary>
+        /// 3.10 (BL-036): true when two stored app paths name the same target: spaces and quotes around them are ignored; when both are rooted
+        /// (drive or UNC) the full paths are compared; otherwise the text. Always ordinal and case-insensitive. Never touches the disk.
+        /// </summary>
+        public static bool SamePath(string? a, string? b)
+        {
+            var x = CleanPath(a);
+            var y = CleanPath(b);
+            if (x.Length == 0 || y.Length == 0) return false;
+            if (IsRooted(x) && IsRooted(y))
+            {
+                try { x = Path.GetFullPath(x); y = Path.GetFullPath(y); }
+                catch (Exception ex) when (ex is ArgumentException || ex is NotSupportedException || ex is PathTooLongException) { }
+                x = TrimEndSeparator(x);
+                y = TrimEndSeparator(y);
+            }
+            return string.Equals(x, y, StringComparison.OrdinalIgnoreCase);
+        }
+
+        static string CleanPath(string? p) => (p ?? "").Trim().Trim('"').Trim();
+
+        static bool IsRooted(string p)
+        {
+            try { return Path.IsPathRooted(p) && !p.StartsWith("shell:", StringComparison.OrdinalIgnoreCase) && (p.StartsWith("\\\\", StringComparison.Ordinal) || (p.Length >= 3 && p[1] == ':')); }
+            catch (ArgumentException) { return false; }
+        }
+
+        static string TrimEndSeparator(string p) => p.Length > 3 ? p.TrimEnd('\\', '/') : p;
+
+        /// <summary>3.10 (BL-036): the first app, in row order, whose path is <see cref="SamePath"/> as <paramref name="path"/>; null when none.</summary>
+        public static AppRef? FindAppByPath(AppSettings s, string path)
+        {
+            for (int r = 0; r < s.Groups.Count; r++)
+                for (int a = 0; a < s.Groups[r].Apps.Count; a++)
+                    if (SamePath(s.Groups[r].Apps[a].Path, path)) return new AppRef(s.Groups[r], r + 1, a);
+            return null;
+        }
+
         /// <summary>Adds a row (new GUID id, visible in every set) at <paramref name="index"/> (0-based; null = end).</summary>
         public static GroupDto AddRow(AppSettings s, string? name, int? index)
         {

@@ -441,4 +441,7 @@ but the sign-in shortcut could not be created, updated or removed:
   <data name="LabelTextSize" xml:space="preserve">
     <value>Text size</value>
   </data>
+  <data name="LabelEditorModeLower" xml:space="preserve">
+    <value>editor mode</value>
+  </data>
 </root>

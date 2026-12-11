@@ -441,4 +441,7 @@ ma non è stato possibile creare, aggiornare o rimuovere il collegamento di avvi
   <data name="LabelTextSize" xml:space="preserve">
     <value>Dimensione testo</value>
   </data>
+  <data name="LabelEditorModeLower" xml:space="preserve">
+    <value>modalità modifica</value>
+  </data>
 </root>

@@ -441,4 +441,7 @@ mais le raccourci de démarrage n'a pas pu être créé, mis à jour ou supprim�
   <data name="LabelTextSize" xml:space="preserve">
     <value>Taille du texte</value>
   </data>
+  <data name="LabelEditorModeLower" xml:space="preserve">
+    <value>mode éditeur</value>
+  </data>
 </root>

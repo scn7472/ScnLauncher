@@ -441,4 +441,7 @@ ScnLauncher 将关闭。</value>
   <data name="LabelTextSize" xml:space="preserve">
     <value>文本大小</value>
   </data>
+  <data name="LabelEditorModeLower" xml:space="preserve">
+    <value>编辑模式</value>
+  </data>
 </root>

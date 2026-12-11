@@ -99,7 +99,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>No modo de edição há uma caixa <strong>Visível</strong> ao lado do nome de cada linha. As linhas desmarcadas ficam esmaecidas. As caixas são um rascunho: o conjunto só muda quando você clica em <strong>Atualizar conjunto</strong> (indisponível para <strong>Todas</strong>) ou <strong>Salvar como novo conjunto</strong>.</li>
 <li>Se você sair do modo de edição ou mudar de conjunto com alterações não salvas nas caixas, o ScnLauncher pergunta antes: <strong>Descartar</strong> elimina as alterações, <strong>Cancelar</strong> as mantém.</li>
-<li>A linha de configurações tem uma amostra de cor para o fundo da janela (só no modo normal) e, em <strong>Linhas</strong>, um controle de opacidade e uma amostra de cor para o fundo de cada linha (nos dois modos). Ícones e rótulos continuam opacos.</li>
+<li>A linha de configurações tem uma amostra de cor para o fundo da janela e, em <strong>Linhas</strong>, um controle de opacidade e uma amostra de cor para o fundo de cada linha (nos dois modos). Ícones e rótulos continuam opacos.</li>
 <li><strong>Perguntar ao sair se devem ser mostrados de novo</strong> (ao lado de <strong>Mostrar ícones da área de trabalho</strong>): marcada, o ScnLauncher pergunta ao sair quando os ícones da área de trabalho estão ocultos; desmarcada, sai sem perguntar e deixa os ícones como estão.</li>
 </ul>
 <h2>Pergunta ao sair e reordenação de linhas (3.2.1)</h2>
@@ -135,6 +135,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li>Segurança: <code>remove-row</code> de uma linha com aplicativos exige <code>--confirm</code>; um arquivo sem ícones nunca é gravado; antes da primeira alteração é mantida uma cópia como <code>&lt;arquivo&gt;.bak</code>; o arquivo é substituído numa só etapa; um arquivo ilegível nunca é sobrescrito.</li>
 <li><strong>Uma janela do ScnLauncher aberta não vê as alterações feitas pela linha de comando</strong>, e o próximo salvamento dela as sobrescreve. Feche-a antes ou use <code>--config</code> com um arquivo que a janela não usa.</li>
 <li>Códigos de saída: 0 OK, 1 erro ou falha ao iniciar, 2 erro de uso, 3 não encontrado, 4 recusado, 6 arquivo de configurações inválido ou não gravável, 7 nome ambíguo, 130 cancelado.</li>
+<li>Novidade na 3.10: <code>add-app</code> já não precisa de <code>--row</code> (sem ela, o aplicativo vai para a primeira linha, ou para uma nova linha sem nome se o arquivo não tiver nenhuma). <code>--if-missing</code> não faz nada se já existir uma entrada com o mesmo caminho em qualquer linha (código de saída 0, «already present»; com <code>--json</code> o resultado inclui <code>"added": false</code>). Não existe <code>--icon</code>: o ícone vem do arquivo de destino. <code>ScnLauncher.Cli.exe --agent-help [comando]</code> mostra um resumo compacto em inglês para scripts e agentes de IA.</li>
 </ul>
 <h2 id="settings-column">Coluna de definições, tamanhos, iniciar com o Windows e outras configurações (3.8, 3.9)</h2>
 <ul>
@@ -144,10 +145,17 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>Iniciar com o Windows (3.8):</strong> a caixa da secção Comportamento está assinalada exatamente quando a sua própria pasta Inicializar (<code>shell:startup</code>) contém um atalho que inicia a configuração em uso. Assinalar cria-o (<code>ScnLauncher.exe --config "&lt;ficheiro&gt;"</code>); desassinalar remove apenas esse atalho e mantém o ficheiro de configuração. Não são precisos direitos de administrador.</li>
 <li><strong>Iniciar outra configuração (3.8):</strong> o botão da barra superior do modo de edição (também no menu da área de notificação) abre uma lista com uma caixa por configuração encontrada na pasta do ficheiro em uso e em <code>%AppData%\ScnLauncher</code> (apenas ficheiros <code>.json</code> que sejam definições do ScnLauncher; a que está a correr não aparece). No início nada está assinalado. <strong>Iniciar</strong> abre cada configuração assinalada na sua própria janela do ScnLauncher com <code>--config</code>.</li>
 </ul>
+<h2>Modo Edição (3.10)</h2>
+<ul>
+<li>A cor e a transparência do fundo da janela agora também se aplicam ao vivo no modo Edição: mova o controle do fundo ou escolha outra cor e a janela muda na hora, como as linhas. A moldura branca do modo Edição continua.</li>
+<li>A coluna de configurações é opaca (não é mais translúcida) e continua legível em qualquer fundo.</li>
+<li>Os três botões no fim da coluna (<strong>Atualizar conjunto</strong>, <strong>Salvar como novo conjunto</strong>, <strong>Exportar configuração</strong>) ficam numa única linha e têm a mesma largura.</li>
+<li>A barra do modo Edição mostra <strong>ScnLauncher v&lt;versão&gt; - modo de edição</strong>, seguida do nome do arquivo de configuração.</li>
+</ul>
 <h2>Capturas de tela</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Modo normal" style="max-width:100%;height:auto"><figcaption>Modo normal</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Modo de edição" style="max-width:100%;height:auto"><figcaption>Modo de edição</figcaption></figure>
-<footer>Última atualização: 2026-12-09</footer>
+<footer>Última atualização: 2026-12-11</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

@@ -99,7 +99,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <ul>
 <li>In modalità modifica accanto al nome di ogni riga c'è una casella <strong>Visibile</strong>. Le righe non selezionate sono attenuate. Le caselle sono una bozza: l'insieme cambia solo quando si fa clic su <strong>Aggiorna insieme</strong> (non disponibile per <strong>Tutte</strong>) o <strong>Salva come nuovo insieme</strong>.</li>
 <li>Se si esce dalla modalità modifica o si passa a un altro insieme con modifiche alle caselle non salvate, ScnLauncher chiede prima: <strong>Scarta</strong> annulla le modifiche, <strong>Annulla</strong> le conserva.</li>
-<li>La riga delle impostazioni ha un campione di colore per lo sfondo della finestra (solo in modalità normale) e, sotto <strong>Righe</strong>, un cursore di opacità e un campione di colore per lo sfondo di ogni riga (in entrambe le modalità). Icone ed etichette restano opache.</li>
+<li>La riga delle impostazioni ha un campione di colore per lo sfondo della finestra e, sotto <strong>Righe</strong>, un cursore di opacità e un campione di colore per lo sfondo di ogni riga (in entrambe le modalità). Icone ed etichette restano opache.</li>
 <li><strong>Chiedi all'uscita se mostrarle di nuovo</strong> (accanto a <strong>Mostra icone del desktop</strong>): se selezionata, ScnLauncher chiede all'uscita quando le icone del desktop sono nascoste; altrimenti esce senza chiedere e lascia le icone come sono.</li>
 </ul>
 <h2>Domanda all'uscita e riordino delle righe (3.2.1)</h2>
@@ -135,6 +135,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li>Sicurezza: <code>remove-row</code> di una riga che contiene app richiede <code>--confirm</code>; un file senza icone non viene mai scritto; prima della prima modifica viene conservata una copia come <code>&lt;file&gt;.bak</code>; il file viene sostituito in un solo passaggio; un file illeggibile non viene mai sovrascritto.</li>
 <li><strong>Una finestra di ScnLauncher aperta non vede le modifiche fatte dalla riga di comando</strong>, e il suo salvataggio successivo le sovrascrive. Chiudetela prima, oppure usate <code>--config</code> su un file che la finestra non usa.</li>
 <li>Codici di uscita: 0 OK, 1 errore o avvio non riuscito, 2 errore di utilizzo, 3 non trovato, 4 rifiutato, 6 file delle impostazioni non valido o non scrivibile, 7 nome ambiguo, 130 annullato.</li>
+<li>Novità della 3.10: <code>add-app</code> non richiede più <code>--row</code> (senza, l'applicazione va nella prima riga, o in una nuova riga senza nome se il file non ne ha). <code>--if-missing</code> non fa nulla se esiste già una voce con lo stesso percorso in una riga qualsiasi (codice di uscita 0, «already present»; con <code>--json</code> il risultato contiene <code>"added": false</code>). Non esiste <code>--icon</code>: l'icona viene dal file di destinazione. <code>ScnLauncher.Cli.exe --agent-help [comando]</code> stampa un riepilogo compatto in inglese per script e agenti IA.</li>
 </ul>
 <h2 id="settings-column">Colonna delle impostazioni, dimensioni, avvio con Windows e altre configurazioni (3.8, 3.9)</h2>
 <ul>
@@ -144,10 +145,17 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>Avvia con Windows (3.8):</strong> la casella della sezione Comportamento è selezionata esattamente quando la cartella Esecuzione automatica dell'utente (<code>shell:startup</code>) contiene un collegamento che avvia la configurazione in uso. Selezionandola lo si crea (<code>ScnLauncher.exe --config "&lt;file&gt;"</code>); deselezionandola si rimuove solo quel collegamento e si conserva il file di configurazione. Non servono diritti di amministratore.</li>
 <li><strong>Avvia un'altra configurazione (3.8):</strong> il pulsante nella barra superiore della modalità modifica (anche nel menu dell'area di notifica) apre un elenco con una casella per ogni configurazione trovata nella cartella del file in uso e in <code>%AppData%\ScnLauncher</code> (solo file <code>.json</code> che sono impostazioni di ScnLauncher; quella in esecuzione non compare). All'inizio nulla è selezionato. <strong>Avvia</strong> apre ogni configurazione selezionata in una finestra ScnLauncher separata con <code>--config</code>.</li>
 </ul>
+<h2>Modalità Modifica (3.10)</h2>
+<ul>
+<li>Il colore e la trasparenza dello sfondo della finestra ora si applicano subito anche in modalità Modifica: sposta il cursore dello sfondo o scegli un altro colore e la finestra cambia all'istante, come le righe. La cornice bianca della modalità Modifica resta.</li>
+<li>La colonna delle impostazioni è opaca (non è più trasparente) e resta leggibile su qualsiasi sfondo.</li>
+<li>I tre pulsanti in fondo alla colonna (<strong>Aggiorna insieme</strong>, <strong>Salva come nuovo insieme</strong>, <strong>Esporta configurazione</strong>) stanno su un'unica riga e hanno la stessa larghezza.</li>
+<li>La barra della modalità Modifica mostra <strong>ScnLauncher v&lt;versione&gt; - modalità modifica</strong>, seguito dal nome del file di configurazione.</li>
+</ul>
 <h2>Schermate</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Modalità normale" style="max-width:100%;height:auto"><figcaption>Modalità normale</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Modalità modifica" style="max-width:100%;height:auto"><figcaption>Modalità modifica</figcaption></figure>
-<footer>Ultimo aggiornamento: 2026-12-09</footer>
+<footer>Ultimo aggiornamento: 2026-12-11</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

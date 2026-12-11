@@ -788,5 +788,13 @@ namespace ScnLauncher.Properties {
                 return ResourceManager.GetString("LabelTextSize", resourceCulture);
             }
         }
+        /// <summary>
+        ///   editor mode
+        /// </summary>
+        public static string LabelEditorModeLower {
+            get {
+                return ResourceManager.GetString("LabelEditorModeLower", resourceCulture);
+            }
+        }
     }
 }
