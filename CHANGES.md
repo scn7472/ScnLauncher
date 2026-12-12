@@ -2,8 +2,18 @@
 
 Developer changelog (newest first). The user-facing summary shown by the installer is `Setup/history.txt`. ScnLauncher started as a refactored copy of an older personal project, CactusLauncher.
 
-## 3.10.0.0 — live Edit-mode background, opaque column, CLI add-app and --agent-help
+## 3.10.1.0 — stacked profile buttons
 
+Release asked by Stéphane (2026-12-12, t626u/t627u), on top of 3.10.0.0. Backlog item BL-053 (spec `SpecBot\ScnLauncher\spec-stacked-profile-buttons.md`).
+
+- **Stacked buttons (BL-053):** Update profile, Save as new profile and Export config are in a vertical `StackPanel` (`Margin="0,4,0,0"`), one under the other, each stretched to the full column width, 4 px gap, order and commands unchanged. They use the regular `ColBtn` style (11 px text, MinHeight 24) with the right gap removed. The 3.10 one-row `UniformGrid` and the `ColBtnFill` style are removed, and the `MaxWidth="200"` cap of the `ColBtn` label is removed (nothing else used `ColBtn`).
+- **Checked headless** (window built but not shown, buttons measured at the 226 px content width, 11 UI languages): every button is 226 x 24 DIPs, so every label fits on one line, including German, Italian, Russian and the longest French label. DIPs scale with the system scaling, so 150 % gives the same result. The column grows by two button heights; the ScrollViewer is unchanged.
+- This also removes the 3.10 oddity that the last button was 6 px wider than the first two (OPEN-QUESTIONS G11).
+- Help (11 languages, `docs/` copy): the "Edit mode (3.10)" item about the buttons now says they are stacked, each as wide as the column (since 3.10.1); footer 2026-12-12. Help screenshots were not retaken (no screen capture): `help-edit-mode.png` still shows the 3.9 look.
+- Version 3.10.1.0.
+- Tests: `Release3101Tests` (stack order and margins, removed style and grid, version and release files, help in 11 languages); the 3.10 one-row tests are replaced.
+
+## 3.10.0.0 — live Edit-mode background, opaque column, CLI add-app and --agent-help
 Release asked by Stéphane (2026-12-11), on top of 3.9.1.0. Backlog items BL-045, BL-036, BL-035, BL-031.
 
 - **Live background in Edit mode (BL-045):** the Edit branch of `ShellWindow.ApplyChrome()` now uses `ColorText.ToBrush(BackgroundColor, BackgroundOpacity)`, the same call as Normal mode, instead of the fixed `#55202020`. The white 2 px frame and the `GroupsHost` margin are unchanged; the existing `PropertyChanged` hook is the only path.

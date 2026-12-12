@@ -4,9 +4,13 @@ ScnLauncher - version history
 ScnLauncher is a small desktop launcher for Windows: a compact, borderless window with your shortcuts arranged in rows.
 Settings are stored per user in %AppData%\ScnLauncher\settings.json and are kept when you uninstall or upgrade.
 
+3.10.1.0 - stacked profile buttons
+----------------------------------
+
+- In Edit mode the three buttons of the settings column (Update profile, Save as new profile, Export config) are now stacked, one under the other, each as wide as the column, so their labels are no longer squeezed.
+- Help updated in all 11 languages.
 3.10.0.0 - live background in Edit mode, new command-line options
 -----------------------------------------------------------------
-
 - In Edit mode the window background colour and transparency now change the window immediately.
 - The settings column is no longer see-through; its three buttons (Update profile, Save as new profile, Export config) share one row.
 - The Edit-mode bar reads "ScnLauncher v<version> - editor mode" (translated), followed by the file name.

@@ -308,7 +308,7 @@ namespace ScnLauncher.Tests
             Assert.Contains("IconSize", a);
             Assert.Contains("TextSize", a);
             Assert.Contains("--config", a);
-            Assert.Matches(new Regex("<footer>[^<]*2026-12-11"), a);
+            Assert.Matches(new Regex("<footer>[^<]*2026-12-12"), a);
             Assert.DoesNotContain("data:image", a);
             // the section names of the column appear in the help text (translated)
             var r = Resx(code);
@@ -336,8 +336,8 @@ namespace ScnLauncher.Tests
         public void Version_changelog_history_and_readmes_say_3_9_0_0()
         {
             var props = Src("Directory.Build.props");
-            Assert.Contains("<Version>3.10.0.0</Version>", props);
-            Assert.Contains("MyAppExpectedVersion \"3.10.0.0\"", Src("Setup", "ScnLauncher_setup.iss"));
+            Assert.Contains("<Version>3.10.1.0</Version>", props);
+            Assert.Contains("MyAppExpectedVersion \"3.10.1.0\"", Src("Setup", "ScnLauncher_setup.iss"));
             var changes = Src("CHANGES.md");
             Assert.Contains("## 3.9.0.0", changes);
             Assert.Contains("BL-027", changes);

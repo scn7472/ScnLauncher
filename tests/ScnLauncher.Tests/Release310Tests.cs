@@ -63,41 +63,6 @@ namespace ScnLauncher.Tests
             Assert.DoesNotContain("ButtonCancel", x);
         }
 
-        [Fact]
-        public void The_three_bottom_buttons_are_in_one_uniform_row()
-        {
-            var x = Xaml();
-            var i = x.IndexOf("<UniformGrid Rows=\"1\" Columns=\"3\"", StringComparison.Ordinal);
-            Assert.True(i > 0);
-            var j = x.IndexOf("</UniformGrid>", i, StringComparison.Ordinal);
-            var block = x.Substring(i, j - i);
-            Assert.DoesNotContain("WrapPanel", block);
-            var order = new[] { "Resources.ButtonUpdateProfile", "Resources.ButtonSaveAsNewProfile", "Resources.ButtonExportConfig" }.Select(k => block.IndexOf(k, StringComparison.Ordinal)).ToArray();
-            Assert.True(order[0] > 0 && order[1] > order[0] && order[2] > order[1]);
-            Assert.Equal(3, Regex.Matches(block, "Style=\"\\{StaticResource ColBtnFill\\}\"").Count);
-            Assert.Equal(2, Regex.Matches(block, "Margin=\"0,0,6,0\"").Count);
-            Assert.Equal(1, Regex.Matches(block, "Margin=\"0\"").Count);
-            // the buttons exist nowhere else
-            foreach (var k in new[] { "Resources.ButtonUpdateProfile", "Resources.ButtonSaveAsNewProfile", "Resources.ButtonExportConfig" })
-                Assert.Equal(1, Regex.Matches(x, Regex.Escape(k)).Count);
-            Assert.Contains("Command=\"{Binding UpdateProfileCommand}\"", block);
-            Assert.Contains("IsEnabled=\"{Binding CanUpdateProfile}\"", block);
-            Assert.Contains("Click=\"ExportConfig_Click\"", block);
-        }
-
-        [Fact]
-        public void ColBtnFill_is_based_on_ColBtn_declared_after_it_and_has_no_max_width()
-        {
-            var x = Xaml();
-            var fill = Regex.Match(x, "<Style x:Key=\"ColBtnFill\".*?</Style>", RegexOptions.Singleline).Value;
-            Assert.Contains("BasedOn=\"{StaticResource ColBtn}\"", fill);
-            Assert.Contains("TextWrapping=\"Wrap\"", fill);
-            Assert.Contains("TextAlignment=\"Center\"", fill);
-            Assert.DoesNotContain("MaxWidth", fill);
-            Assert.True(x.IndexOf("x:Key=\"ColBtn\"", StringComparison.Ordinal) < x.IndexOf("x:Key=\"ColBtnFill\"", StringComparison.Ordinal));
-            Assert.True(x.IndexOf("x:Key=\"ColBtnFill\"", StringComparison.Ordinal) < x.IndexOf("<UniformGrid", StringComparison.Ordinal));
-        }
-
         // ---------- BL-031 title bar ----------
 
         [Fact]
@@ -168,7 +133,7 @@ namespace ScnLauncher.Tests
             Assert.Contains("--agent-help", a);
             Assert.Contains("--if-missing", a);
             Assert.Contains("<code>--row</code>", a);
-            Assert.Matches(new Regex("<footer>[^<]*2026-12-11"), a);
+            Assert.Matches(new Regex("<footer>[^<]*2026-12-12"), a);
             var file = code.Length == 0 ? "Resources.resx" : "Resources." + code + ".resx";
             var mode = XDocument.Parse(Src("ScnLauncher", "Properties", file)).Root!.Elements("data").Single(e => (string)e.Attribute("name")! == "LabelEditorModeLower").Element("value")!.Value;
             Assert.Contains("ScnLauncher v&lt;", a);
