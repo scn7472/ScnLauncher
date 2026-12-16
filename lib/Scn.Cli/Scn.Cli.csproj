@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Scn.Cli 0.10.0 from ScnToolPack (Gitea Public/ScnToolPack, tag v0.10.0, commit c54c070), copied unchanged into this repo (3.11):
+       command-line model (CliDef) and the help renderers (short, full and JSON help). MIT, Copyright (c) 2026 Stéphane CROCHON.
+       ScnLauncher does not reference ScnToolPack otherwise, so the sources are vendored instead of a sibling-repo project reference.
+       Built for netstandard2.0 (used by the net48 projects). Update by copying src\Scn.Cli and src\Shared\NullableAttributes.cs again. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>Scn.Cli</RootNamespace>
+    <AssemblyName>Scn.Cli</AssemblyName>
+    <Title>Scn.Cli (ScnToolPack 0.10.0)</Title>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

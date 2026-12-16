@@ -2,6 +2,18 @@
 
 Developer changelog (newest first). The user-facing summary shown by the installer is `Setup/history.txt`. ScnLauncher started as a refactored copy of an older personal project, CactusLauncher.
 
+## 3.11.0.0 — command-line help: --help, --help all, --help json
+
+Requested by Stéphane (2026-12-16), on top of 3.10.1.0. Backlog item SL-CLI-HELP.
+
+- **Help format (Scn.Cli):** `ScnLauncher.Cli.exe` now answers `--help` (short help), `--help all` (full English reference: commands, options, exit codes, formats, common mistakes) and `--help json` (machine-readable description, pure ASCII JSON) through the `Scn.Cli` library of ScnToolPack 0.10.0 (tag `v0.10.0`, commit `c54c070`). A command name limits the output (`add-app --help all`, `--help json add-app`); an unknown command exits 2. Help is answered before `--config` is read and nothing is read or written.
+- **`--agent-help` removed** (no alias): it exits 2 with the hint `--agent-help was removed; use --help all or --help json` on stderr.
+- **Scn.Cli vendored:** ScnLauncher did not reference ScnToolPack before, so the Scn.Cli 0.10.0 sources are copied unchanged into `lib\Scn.Cli` (netstandard2.0, MIT) and built as `Scn.Cli.dll`, installed next to `ScnLauncher.Cli.exe`. The old local `CliDef` copy and `AgentHelpRenderer` are removed; `LauncherCliDef` now builds a `Scn.Cli.CliDef` with every command, option, positional argument, exit code, format and mistake.
+- The other commands and options of `ScnLauncher.Cli` are unchanged (`--help` and `-h` now show the Scn.Cli short help instead of the System.CommandLine help).
+- Help: the English page describes the new help options; the 10 other languages only replace the option name `--agent-help` by `--help json` (`docs/` copy too). README updated.
+- Version 3.11.0.0 (a CLI option was removed: minor bump).
+- Tests: `HelpFormatTests` (replaces `AgentHelpTests`): the three help outputs, valid ASCII JSON listing every command, per-command help, `--agent-help` refused, no file access, culture independence, drift between the definition and the parser.
+
 ## 3.10.1.0 — stacked profile buttons
 
 Release asked by Stéphane (2026-12-12, t626u/t627u), on top of 3.10.0.0. Backlog item BL-053 (spec `SpecBot\ScnLauncher\spec-stacked-profile-buttons.md`).

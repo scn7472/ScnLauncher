@@ -135,7 +135,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li>安全対策: アプリを含む行の <code>remove-row</code> には <code>--confirm</code> が必要です。アイコンが 1 つもないファイルは書き込みません。最初の変更の前にファイルのコピーを <code>&lt;ファイル&gt;.bak</code> として残します。ファイルは 1 回の操作で置き換えます。読み込めないファイルは上書きしません。</li>
 <li><strong>実行中の ScnLauncher ウィンドウはコマンド ラインでの変更を認識せず</strong>、次の保存で上書きします。先にウィンドウを閉じるか、ウィンドウが使っていないファイルに <code>--config</code> を使ってください。</li>
 <li>終了コード: 0 正常、1 エラーまたは起動失敗、2 使用法エラー、3 見つからない、4 拒否、6 設定ファイルが無効または書き込み不可、7 名前があいまい、130 キャンセル。</li>
-<li>3.10 の新機能: <code>add-app</code> で <code>--row</code> が不要になりました（省略すると最初の行に、ファイルに行がなければ名前のない新しい行に追加されます）。<code>--if-missing</code> は、同じパスの項目がどれかの行に既にあれば何もしません（終了コード 0、「already present」。<code>--json</code> では結果に <code>"added": false</code> が入ります）。<code>--icon</code> はありません。アイコンは対象ファイルから取得されます。<code>ScnLauncher.Cli.exe --agent-help [コマンド]</code> は、スクリプトや AI エージェント向けの英語の簡潔な要約を表示します。</li>
+<li>3.10 の新機能: <code>add-app</code> で <code>--row</code> が不要になりました（省略すると最初の行に、ファイルに行がなければ名前のない新しい行に追加されます）。<code>--if-missing</code> は、同じパスの項目がどれかの行に既にあれば何もしません（終了コード 0、「already present」。<code>--json</code> では結果に <code>"added": false</code> が入ります）。<code>--icon</code> はありません。アイコンは対象ファイルから取得されます。<code>ScnLauncher.Cli.exe --help json [コマンド]</code> は、スクリプトや AI エージェント向けの英語の簡潔な要約を表示します。</li>
 </ul>
 <h2 id="settings-column">設定列、サイズ、Windows と同時に起動、ほかの構成 (3.8、3.9)</h2>
 <ul>

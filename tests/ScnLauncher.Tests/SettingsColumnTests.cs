@@ -336,8 +336,8 @@ namespace ScnLauncher.Tests
         public void Version_changelog_history_and_readmes_say_3_9_0_0()
         {
             var props = Src("Directory.Build.props");
-            Assert.Contains("<Version>3.10.1.0</Version>", props);
-            Assert.Contains("MyAppExpectedVersion \"3.10.1.0\"", Src("Setup", "ScnLauncher_setup.iss"));
+            Assert.Contains("<Version>3.11.0.0</Version>", props);
+            Assert.Contains("MyAppExpectedVersion \"3.11.0.0\"", Src("Setup", "ScnLauncher_setup.iss"));
             var changes = Src("CHANGES.md");
             Assert.Contains("## 3.9.0.0", changes);
             Assert.Contains("BL-027", changes);

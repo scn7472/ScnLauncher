@@ -4,6 +4,11 @@ ScnLauncher - version history
 ScnLauncher is a small desktop launcher for Windows: a compact, borderless window with your shortcuts arranged in rows.
 Settings are stored per user in %AppData%\ScnLauncher\settings.json and are kept when you uninstall or upgrade.
 
+3.11.0.0 - new command-line help
+--------------------------------
+
+- ScnLauncher.Cli.exe: --help (short), --help all (full reference) and --help json (machine-readable) replace --agent-help.
+
 3.10.1.0 - stacked profile buttons
 ----------------------------------
 

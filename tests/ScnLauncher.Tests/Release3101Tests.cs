@@ -80,10 +80,10 @@ namespace ScnLauncher.Tests
         public void Version_changelog_history_readmes_and_setup_say_3_10_1_0()
         {
             var props = Src("Directory.Build.props");
-            Assert.Contains("<AssemblyVersion>3.10.1.0</AssemblyVersion>", props);
-            Assert.Contains("<FileVersion>3.10.1.0</FileVersion>", props);
-            Assert.Contains("<Version>3.10.1.0</Version>", props);
-            Assert.Contains("#define MyAppExpectedVersion \"3.10.1.0\"", Src("Setup", "ScnLauncher_setup.iss"));
+            Assert.Contains("<AssemblyVersion>3.11.0.0</AssemblyVersion>", props);
+            Assert.Contains("<FileVersion>3.11.0.0</FileVersion>", props);
+            Assert.Contains("<Version>3.11.0.0</Version>", props);
+            Assert.Contains("#define MyAppExpectedVersion \"3.11.0.0\"", Src("Setup", "ScnLauncher_setup.iss"));
             var ch = Src("CHANGES.md");
             Assert.True(ch.IndexOf("## 3.10.1.0", StringComparison.Ordinal) >= 0);
             Assert.True(ch.IndexOf("## 3.10.1.0", StringComparison.Ordinal) < ch.IndexOf("## 3.10.0.0", StringComparison.Ordinal));

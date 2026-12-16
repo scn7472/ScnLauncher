@@ -22,6 +22,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- 3.11: Scn.Cli (ScnToolPack 0.10.0), vendored in lib\Scn.Cli -->
+    <ProjectReference Include="..\lib\Scn.Cli\Scn.Cli.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <InternalsVisibleTo Include="ScnLauncher" />
     <InternalsVisibleTo Include="ScnLauncher.Cli" />
     <InternalsVisibleTo Include="ScnLauncher.Tests" />

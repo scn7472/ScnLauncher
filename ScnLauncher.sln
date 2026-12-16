@@ -13,6 +13,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScnLauncher.Tests", "tests\ScnLauncher.Tests\ScnLauncher.Tests.csproj", "{2B8FA128-14EF-48BB-822F-CE9DE749BB38}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "lib", "lib", "{3A8DF596-E814-FECC-DD4B-D8EF8AAC1A0D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Scn.Cli", "lib\Scn.Cli\Scn.Cli.csproj", "{5BF5D900-E506-4DC9-939F-22E87D1C13B5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -71,12 +75,25 @@ Global
 		{2B8FA128-14EF-48BB-822F-CE9DE749BB38}.Release|x64.Build.0 = Release|Any CPU
 		{2B8FA128-14EF-48BB-822F-CE9DE749BB38}.Release|x86.ActiveCfg = Release|Any CPU
 		{2B8FA128-14EF-48BB-822F-CE9DE749BB38}.Release|x86.Build.0 = Release|Any CPU
+		{5BF5D900-E506-4DC9-939F-22E87D1C13B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5BF5D900-E506-4DC9-939F-22E87D1C13B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5BF5D900-E506-4DC9-939F-22E87D1C13B5}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{5BF5D900-E506-4DC9-939F-22E87D1C13B5}.Debug|x64.Build.0 = Debug|Any CPU
+		{5BF5D900-E506-4DC9-939F-22E87D1C13B5}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{5BF5D900-E506-4DC9-939F-22E87D1C13B5}.Debug|x86.Build.0 = Debug|Any CPU
+		{5BF5D900-E506-4DC9-939F-22E87D1C13B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5BF5D900-E506-4DC9-939F-22E87D1C13B5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5BF5D900-E506-4DC9-939F-22E87D1C13B5}.Release|x64.ActiveCfg = Release|Any CPU
+		{5BF5D900-E506-4DC9-939F-22E87D1C13B5}.Release|x64.Build.0 = Release|Any CPU
+		{5BF5D900-E506-4DC9-939F-22E87D1C13B5}.Release|x86.ActiveCfg = Release|Any CPU
+		{5BF5D900-E506-4DC9-939F-22E87D1C13B5}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{2B8FA128-14EF-48BB-822F-CE9DE749BB38} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{5BF5D900-E506-4DC9-939F-22E87D1C13B5} = {3A8DF596-E814-FECC-DD4B-D8EF8AAC1A0D}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {0161AF4D-D12A-4F91-AA47-985F1B2D61EB}

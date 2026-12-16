@@ -68,8 +68,6 @@ namespace ScnLauncher.Cli
         };
         readonly Option<bool> _json = new Option<bool>("--json") { Description = "Write the result as JSON (UTF-8, schemaVersion 1).", Recursive = true };
         readonly Option<bool> _quiet = new Option<bool>("--quiet", "-q") { Description = "No warnings on stderr (errors are still written).", Recursive = true };
-        // 3.10 (BL-035): handled in Run() before anything else; declared so that --help and the drift test see it.
-        readonly Option<bool> _agentHelp = new Option<bool>("--agent-help") { Description = "Print a compact English summary for AI agents and scripts (optionally followed by a command name) and exit 0. Reads and writes nothing.", Recursive = true };
 
         Option<bool> DryRun() => new Option<bool>("--dry-run") { Description = "Show what would change (or start) and write nothing." };
         Option<string?> RowOpt(string description, bool required = false) =>
@@ -87,7 +85,6 @@ namespace ScnLauncher.Cli
             root.Add(_config);
             root.Add(_json);
             root.Add(_quiet);
-            root.Add(_agentHelp);
 
             var list = new Command("list", "Show the rows with their apps, and which rows the active set shows.");
             var lRows = new Option<bool>("--rows") { Description = "Rows only (no apps)." };
@@ -168,15 +165,10 @@ namespace ScnLauncher.Cli
         public int Run(string[] args)
         {
             args ??= Array.Empty<string>();
-            // 3.10 (BL-035): --agent-help is answered first, before --config is extracted, any file is read or anything is written.
-            var help = Array.FindIndex(args, a => string.Equals(a, "--agent-help", StringComparison.OrdinalIgnoreCase));
-            if (help >= 0)
-            {
-                string? topic = null;
-                for (int i = help + 1; i < args.Length; i++) if (!args[i].StartsWith("-", StringComparison.Ordinal)) { topic = args[i]; break; }
-                _out.Write(AgentHelpRenderer.Render(LauncherCliDef.Create(), Version, topic));
-                return ExitCodes.Ok;
-            }
+            // 3.11: --help (short), --help all, --help json (Scn.Cli, ScnToolPack 0.10.0) and the removed --agent-help (exit 2 with a hint)
+            // are answered first, before --config is extracted, any file is read or anything is written.
+            if (Scn.Cli.HelpCli.TryHandle(args, LauncherCliDef.Create(Version), _out, _err, out var helpExit))
+                return helpExit;
             var wantsJson = args.Any(a => string.Equals(a, "--json", StringComparison.OrdinalIgnoreCase));
             if (!StartupOptions.TryExtract(args, out var options, out var rest, out var configError))
                 return Fail(wantsJson, ExitCodes.Usage, configError);
