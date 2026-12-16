@@ -254,10 +254,11 @@ namespace ScnLauncher.Tests
         {
             Assert.Equal(0, App().Run(new[] { "-h" }));
             var h = Out();
-            foreach (var c in new[] { "list", "add-app", "remove-app", "add-row", "remove-row", "use-set", "launch", "--config", "--json", "--quiet", "--version" })
+            // 3.11: -h shows the Scn.Cli short help (commands, global options, exit codes); --version is still accepted by System.CommandLine.
+            foreach (var c in new[] { "list", "add-app", "remove-app", "add-row", "remove-row", "use-set", "launch", "--config", "--json", "--quiet", "Exit codes:" })
                 Assert.Contains(c, h);
-            Assert.Contains("English only", h);
-            Assert.Contains("ScnLauncher.exe --lang <code>", h);
+            Assert.Contains("Full reference: ScnLauncher.Cli --help all", h);
+            Assert.Equal(0, App().Run(new[] { "--version" }));
             Assert.Equal(0, App().Run(new[] { "remove-row", "--help" }));
             Assert.Contains("--confirm", Out());
         }

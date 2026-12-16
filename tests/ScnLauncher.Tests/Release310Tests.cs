@@ -130,7 +130,7 @@ namespace ScnLauncher.Tests
             Assert.Equal(a, Src("docs", "help." + c + ".html"));
             Assert.DoesNotContain(RemovedPhrase[code], a);
             Assert.Contains("(3.10)</h2>", a);
-            Assert.Contains("--agent-help", a);   // 3.10 text kept: the old option is named as replaced
+            Assert.Contains("--help json", a);   // 3.11: --agent-help replaced by --help json in every language
             Assert.Contains("--if-missing", a);
             Assert.Contains("<code>--row</code>", a);
             Assert.Matches(new Regex("<footer>[^<]*2026-12-12"), a);
