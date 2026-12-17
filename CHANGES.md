@@ -2,6 +2,19 @@
 
 Developer changelog (newest first). The user-facing summary shown by the installer is `Setup/history.txt`. ScnLauncher started as a refactored copy of an older personal project, CactusLauncher.
 
+## 3.13.0.0-beta1 — Edit-mode panel in a sister window (beta, branch feature/edit-sister)
+
+Approved by Stéphane (2026-12-17, spec r2 Part B), on top of 3.12.0.0. Backlog item SL-EDIT-SISTER. Beta: to be merged into the main line after Stéphane validates it.
+
+- **Edit-mode panel (R18-R20):** new window `EditPanelWindow` (owned by the main window: no taskbar button, stays above it, closes with it; borderless, not resizable, sized to its content, transparent until placed). It holds the former Edit bar (title, file name, Add row, Start another configuration, Help, Exit) and the settings column (unchanged, 250 DIPs, scrolls when taller than the screen). The header close button leaves Edit mode (it replaces the Exit-edit button). Its handlers forward to `ShellWindow`, which keeps the logic. The main window shows only its rows; `BodyGrid` is gone.
+- **No window shift:** `EditModeShift` (3.9.1) and its tests are removed; `LeftForSave` is the window position or a held screen-safe correction (3.12).
+- **Placement (R21/R22):** pure `SisterPlacement` (Core, physical pixels): left, right, below, above with an 8 DIP gap inside the working area of the main window's monitor; if no side fits, the side with the most room, clamped (may overlap). The panel keeps its offset when the main window moves (clamped) and is placed again when either window changes size, unless the user dragged it by its header (B-G1: then the new offset is kept). Not saved.
+- **Leaving Edit mode (R24/R25):** closing the panel (Alt+F4) or Esc in either window runs `ExitEditCommand` (discard question for unsaved visibility changes). Esc in a row-name box keeps its own meaning.
+- **Instance colour (R26/R27, G16):** 3 px frame on the main window (instead of 2 px white) and on the panel, colour from `InstanceColor`: FNV-1a (32-bit) of the upper-case full configuration path (slashes normalized) into six colours; `SystemColors.HighlightBrush` in high contrast.
+- Version 3.13.0.0 (file and assembly), `<Version>3.13.0.0-beta1</Version>` (shown in the Edit-mode title); setup `ScnLauncher_setup_3.13.0.0-beta1.exe` through `MyAppVersionSuffix` in the setup script.
+- Help: English and French (new section, Edit-mode sentence updated). `help-edit-mode.png` not retaken.
+- Tests: `EditSisterTests` (placement on fake layouts, FNV-1a reference values, colour stability, source checks); column and Edit-bar tests read `EditPanelWindow.xaml` through `EditUiXaml`.
+
 ## 3.12.0.0 — screen-safe position, close badge, empty-window hint, no resize grips
 
 Approved by Stéphane (2026-12-17, spec r2 `SPEC-3.12-screen-safe-and-edit-panel.md`, Part A), on top of 3.11.0.0. Backlog items SL-SCREEN-SAFE, SL-CLOSE-X, SL-EMPTY-HINT, and G12.

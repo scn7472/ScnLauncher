@@ -24,7 +24,7 @@ namespace ScnLauncher.Tests
 
         static string Block()
         {
-            var x = Src("ScnLauncher", "Views", "ShellWindow.xaml");
+            var x = EditUiXaml.Text();
             var first = x.IndexOf(Keys[0], StringComparison.Ordinal);
             var start = x.LastIndexOf("<StackPanel Margin=\"0,4,0,0\">", first, StringComparison.Ordinal);
             Assert.True(start > 0, "stacked StackPanel not found");
@@ -49,14 +49,14 @@ namespace ScnLauncher.Tests
             Assert.Contains("IsEnabled=\"{Binding CanUpdateProfile}\"", block);
             Assert.Contains("Command=\"{Binding SaveAsNewProfileCommand}\"", block);
             Assert.Contains("Click=\"ExportConfig_Click\"", block);
-            var x = Src("ScnLauncher", "Views", "ShellWindow.xaml");
+            var x = EditUiXaml.Text();
             foreach (var k in Keys) Assert.Equal(1, Regex.Matches(x, Regex.Escape(k)).Count);
         }
 
         [Fact]
         public void The_one_row_style_and_grid_are_gone_and_ColBtn_has_no_max_width()
         {
-            var x = Src("ScnLauncher", "Views", "ShellWindow.xaml");
+            var x = EditUiXaml.Text();
             Assert.DoesNotContain("ColBtnFill", x);
             Assert.DoesNotContain("<UniformGrid", x);
             var colBtn = Regex.Match(x, "<Style x:Key=\"ColBtn\".*?</Style>", RegexOptions.Singleline).Value;
@@ -69,7 +69,7 @@ namespace ScnLauncher.Tests
         [Fact]
         public void Strings_and_commands_are_unchanged_and_the_column_stays_opaque_250_wide()
         {
-            var x = Src("ScnLauncher", "Views", "ShellWindow.xaml");
+            var x = EditUiXaml.Text();
             var tag = Regex.Match(x, "<Border x:Name=\"SettingsRow\"[^>]*>", RegexOptions.Singleline).Value;
             Assert.Contains("Background=\"#FF2A2A2A\"", tag);
             Assert.Contains("Width=\"250\"", tag);
@@ -82,7 +82,7 @@ namespace ScnLauncher.Tests
             var props = Src("Directory.Build.props");
             Assert.Contains("<AssemblyVersion>" + TestVersion.Current + "</AssemblyVersion>", props);
             Assert.Contains("<FileVersion>" + TestVersion.Current + "</FileVersion>", props);
-            Assert.Contains("<Version>" + TestVersion.Current + "</Version>", props);
+            Assert.Contains("<Version>" + TestVersion.Informational + "</Version>", props);
             Assert.Contains("#define MyAppExpectedVersion \"" + TestVersion.Current + "\"", Src("Setup", "ScnLauncher_setup.iss"));
             var ch = Src("CHANGES.md");
             Assert.True(ch.IndexOf("## 3.10.1.0", StringComparison.Ordinal) >= 0);

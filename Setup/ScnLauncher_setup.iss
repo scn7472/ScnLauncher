@@ -14,7 +14,9 @@
 ; Version read from the compiled exe (AssemblyVersion/FileVersion in the .csproj)
 #define MyAppVersion GetVersionNumbersString(MyAppSourceDir + "\" + MyAppExeName)
 ; Expected version (keep in sync with the .csproj): compilation stops if the Release exe has another version
-#define MyAppExpectedVersion "3.12.0.0"
+#define MyAppExpectedVersion "3.13.0.0"
+; 3.13 beta (feature/edit-sister): pre-release suffix of the setup file name and of the displayed version; empty for a release.
+#define MyAppVersionSuffix "-beta1"
 #if MyAppVersion != MyAppExpectedVersion
   #error ScnLauncher.exe version does not match MyAppExpectedVersion - rebuild Release first
 #endif
@@ -28,7 +30,7 @@
 AppId={{6B1E4C2A-3F8D-4A7B-9C51-2D7E8F0A4B63}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
-AppVerName={#MyAppName} {#MyAppVersion}
+AppVerName={#MyAppName} {#MyAppVersion}{#MyAppVersionSuffix}
 AppPublisher={#MyAppPublisher}
 AppCopyright=Copyright (c) 2026 {#MyAppPublisher}
 VersionInfoCompany={#MyAppPublisher}
@@ -47,7 +49,7 @@ LicenseFile=..\LICENSE
 UninstallDisplayIcon={app}\{#MyAppExeName}
 SetupIconFile=..\ScnLauncher\ScnLauncher.ico
 OutputDir={#MyAppOutputDir}
-OutputBaseFilename={#MyAppName}_setup_{#MyAppVersion}
+OutputBaseFilename={#MyAppName}_setup_{#MyAppVersion}{#MyAppVersionSuffix}
 WizardStyle=modern
 Compression=lzma2
 SolidCompression=yes

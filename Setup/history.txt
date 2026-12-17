@@ -4,6 +4,14 @@ ScnLauncher - version history
 ScnLauncher is a small desktop launcher for Windows: a compact, borderless window with your shortcuts arranged in rows.
 Settings are stored per user in %AppData%\ScnLauncher\settings.json and are kept when you uninstall or upgrade.
 
+3.13.0.0-beta1 - Edit-mode panel (beta, branch feature/edit-sister)
+--------------------------------------------------------------------
+
+- In Edit mode the window no longer grows or moves: the settings and the Edit-mode buttons are in a separate panel next to the window, always inside the screen, which follows the window.
+- Drag the panel by its header to put it elsewhere. Close it, or press Esc, to leave Edit mode.
+- In Edit mode the window and its panel have a frame in the colour of the configuration, so several ScnLauncher windows can be told apart.
+- Help updated in English and French.
+
 3.12.0.0 - window always on screen, close button, empty-window hint
 -------------------------------------------------------------------
 

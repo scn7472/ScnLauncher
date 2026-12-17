@@ -129,7 +129,7 @@ namespace ScnLauncher.Tests
             Assert.True(t.FileName.Length > 80);
         }
 
-        static string Xaml() => File.ReadAllText(Path.Combine(RepoDir("Views"), "ShellWindow.xaml"), Encoding.UTF8);
+        static string Xaml() => EditUiXaml.Text(); // 3.13 beta: main window + Edit-mode panel
 
         [Fact]
         public void Title_bar_shows_the_file_name_after_Edit_mode_with_ellipsis_and_a_path_tooltip()
@@ -166,7 +166,7 @@ namespace ScnLauncher.Tests
             var props = File.ReadAllText(Path.Combine(root, "Directory.Build.props"), Encoding.UTF8);
             Assert.Contains("<AssemblyVersion>" + TestVersion.Current + "</AssemblyVersion>", props);
             Assert.Contains("<FileVersion>" + TestVersion.Current + "</FileVersion>", props);
-            Assert.Contains("<Version>" + TestVersion.Current + "</Version>", props);
+            Assert.Contains("<Version>" + TestVersion.Informational + "</Version>", props);
             var iss = File.ReadAllText(Path.Combine(root, "Setup", "ScnLauncher_setup.iss"), Encoding.UTF8);
             Assert.Contains("#define MyAppExpectedVersion \"" + TestVersion.Current + "\"", iss);
         }

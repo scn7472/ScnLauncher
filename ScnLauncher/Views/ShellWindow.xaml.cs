@@ -60,8 +60,6 @@ namespace ScnLauncher.Views
             _vm = vm;
             DataContext = vm;
             InitializeComponent();
-            // 3.9: the column never makes the window taller than the screen; it scrolls instead.
-            SettingsRow.MaxHeight = Math.Max(200, SystemParameters.WorkArea.Height - 40);
             Left = vm.Left;
             Top = vm.Top;
             vm.RequestName = (title, initial) => InputDialog.Ask(this, title, Lang.LabelSetName, initial);
@@ -79,9 +77,9 @@ namespace ScnLauncher.Views
                 // 3.8 (BL-020): the Start with Windows box mirrors the Startup folder each time the settings are shown.
                 if (ev.PropertyName == nameof(ShellViewModel.IsEditMode) && vm.IsEditMode)
                     RefreshStartupCheck();
-                // 3.9.1: the window moves left when the settings column appears, and back when it disappears.
+                // 3.13 beta (SL-EDIT-SISTER): the Edit-mode panel opens next to the window and closes with Edit mode; the window does not move.
                 if (ev.PropertyName == nameof(ShellViewModel.IsEditMode))
-                    OnEditModePosition(vm.IsEditMode);
+                    OnEditModeChanged(vm.IsEditMode);
             };
             // The shortcut can be removed outside the program while Edit mode is open: show the real state when coming back.
             Activated += (_, __) => { if (_vm.IsEditMode) RefreshStartupCheck(); };
@@ -97,6 +95,8 @@ namespace ScnLauncher.Views
             Microsoft.Win32.SystemEvents.DisplaySettingsChanged += OnDisplaySettingsChanged;
             Closed += (_, __) => Microsoft.Win32.SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;
             MouseLeave += (_, __) => HideCloseBadge();
+            // 3.13 beta (R22): the panel follows size changes of the window (rows added, icons dropped, sizes changed).
+            SizeChanged += (_, __) => FollowMain(resized: true);
             vm.PropertyChanged += (_, ev) => { if (ev.PropertyName == nameof(ShellViewModel.IsEditMode)) HideCloseBadge(); };
         }
 
@@ -134,7 +134,7 @@ namespace ScnLauncher.Views
                 if (target == null) return;
                 var t = target.Value;
                 if (t.Left == rect.Value.Left && t.Top == rect.Value.Top) return;
-                if (!firstRun) _saved.Correcting(_editShift.SavedLeft(Left), Top);
+                if (!firstRun) _saved.Correcting(Left, Top);
                 Monitors.MoveTo(h, t.Left, t.Top);
             }
             catch (Exception)
@@ -219,74 +219,162 @@ namespace ScnLauncher.Views
                 restoreIcons = answer == MessageBoxResult.Yes;
             }
             Persist();
+            ClosePanel();
             Shell32.UnregisterHotKey(new WindowInteropHelper(this).Handle, HkRaise);
             if (restoreIcons) DesktopIcons.SetVisible(true);
         }
 
         void Window_Moved(object sender, EventArgs e)
         {
-            // 3.9.1: while Edit mode has shifted the window left, the saved position is the Normal-mode one.
+            // 3.13 beta: the window no longer moves in Edit mode; LeftForSave/TopForSave only keep a held screen-safe correction (3.12).
             _vm.Left = LeftForSave;
             _vm.Top = TopForSave;
             Persist();
+            FollowMain(resized: false);
         }
 
-        readonly EditModeShift _editShift = new EditModeShift();
-        double _rowsOffsetBeforeEdit;
-        bool _shiftPending;
-
         /// <summary>
-        /// 3.9.1: the window left that belongs in the settings file. In Edit mode the window may be shifted left by the settings column;
-        /// this is the unshifted (Normal-mode) position. Every save goes through <c>App.Snapshot</c>, which uses this value.
+        /// The window left that belongs in the settings file: the window position, or the position read at start while a screen-safe
+        /// correction is held (3.12). Every save goes through <c>App.Snapshot</c>, which uses this value. 3.13 beta: Edit mode no longer
+        /// shifts the window (the 3.9.1 shift logic is removed).
         /// </summary>
-        public double LeftForSave => _saved.Left(_editShift.SavedLeft(Left));
+        public double LeftForSave => _saved.Left(Left);
 
         /// <summary>3.12: the window top that belongs in the settings file (the position read at start while a correction is held).</summary>
         public double TopForSave => _saved.Top(Top);
 
-        /// <summary>Horizontal offset in DIPs of the rows (<see cref="GroupsHost"/>) from the left edge of the window.</summary>
-        double RowsOffset() => GroupsHost.TranslatePoint(new Point(0, 0), this).X;
+        // ---------- 3.13 beta (SL-EDIT-SISTER): Edit-mode panel ----------
 
-        /// <summary>Left edge, in DIPs, of the working area of the monitor the window is on (physical pixels converted with the window DPI).</summary>
-        double WorkAreaLeftDip()
+        EditPanelWindow? _panel;
+        int _panelOffsetX, _panelOffsetY;   // panel minus window, physical pixels, while locked
+        bool _panelPlaced;
+
+        /// <summary>The Edit-mode panel while it is open (null in Normal mode).</summary>
+        internal EditPanelWindow? Panel => _panel;
+
+        void OnEditModeChanged(bool editing)
         {
-            var h = new WindowInteropHelper(this).Handle;
-            var px = System.Windows.Forms.Screen.FromHandle(h).WorkingArea.Left;
-            var src = PresentationSource.FromVisual(this);
-            double scale = src?.CompositionTarget?.TransformFromDevice.M11 ?? 1.0;
-            return px * scale;
+            if (editing) OpenPanel();
+            else ClosePanel();
+        }
+
+        void OpenPanel()
+        {
+            if (_panel != null) return;
+            _panelPlaced = false;
+            _panel = new EditPanelWindow(this, _vm, InstanceBrush());
+            // R21: never taller than the working area; the settings scroll instead (as the 3.9 column did).
+            _panel.SettingsRow.MaxHeight = Math.Max(200, SystemParameters.WorkArea.Height - 160);
+            _panel.SizeChanged += (_, __) => FollowMain(resized: true);
+            _panel.ContentRendered += (_, __) => PlacePanel();
+            _panel.Show();
+            RefreshStartupCheck();
+        }
+
+        void ClosePanel()
+        {
+            var p = _panel;
+            _panel = null;
+            p?.CloseNow();
+        }
+
+        /// <summary>Called by the panel (close button, Alt+F4, Esc): leaves Edit mode, asking about unsaved visibility changes.</summary>
+        internal void LeaveEditMode()
+        {
+            if (_vm.ExitEditCommand.CanExecute(null)) _vm.ExitEditCommand.Execute(null);
+        }
+
+        /// <summary>B-G1: the user dragged the panel: keep its new offset from the window.</summary>
+        internal void PanelMovedByUser() => RememberPanelOffset();
+
+        /// <summary>R21: first placement, on the first side that fits (left, right, below, above), then shown.</summary>
+        void PlacePanel()
+        {
+            if (_panel == null) return;
+            try
+            {
+                var p = _panel;
+                var ph = new WindowInteropHelper(p).Handle;
+                var main = Monitors.WindowRect(new WindowInteropHelper(this).Handle);
+                var size = Monitors.WindowRect(ph);
+                var monitors = Monitors.All();
+                if (main != null && size != null && monitors.Count > 0)
+                {
+                    var m = ScreenPlacement.Nearest(main.Value, monitors)!;
+                    int gap = (int)Math.Round(SisterPlacement.GapDip * m.Scale);
+                    var r = SisterPlacement.Place(main.Value, size.Value.Width, size.Value.Height, m.WorkArea, gap, out _);
+                    Monitors.MoveTo(ph, r.Left, r.Top);
+                    _panelOffsetX = r.Left - main.Value.Left;
+                    _panelOffsetY = r.Top - main.Value.Top;
+                }
+            }
+            catch (Exception)
+            {
+                // Best effort: the panel stays where WPF put it.
+            }
+            _panelPlaced = true;
+            _panel.Opacity = 1;
         }
 
         /// <summary>
-        /// 3.9.1: called when Edit mode is entered or left (the settings column appears or disappears on the left of the rows).
-        /// Entering: the rows offset inside the window is remembered now, before the column is laid out; the shift is applied after layout.
-        /// Leaving: the window is moved back right by the offset that was applied.
+        /// R22: keeps the panel locked to the window. A move keeps the offset (clamped into the working area); a size change places
+        /// the panel again, unless the user dragged it (then the offset is kept).
         /// </summary>
-        void OnEditModePosition(bool entering)
+        void FollowMain(bool resized)
         {
-            if (entering)
+            if (_panel == null || !_panelPlaced) return;
+            if (resized && !_panel.MovedByUser)
             {
-                if (_editShift.IsShifted || _shiftPending) return;
-                _rowsOffsetBeforeEdit = RowsOffset();
-                _shiftPending = true;
-                Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ContextIdle, new Action(ApplyEnterShift));
+                PlacePanel();
+                return;
             }
-            else
+            try
             {
-                _shiftPending = false;
-                if (!_editShift.IsShifted) return;
-                Left = _editShift.Leave(Left);
+                var ph = new WindowInteropHelper(_panel).Handle;
+                var main = Monitors.WindowRect(new WindowInteropHelper(this).Handle);
+                var size = Monitors.WindowRect(ph);
+                var monitors = Monitors.All();
+                if (main == null || size == null || monitors.Count == 0) return;
+                var m = ScreenPlacement.Nearest(main.Value, monitors)!;
+                var r = SisterPlacement.Follow(main.Value, _panelOffsetX, _panelOffsetY, size.Value.Width, size.Value.Height, m.WorkArea);
+                if (r.Left != size.Value.Left || r.Top != size.Value.Top) Monitors.MoveTo(ph, r.Left, r.Top);
+            }
+            catch (Exception)
+            {
+                // Best effort.
             }
         }
 
-        void ApplyEnterShift()
+        void RememberPanelOffset()
         {
-            if (!_shiftPending) return;
-            _shiftPending = false;
-            if (!_vm.IsEditMode || _editShift.IsShifted) return;
-            UpdateLayout();
-            double desired = RowsOffset() - _rowsOffsetBeforeEdit;
-            Left = _editShift.Enter(Left, WorkAreaLeftDip(), desired);
+            if (_panel == null) return;
+            var main = Monitors.WindowRect(new WindowInteropHelper(this).Handle);
+            var panel = Monitors.WindowRect(new WindowInteropHelper(_panel).Handle);
+            if (main == null || panel == null) return;
+            _panelOffsetX = panel.Value.Left - main.Value.Left;
+            _panelOffsetY = panel.Value.Top - main.Value.Top;
+        }
+
+        /// <summary>
+        /// R26/R27: Edit-mode frame colour of this instance, from a stable hash of the configuration file path (<see cref="InstanceColor"/>);
+        /// the system highlight colour in high contrast.
+        /// </summary>
+        internal static Brush InstanceBrush()
+        {
+            if (SystemParameters.HighContrast) return SystemColors.HighlightBrush;
+            var path = (System.Windows.Application.Current as App)?.ActiveConfigPath;
+            var b = new SolidColorBrush((Color)ColorConverter.ConvertFromString(InstanceColor.For(path)));
+            b.Freeze();
+            return b;
+        }
+
+        /// <summary>R25: Esc leaves Edit mode (a row-name box handles its own Esc first).</summary>
+        void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.Escape || e.Handled || !_vm.IsEditMode) return;
+            if (e.OriginalSource is TextBox) return;
+            e.Handled = true;
+            LeaveEditMode();
         }
 
         const int WmActivate = 0x0006;
@@ -397,8 +485,9 @@ namespace ScnLauncher.Views
             {
                 // 3.10 (BL-045): the background colour and opacity apply live in Edit mode too.
                 Chrome.Background = ColorText.ToBrush(_vm.BackgroundColor, _vm.BackgroundOpacity);
-                Chrome.BorderBrush = Brushes.White;
-                Chrome.BorderThickness = new Thickness(2);
+                // 3.13 beta (R26): 3 px frame in the colour of this instance (same as the panel's frame).
+                Chrome.BorderBrush = InstanceBrush();
+                Chrome.BorderThickness = new Thickness(3);
                 GroupsHost.Margin = new Thickness(0);
             }
             else
@@ -410,13 +499,13 @@ namespace ScnLauncher.Views
             }
         }
 
-        void WindowColor_Click(object sender, RoutedEventArgs e)
+        internal void WindowColor_Click(object sender, RoutedEventArgs e)
         {
             var c = PickColor(_vm.BackgroundColor);
             if (c != null) _vm.BackgroundColor = c;
         }
 
-        void RowColor_Click(object sender, RoutedEventArgs e)
+        internal void RowColor_Click(object sender, RoutedEventArgs e)
         {
             var c = PickColor(_vm.RowBackgroundColor);
             if (c != null) _vm.RowBackgroundColor = c;
@@ -454,7 +543,7 @@ namespace ScnLauncher.Views
         /// <c>WindowIcon</c>, used by the shortcut) and, optionally, removes the exported rows from the
         /// running configuration once the file and the shortcut are both written.
         /// </summary>
-        void ExportConfig_Click(object sender, RoutedEventArgs e)
+        internal void ExportConfig_Click(object sender, RoutedEventArgs e)
         {
             if (!(System.Windows.Application.Current is App app)) return;
             var exeDir = Path.GetDirectoryName(ConfigExport.ExePath) ?? AppDomain.CurrentDomain.BaseDirectory;
@@ -566,12 +655,13 @@ namespace ScnLauncher.Views
             try
             {
                 if (!(System.Windows.Application.Current is App app)) return;
-                StartupCheck.IsChecked = StartupToggle.IsEnabled(app.ActiveConfigPath, SettingsStore.DefaultPath,
+                if (_panel == null) return;
+                _panel.StartupCheck.IsChecked = StartupToggle.IsEnabled(app.ActiveConfigPath, SettingsStore.DefaultPath,
                     ConfigExport.ReadStartupShortcuts(ConfigExport.StartupFolder));
             }
             catch (Exception)
             {
-                StartupCheck.IsChecked = false;
+                if (_panel != null) _panel.StartupCheck.IsChecked = false;
             }
         }
 
@@ -579,10 +669,10 @@ namespace ScnLauncher.Views
         /// 3.8 (BL-020): ticking creates the Startup shortcut (<c>--config</c> of this configuration, its own icon); unticking
         /// removes that one shortcut and keeps the configuration. The box is then set again from the disk, so it never shows a state that is not real.
         /// </summary>
-        void StartupCheck_Click(object sender, RoutedEventArgs e)
+        internal void StartupCheck_Click(object sender, RoutedEventArgs e)
         {
             if (!(System.Windows.Application.Current is App app)) return;
-            var wanted = StartupCheck.IsChecked == true;
+            var wanted = (sender as CheckBox)?.IsChecked == true;
             try
             {
                 StartupToggle.Apply(app.ActiveConfigPath, SettingsStore.DefaultPath, wanted, ConfigExport.StartupFolder,
@@ -598,7 +688,7 @@ namespace ScnLauncher.Views
             RefreshStartupCheck();
         }
 
-        void StartOtherConfigs_Click(object sender, RoutedEventArgs e) => StartOtherConfigs();
+        internal void StartOtherConfigs_Click(object sender, RoutedEventArgs e) => StartOtherConfigs();
 
         /// <summary>
         /// 3.8 (BL-021): lists the other configurations (same folder as this one, and the default folder) with check boxes and

@@ -23,7 +23,7 @@ namespace ScnLauncher.Tests
 
         static string Src(params string[] parts) => File.ReadAllText(Path.Combine(new[] { Root() }.Concat(parts).ToArray()), Encoding.UTF8);
 
-        static string Xaml() => Src("ScnLauncher", "Views", "ShellWindow.xaml");
+        static string Xaml() => EditUiXaml.Text(); // 3.13 beta: main window + Edit-mode panel
 
         public static IEnumerable<object[]> AllCodes() => new[] { "", "fr", "de", "es", "it", "pt", "nl", "pl", "ru", "ja", "zh" }.Select(c => new object[] { c });
 
@@ -41,8 +41,8 @@ namespace ScnLauncher.Tests
             Assert.Contains("ColorText.ToBrush(_vm.BackgroundColor, _vm.BackgroundOpacity)", edit);
             Assert.DoesNotContain("0x55", body);
             Assert.DoesNotContain("55202020", body);
-            Assert.Contains("Chrome.BorderBrush = Brushes.White;", edit);
-            Assert.Contains("new Thickness(2)", edit);
+            Assert.Contains("Chrome.BorderBrush = InstanceBrush();", edit); // 3.13 beta: instance colour instead of white
+            Assert.Contains("new Thickness(3)", edit);
             Assert.Contains("GroupsHost.Margin = new Thickness(0)", edit);
             Assert.Equal(2, Regex.Matches(body, Regex.Escape("ColorText.ToBrush(_vm.BackgroundColor, _vm.BackgroundOpacity)")).Count);
             // one path only: the PropertyChanged hook calls ApplyChrome for all three properties

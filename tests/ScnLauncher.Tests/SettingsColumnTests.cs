@@ -130,7 +130,7 @@ namespace ScnLauncher.Tests
 
         // ---------- XAML structure ----------
 
-        static XDocument Xaml() => XDocument.Parse(Src("ScnLauncher", "Views", "ShellWindow.xaml"));
+        static XDocument Xaml() => XDocument.Parse(EditUiXaml.Panel()); // 3.13 beta: the column is in the Edit-mode panel
 
         static XElement Named(XDocument d, string name) =>
             d.Descendants().First(e => e.Attributes().Any(a => a.Name.LocalName == "Name" && a.Value == name));
@@ -142,13 +142,12 @@ namespace ScnLauncher.Tests
             var col = Named(d, "SettingsRow");
             Assert.Equal("Border", col.Name.LocalName);
             Assert.Equal("250", (string?)col.Attribute("Width"));
-            Assert.Equal("0", (string?)col.Attribute("Grid.Column"));   // 3.9.1: always on the left
             var scroll = col.Descendants().First(e => e.Name.LocalName == "ScrollViewer");
             Assert.Equal("Auto", (string?)scroll.Attribute("VerticalScrollBarVisibility"));
             Assert.Equal("Disabled", (string?)scroll.Attribute("HorizontalScrollBarVisibility"));
-            var body = Named(d, "BodyGrid");
-            Assert.Equal(2, body.Descendants().First(e => e.Name.LocalName == "Grid.ColumnDefinitions").Elements().Count());
-            Assert.Equal("1", (string?)Named(d, "GroupsHost").Attribute("Grid.Column"));
+            // 3.13 beta: no body grid any more in the main window, the rows are its only content
+            Assert.DoesNotContain("BodyGrid", EditUiXaml.Main());
+            Assert.DoesNotContain("SettingsRow", EditUiXaml.Main());
             // the column is a body column, not a docked bar
             Assert.Null(col.Attribute("DockPanel.Dock"));
         }
@@ -156,7 +155,7 @@ namespace ScnLauncher.Tests
         [Fact]
         public void The_four_sections_are_in_the_specified_order()
         {
-            var x = Src("ScnLauncher", "Views", "ShellWindow.xaml");
+            var x = EditUiXaml.Text();
             var i1 = x.IndexOf("Resources.SectionAppearance", StringComparison.Ordinal);
             var i2 = x.IndexOf("Resources.SectionSize", StringComparison.Ordinal);
             var i3 = x.IndexOf("Resources.SectionBehaviour", StringComparison.Ordinal);
@@ -184,7 +183,7 @@ namespace ScnLauncher.Tests
             Assert.Equal("32", (string?)text.Attribute("Maximum"));
             Assert.Equal("1", (string?)text.Attribute("Step"));
             Assert.Equal("{Binding TextSize, Mode=TwoWay}", (string?)text.Attribute("Value"));
-            var x = Src("ScnLauncher", "Views", "ShellWindow.xaml");
+            var x = EditUiXaml.Text();
             Assert.Contains("Resources.LabelIconSize", x);
             Assert.Contains("Resources.LabelTextSize", x);
         }
@@ -192,7 +191,7 @@ namespace ScnLauncher.Tests
         [Fact]
         public void Labels_and_check_boxes_wrap_and_have_no_fixed_width_that_could_clip_them()
         {
-            var x = Src("ScnLauncher", "Views", "ShellWindow.xaml");
+            var x = EditUiXaml.Text();
             var label = Regex.Match(x, "<Style x:Key=\"SetLabel\".*?</Style>", RegexOptions.Singleline).Value;
             Assert.Contains("TextWrapping", label);
             Assert.Contains("Wrap", label);
@@ -206,7 +205,7 @@ namespace ScnLauncher.Tests
         [Fact]
         public void Styles_are_declared_before_the_styles_based_on_them()
         {
-            var x = Src("ScnLauncher", "Views", "ShellWindow.xaml");
+            var x = EditUiXaml.Text();
             Assert.True(x.IndexOf("x:Key=\"SetCheck\"", StringComparison.Ordinal) < x.IndexOf("x:Key=\"ColCheck\"", StringComparison.Ordinal));
             Assert.True(x.IndexOf("x:Key=\"TextBtn\"", StringComparison.Ordinal) < x.IndexOf("x:Key=\"ColBtn\"", StringComparison.Ordinal));
         }
@@ -214,7 +213,7 @@ namespace ScnLauncher.Tests
         [Fact]
         public void Existing_settings_controls_are_kept()
         {
-            var x = Src("ScnLauncher", "Views", "ShellWindow.xaml");
+            var x = EditUiXaml.Text();
             foreach (var needle in new[] { "Resources.LabelStartWithWindows", "StartupCheck_Click", "LaunchOnSingleClick", "DesktopIconsVisible", "AskRestoreDesktopIcons", "SelectedProfile", "RenameProfileCommand", "DeleteProfileCommand", "UpdateProfileCommand", "SaveAsNewProfileCommand", "ExportConfig_Click", "Resources.ButtonUpdateProfile", "Resources.ButtonSaveAsNewProfile", "Resources.ButtonExportConfig" })
                 Assert.Contains(needle, x);
             Assert.Equal(2, Regex.Matches(x, "<ComboBox").Count);   // flash on focus + visible rows set
@@ -336,7 +335,7 @@ namespace ScnLauncher.Tests
         public void Version_changelog_history_and_readmes_say_3_9_0_0()
         {
             var props = Src("Directory.Build.props");
-            Assert.Contains("<Version>" + TestVersion.Current + "</Version>", props);
+            Assert.Contains("<Version>" + TestVersion.Informational + "</Version>", props);
             Assert.Contains("MyAppExpectedVersion \"" + TestVersion.Current + "\"", Src("Setup", "ScnLauncher_setup.iss"));
             var changes = Src("CHANGES.md");
             Assert.Contains("## 3.9.0.0", changes);

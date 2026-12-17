@@ -64,3 +64,14 @@
 - J9 G12: resize grips and their handlers removed; nothing else to do for minimize/maximize (borderless, NoResize already gives none).
 - J10 Help: EN and FR updated (new 3.12 section; the "resize the window with the edges" clause removed), footer 2026-12-17. The 9 other languages still mention resizing by the edges (not updated, as instructed); help-edit-mode.png unchanged. Footer tests accept 2026-12-12 or 2026-12-17.
 - J11 Version-pinned tests now use TestVersion.Current (one place to bump).
+
+## 2026-12-17 - ScnLauncher 3.13.0.0-beta1 decisions (PublicBot)
+- K1 Branch `feature/edit-sister` from v3.12.0.0. File/assembly version 3.13.0.0 (four numbers only), `<Version>3.13.0.0-beta1</Version>` shown in the Edit-mode title; setup ScnLauncher_setup_3.13.0.0-beta1.exe through `MyAppVersionSuffix`. Local tag v3.13.0.0-beta1, not a release.
+- K2 The panel header has one close button (X) that leaves Edit mode; it replaces the separate Exit-edit button. The other four buttons (Add row, Start another configuration, Help, Exit) sit on a second header line under the title and the file name (the panel is only 256 DIPs wide).
+- K3 Panel = header + the unchanged 250 DIP column, 3 px frame in the instance colour; transparent until placed (no jump), ShowActivated=False so entering Edit mode does not steal focus from the main window.
+- K4 Placement uses the working area of the monitor nearest to the main window. Main window moves keep the offset (clamped); size changes of either window place the panel again unless the user dragged it. If the main window moves to a monitor with another scaling, the pixel offset is kept as is (manual check).
+- K5 Esc: in the panel it is ignored when a text box or a drop-down has it; in the main window a row-name box keeps its own Esc (cancel the name edit).
+- K6 Instance colour: FNV-1a 32-bit over the UTF-8 bytes of the trimmed, upper-case (invariant) path with / turned into ; palette blue #2F8FFF, orange #FF8C1A, green #2ECC40, magenta #E040FB, cyan #00CED1, yellow #FFD21A. The 2 px white Edit-mode frame of the main window becomes 3 px in that colour. High contrast: SystemColors.Highlight.
+- K7 EditModeShift (3.9.1) and EditModeShiftTests are removed (git history keeps them). The settings column scrolls when taller than the working area minus 160 DIPs (was minus 40 when it was inside the main window, which had the Edit bar).
+- K8 Old column and Edit-bar text tests now read the main window and the panel XAML together (EditUiXaml); the 3.9 "column is grid column 0 next to the rows" checks are replaced by "no BodyGrid/SettingsRow in the main window".
+- K9 Headless check on the PC (windows at opacity 0, test file only, real settings.json untouched): the panel opens owned by the main window, on the right when the main window is at the left edge (268 = 260 + 8 gap), follows a 40 px move, and closes when Edit mode ends.

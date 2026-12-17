@@ -135,7 +135,7 @@ namespace ScnLauncher.Tests
         [Fact]
         public void Layout_is_bound_to_the_sizes_and_the_old_constants_are_gone()
         {
-            var x = Src("ScnLauncher", "Views", "ShellWindow.xaml");
+            var x = EditUiXaml.Text();
             Assert.Contains("Height=\"{Binding TileHeight}\"", x);
             Assert.Contains("Width=\"{Binding IconSize}\" Height=\"{Binding IconSize}\"", x);
             Assert.Contains("FontSize=\"{Binding TextSize}\"", x);
@@ -346,7 +346,7 @@ namespace ScnLauncher.Tests
         [Fact]
         public void Edit_mode_has_the_box_wired_to_the_disk_and_never_to_the_settings()
         {
-            var x = Src("ScnLauncher", "Views", "ShellWindow.xaml");
+            var x = EditUiXaml.Text();
             Assert.Contains("x:Name=\"StartupCheck\"", x);
             Assert.Contains("Click=\"StartupCheck_Click\"", x);
             Assert.Contains("Resources.LabelStartWithWindows", x);
@@ -441,7 +441,7 @@ namespace ScnLauncher.Tests
         [Fact]
         public void Edit_bar_button_and_tray_menu_are_wired_and_the_folder_item_moved_to_the_tray()
         {
-            var x = Src("ScnLauncher", "Views", "ShellWindow.xaml");
+            var x = EditUiXaml.Text();
             Assert.Contains("Click=\"StartOtherConfigs_Click\"", x);
             var cs = Src("ScnLauncher", "Views", "ShellWindow.xaml.cs");
             Assert.Contains("public void StartOtherConfigs()", cs);

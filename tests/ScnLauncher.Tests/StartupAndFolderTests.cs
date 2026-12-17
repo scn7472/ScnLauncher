@@ -342,14 +342,14 @@ namespace ScnLauncher.Tests
             var props = File.ReadAllText(Path.Combine(root, "Directory.Build.props"), Encoding.UTF8);
             Assert.Contains("<AssemblyVersion>" + TestVersion.Current + "</AssemblyVersion>", props);
             Assert.Contains("<FileVersion>" + TestVersion.Current + "</FileVersion>", props);
-            Assert.Contains("<Version>" + TestVersion.Current + "</Version>", props);
+            Assert.Contains("<Version>" + TestVersion.Informational + "</Version>", props);
             var iss = File.ReadAllText(Path.Combine(root, "Setup", "ScnLauncher_setup.iss"), Encoding.UTF8);
             Assert.Contains("#define MyAppExpectedVersion \"" + TestVersion.Current + "\"", iss);
         }
 
         // ---- XAML (placeholder and opaque fill are verified by eye; these only guard the source) ----
 
-        static string Xaml() => File.ReadAllText(Path.Combine(RepoDir("Views"), "ShellWindow.xaml"), Encoding.UTF8);
+        static string Xaml() => EditUiXaml.Text(); // 3.13 beta: main window + Edit-mode panel
 
         [Fact]
         public void Row_name_box_is_opaque_and_not_the_window_brush()
