@@ -78,7 +78,7 @@ namespace ScnLauncher.Services
             var help = new WinForms.ToolStripMenuItem(Lang.MenuHelp);
             help.Click += (_, __) => HelpService.Open();
             menu.Items.Add(help);
-            var exit = new WinForms.ToolStripMenuItem(Lang.MenuExit);
+            var exit = new WinForms.ToolStripMenuItem(Lang.MenuCloseInstance);
             exit.Click += (_, __) => _vm.ExitCommand.Execute(null);
             menu.Items.Add(exit);
         }

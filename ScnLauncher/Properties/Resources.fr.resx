@@ -444,4 +444,10 @@ mais le raccourci de démarrage n'a pas pu être créé, mis à jour ou supprim�
   <data name="LabelEditorModeLower" xml:space="preserve">
     <value>mode éditeur</value>
   </data>
+  <data name="MenuCloseInstance" xml:space="preserve">
+    <value>Fermer cette instance</value>
+  </data>
+  <data name="HintDropAppHere" xml:space="preserve">
+    <value>Déposez une application ici</value>
+  </data>
 </root>

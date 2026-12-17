@@ -48,6 +48,9 @@ namespace ScnLauncher
                 MessageBox.Show(langWarning, "ScnLauncher", MessageBoxButton.OK, MessageBoxImage.Warning);
 
             _store = new SettingsStore(options.ConfigPath);
+            // 3.12 (SL-EMPTY-HINT, spec R16): no settings file yet = first start; the window goes to the top centre.
+            bool firstRun;
+            try { firstRun = !File.Exists(_store.ActivePath); } catch (Exception) { firstRun = false; }
             if (_store.IsCustomPath)
             {
                 var result = _store.TryLoadStrict(out _settings, out var loadError);
@@ -74,7 +77,7 @@ namespace ScnLauncher
             vm.SetActiveConfigPath(_store.ActivePath);
             vm.Changed += Persist;
             vm.RequestExit += () => _window?.Close();
-            _window = new ShellWindow(vm);
+            _window = new ShellWindow(vm) { FirstRun = firstRun };
             _windowIcon = new WindowIconSetter(_window, _iconPath);
             var isDefault = _appId == AppUserModelIds.Default;
             var config = _store.ActivePath;
@@ -113,7 +116,7 @@ namespace ScnLauncher
             {
                 // 3.9.1: the Normal-mode position, never the position shifted by the Edit-mode settings column.
                 vm.Left = _window.LeftForSave;
-                vm.Top = _window.Top;
+                vm.Top = _window.TopForSave;
                 vm.WriteTo(s, includeDraft);
             }
             return s;

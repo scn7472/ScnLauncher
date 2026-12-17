@@ -444,4 +444,10 @@ aber die Anmelde-Verknüpfung konnte nicht erstellt, aktualisiert oder entfernt 
   <data name="LabelEditorModeLower" xml:space="preserve">
     <value>Bearbeitungsmodus</value>
   </data>
+  <data name="MenuCloseInstance" xml:space="preserve">
+    <value>Diese Instanz schließen</value>
+  </data>
+  <data name="HintDropAppHere" xml:space="preserve">
+    <value>App hier ablegen</value>
+  </data>
 </root>

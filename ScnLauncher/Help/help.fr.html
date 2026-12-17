@@ -65,7 +65,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <h2>Organiser les lignes</h2>
 <ul>
 <li>Clic droit sur une ligne (pas sur une icône) pour passer en mode édition. La barre du haut affiche le libellé du mode édition, la version et le nom du fichier de configuration utilisé (survolez le nom pour voir le chemin complet ; un nom trop long est raccourci pour que les boutons restent visibles). Utilisez le bouton pour quitter ce mode.</li>
-<li>En mode édition, vous pouvez ajouter une ligne, supprimer un raccourci ou une ligne (la fenêtre conserve toujours au moins une ligne), faire glisser la poignée d’une ligne pour les réordonner, redimensionner la fenêtre par les bords ou le coin inférieur droit, et quitter l’application avec le bouton Quitter.</li>
+<li>En mode édition, vous pouvez ajouter une ligne, supprimer un raccourci ou une ligne (la fenêtre conserve toujours au moins une ligne), faire glisser la poignée d’une ligne pour les réordonner, et quitter l’application avec le bouton Quitter.</li>
 <li>La commande <strong>Ouvrir le dossier des configurations</strong> se trouve dans le menu contextuel de l’icône de la zone de notification (clic droit ; 3.8, c’était un bouton de la barre supérieure du mode Édition). Elle ouvre dans l’Explorateur Windows le dossier du fichier de paramètres utilisé : <code>%AppData%\ScnLauncher</code> par défaut, ou le dossier du fichier donné avec <code>--config</code>. Le dossier est créé s’il n’existe pas encore.</li>
 <li>Glissez une icône pour la déplacer dans la même ligne ou vers une autre. Un mince espace indique l’emplacement de dépôt. Vous pouvez réorganiser les icônes hors du mode édition.</li>
 <li>Cliquez dans une zone vide de la fenêtre et glissez pour la déplacer à l’écran.</li>
@@ -156,10 +156,17 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li>Les trois boutons en bas de la colonne (<strong>Mettre à jour le profil</strong>, <strong>Enregistrer comme nouveau profil</strong>, <strong>Exporter la config</strong>) sont empilés l’un sous l’autre, chacun sur toute la largeur de la colonne (depuis la 3.10.1).</li>
 <li>La barre du mode Édition affiche <strong>ScnLauncher v&lt;version&gt; - mode éditeur</strong>, suivi du nom du fichier de configuration.</li>
 </ul>
+<h2 id="screen-safe">Position à l’écran, fermeture et lignes vides (3.12)</h2>
+<ul>
+<li><strong>Toujours sur un écran visible&nbsp;:</strong> au démarrage, et à chaque changement de résolution, de mise à l’échelle ou d’écrans, ScnLauncher vérifie que le haut de sa fenêtre se trouve dans la zone de travail d’un écran (hors barre des tâches). Sinon, par exemple après avoir débranché un écran, la fenêtre est déplacée sur l’écran le plus proche. Cette position corrigée n’est pas enregistrée&nbsp;: le fichier de paramètres garde l’ancienne position tant que vous ne déplacez pas la fenêtre vous-même, et la fenêtre retrouve sa place quand l’écran est rebranché.</li>
+<li><strong>Fermer sans passer en mode Édition&nbsp;:</strong> laissez la souris une demi-seconde dans le coin supérieur droit de la fenêtre&nbsp;: un petit <strong>X</strong> rouge apparaît. Cliquez dessus pour fermer cette instance seulement (les autres fenêtres ScnLauncher restent ouvertes). Dans le menu de l’icône de notification, l’entrée s’appelle maintenant <strong>Fermer cette instance</strong>, et <kbd>Alt</kbd>+<kbd>F4</kbd> fonctionne aussi. Le X n’apparaît pas en mode Édition, qui a son propre bouton Quitter.</li>
+<li><strong>Fenêtre vide&nbsp;:</strong> tant qu’aucune ligne visible ne contient d’application, les lignes vides affichent <strong>Déposez une application ici</strong> et, au démarrage, le bord de la fenêtre pulse pendant environ 3&nbsp;secondes. Au tout premier démarrage (pas encore de fichier de paramètres), la fenêtre apparaît en haut au centre de l’écran principal.</li>
+<li><strong>Pas de redimensionnement&nbsp;:</strong> la fenêtre prend toujours la taille de son contenu. Les bords de redimensionnement du mode Édition sont supprimés (ils n’avaient pas d’effet durable).</li>
+</ul>
 <h2>Captures d’écran</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Mode normal" style="max-width:100%;height:auto"><figcaption>Mode normal</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Mode édition" style="max-width:100%;height:auto"><figcaption>Mode édition</figcaption></figure>
-<footer>Dernière mise à jour : 2026-12-12</footer>
+<footer>Dernière mise à jour : 2026-12-17</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

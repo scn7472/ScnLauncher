@@ -65,7 +65,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <h2>Arrange rows</h2>
 <ul>
 <li>Right-click a row (not an icon) to enter Edit mode. The top bar shows the edit-mode label, the app version and the name of the configuration file in use (hover the name to see its full path; a long name is shortened so the buttons stay visible). Use the exit-edit button to leave it.</li>
-<li>In Edit mode you can add a row, delete a shortcut or a row (the window always keeps at least one row), drag the grip on a row to reorder rows, resize the window with the edges or the bottom-right corner, and exit the application with the Exit button.</li>
+<li>In Edit mode you can add a row, delete a shortcut or a row (the window always keeps at least one row), drag the grip on a row to reorder rows, and exit the application with the Exit button.</li>
 <li>The <strong>Open configurations folder</strong> command is in the context menu of the notification-area icon (right-click it; 3.8, it used to be a button in the Edit-mode top bar). It opens the folder of the settings file in use in Windows Explorer: <code>%AppData%\ScnLauncher</code> by default, or the folder of the file given with <code>--config</code>. The folder is created if it does not exist yet.</li>
 <li>Drag an icon to move it in the same row or to another row. A thin gap shows the drop position. You can rearrange icons without being in Edit mode.</li>
 <li>Click empty space in the window and drag to move the window on the screen.</li>
@@ -156,10 +156,17 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li>The three buttons at the bottom of the column (<strong>Update profile</strong>, <strong>Save as new profile</strong>, <strong>Export config</strong>) are stacked one under the other, each as wide as the column (since 3.10.1).</li>
 <li>The Edit-mode bar reads <strong>ScnLauncher v&lt;version&gt; - editor mode</strong>, followed by the name of the configuration file.</li>
 </ul>
+<h2 id="screen-safe">Position on screen, closing and empty rows (3.12)</h2>
+<ul>
+<li><strong>Always on a visible screen:</strong> at start, and whenever the resolution, the scaling or the monitors change, ScnLauncher checks that the top of its window is on the working area of a monitor (outside the taskbar). If it is not, for example after a monitor was unplugged, the window moves to the nearest monitor. This corrected position is not saved: the settings file keeps the old position until you move the window yourself, so the window goes back to its old place when the monitor is back.</li>
+<li><strong>Close without Edit mode:</strong> keep the mouse for half a second in the top-right corner of the window: a small red <strong>X</strong> appears. Click it to close this instance only (the other ScnLauncher windows stay open). The notification-area menu item is now called <strong>Close this instance</strong>, and <kbd>Alt</kbd>+<kbd>F4</kbd> also works. The X does not appear in Edit mode, which has its own Exit button.</li>
+<li><strong>Empty window:</strong> while no visible row has an app, empty rows show <strong>Drop an app here</strong>, and at start the window border pulses for about 3 seconds. On the very first start (no settings file yet) the window appears at the top centre of the main monitor.</li>
+<li><strong>No resizing:</strong> the window always takes the size of its content. The Edit-mode resize edges are removed (they had no lasting effect).</li>
+</ul>
 <h2>Screenshots</h2>
 <figure style="margin:0.8rem 0"><img src="images/help-normal-mode.png" alt="Normal mode" style="max-width:100%;height:auto"><figcaption>Normal mode</figcaption></figure>
 <figure style="margin:0.8rem 0"><img src="images/help-edit-mode.png" alt="Edit mode" style="max-width:100%;height:auto"><figcaption>Edit mode</figcaption></figure>
-<footer>Last updated: 2026-12-12</footer>
+<footer>Last updated: 2026-12-17</footer>
 <script>
 (function () {
   var box = document.getElementById("theme-switch");

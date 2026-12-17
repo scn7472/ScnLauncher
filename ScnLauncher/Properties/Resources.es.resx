@@ -444,4 +444,10 @@ pero no se pudo crear, actualizar o eliminar el acceso directo de inicio de sesi
   <data name="LabelEditorModeLower" xml:space="preserve">
     <value>modo de edición</value>
   </data>
+  <data name="MenuCloseInstance" xml:space="preserve">
+    <value>Cerrar esta instancia</value>
+  </data>
+  <data name="HintDropAppHere" xml:space="preserve">
+    <value>Suelte una aplicación aquí</value>
+  </data>
 </root>

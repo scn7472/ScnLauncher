@@ -80,10 +80,10 @@ namespace ScnLauncher.Tests
         public void Version_changelog_history_readmes_and_setup_say_3_10_1_0()
         {
             var props = Src("Directory.Build.props");
-            Assert.Contains("<AssemblyVersion>3.11.0.0</AssemblyVersion>", props);
-            Assert.Contains("<FileVersion>3.11.0.0</FileVersion>", props);
-            Assert.Contains("<Version>3.11.0.0</Version>", props);
-            Assert.Contains("#define MyAppExpectedVersion \"3.11.0.0\"", Src("Setup", "ScnLauncher_setup.iss"));
+            Assert.Contains("<AssemblyVersion>" + TestVersion.Current + "</AssemblyVersion>", props);
+            Assert.Contains("<FileVersion>" + TestVersion.Current + "</FileVersion>", props);
+            Assert.Contains("<Version>" + TestVersion.Current + "</Version>", props);
+            Assert.Contains("#define MyAppExpectedVersion \"" + TestVersion.Current + "\"", Src("Setup", "ScnLauncher_setup.iss"));
             var ch = Src("CHANGES.md");
             Assert.True(ch.IndexOf("## 3.10.1.0", StringComparison.Ordinal) >= 0);
             Assert.True(ch.IndexOf("## 3.10.1.0", StringComparison.Ordinal) < ch.IndexOf("## 3.10.0.0", StringComparison.Ordinal));
@@ -104,7 +104,7 @@ namespace ScnLauncher.Tests
             Assert.Contains("3.10.1", a);
             foreach (var old in new[] { "share one row", "tiennent sur une seule ligne", "stehen in einer Zeile", "van en una sola fila", "stanno su un'unica riga", "ficam numa única linha", "staan op één rij", "mieszczą się w jednym rzędzie", "стоят в одном ряду", "1 行に並び", "排在同一行" })
                 Assert.DoesNotContain(old, a);
-            Assert.Matches(new Regex("<footer>[^<]*2026-12-12"), a);
+            Assert.Matches(new Regex("<footer>[^<]*2026-12-(12|17)"), a);
         }
     }
 }

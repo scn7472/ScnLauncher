@@ -11,8 +11,7 @@
         SizeToContent="WidthAndHeight"
         MouseLeftButtonDown="Window_MouseLeftButtonDown"
         PreviewMouseDown="Window_PreviewMouseDown"
-        MouseMove="Window_MouseMove"
-        MouseLeftButtonUp="Window_MouseUp"
+        PreviewMouseMove="Window_MouseMove"
         Loaded="Window_Loaded"
         Closing="Window_Closing"
         LocationChanged="Window_Moved">
@@ -25,6 +24,29 @@
         <!-- Drop marker shared by the icon gap and the row insertion line (3.4.1): near-white, 4 DIP. -->
         <SolidColorBrush x:Key="InsertMarkerBrush" Color="#EEFFFFFF"/>
         <sys:Double x:Key="InsertMarkerThickness">4</sys:Double>
+        <!-- 3.12 (SL-CLOSE-X): small round red badge with a white X (Segoe MDL2 Assets ChromeClose). -->
+        <Style x:Key="CloseBadgeStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#E0C42B1C"/>
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="9"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" CornerRadius="9" Background="{TemplateBinding Background}" BorderBrush="#AAFFFFFF" BorderThickness="1">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#FFE81123"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <Style x:Key="SetLabel" TargetType="TextBlock">
             <Setter Property="TextWrapping" Value="Wrap"/>
             <Setter Property="Foreground" Value="White"/>
@@ -225,6 +247,25 @@
                                 <Grid>
                                 <Border CornerRadius="8" Margin="-8,-10" IsHitTestVisible="False"
                                         Background="{Binding DataContext.RowTint, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                <!-- 3.12 (SL-EMPTY-HINT): shown in empty rows while no visible row has an app. -->
+                                <TextBlock Text="{x:Static props:Resources.HintDropAppHere}" IsHitTestVisible="False"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" Margin="4,0"
+                                           Foreground="#DDFFFFFF" FontSize="12" FontStyle="Italic">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition Binding="{Binding Apps.Count}" Value="0"/>
+                                                        <Condition Binding="{Binding DataContext.ShowEmptyHint, RelativeSource={RelativeSource AncestorType=Window}}" Value="True"/>
+                                                    </MultiDataTrigger.Conditions>
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </MultiDataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
                                 <DockPanel>
                                     <StackPanel DockPanel.Dock="Right" VerticalAlignment="Top">
                                         <Button Style="{StaticResource Tiny}" Content="&#xE74D;"
@@ -372,11 +413,12 @@
             <Border x:Name="FlashFill" CornerRadius="6" Opacity="0" IsHitTestVisible="False"/>
             <Border x:Name="PulseBorder" CornerRadius="6" BorderThickness="3" Opacity="0" IsHitTestVisible="False"/>
 
-            <Rectangle Width="8" HorizontalAlignment="Left" Fill="#0000" Cursor="SizeWE" PreviewMouseLeftButtonDown="Resize_Down" Tag="L" Visibility="{Binding EditVisibility}"/>
-            <Rectangle Width="8" HorizontalAlignment="Right" Fill="#0000" Cursor="SizeWE" PreviewMouseLeftButtonDown="Resize_Down" Tag="R" Visibility="{Binding EditVisibility}"/>
-            <Rectangle Height="8" VerticalAlignment="Top" Fill="#0000" Cursor="SizeNS" PreviewMouseLeftButtonDown="Resize_Down" Tag="T" Visibility="{Binding EditVisibility}"/>
-            <Rectangle Height="8" VerticalAlignment="Bottom" Fill="#0000" Cursor="SizeNS" PreviewMouseLeftButtonDown="Resize_Down" Tag="B" Visibility="{Binding EditVisibility}"/>
-            <Rectangle Width="14" Height="14" HorizontalAlignment="Right" VerticalAlignment="Bottom" Fill="#88FFFFFF" Cursor="SizeNWSE" PreviewMouseLeftButtonDown="Resize_Down" Tag="BR" Visibility="{Binding EditVisibility}"/>
+            <!-- 3.12 (G12): no resize grips; the window always sizes to its content. -->
+            <!-- 3.12 (SL-CLOSE-X): close this instance without Edit mode; appears after 500 ms in the top-right corner, Normal mode only. -->
+            <Button x:Name="CloseBadge" Style="{StaticResource CloseBadgeStyle}" HorizontalAlignment="Right" VerticalAlignment="Top"
+                    Margin="0,1,1,0" Width="18" Height="18" Visibility="Collapsed" Content="&#xE8BB;" Click="CloseBadge_Click"
+                    ToolTip="{x:Static props:Resources.MenuCloseInstance}"
+                    AutomationProperties.Name="{x:Static props:Resources.MenuCloseInstance}"/>
         </Grid>
     </Border>
 </Window>

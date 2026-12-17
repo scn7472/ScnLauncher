@@ -291,7 +291,14 @@ namespace ScnLauncher.ViewModels
 
         public ShellViewModel()
         {
-            Groups.CollectionChanged += (_, __) => Renumber();
+            Groups.CollectionChanged += (_, e) =>
+            {
+                Renumber();
+                // 3.12 (SL-EMPTY-HINT): follow the apps and the Visible box of every row.
+                if (e.NewItems != null)
+                    foreach (GroupViewModel g in e.NewItems) HookEmptyHint(g);
+                Raise(nameof(ShowEmptyHint));
+            };
             InitProfiles();
             EnterEditCommand = new RelayCommand(_ => IsEditMode = true);
             ExitEditCommand = new RelayCommand(_ => TryExitEditMode());
@@ -325,6 +332,20 @@ namespace ScnLauncher.ViewModels
         }
 
         public bool HasIcons => Groups.Any(g => g.Apps.Any(a => !a.IsGap && !string.IsNullOrEmpty(a.Path)));
+
+        /// <summary>
+        /// 3.12 (SL-EMPTY-HINT, spec R14): true while no visible row has an app. Empty rows then show "Drop an app here".
+        /// </summary>
+        public bool ShowEmptyHint => !Groups.Any(g => g.IsShown && g.Apps.Any(a => !a.IsGap && !string.IsNullOrEmpty(a.Path)));
+
+        readonly System.Collections.Generic.HashSet<GroupViewModel> _hintHooked = new System.Collections.Generic.HashSet<GroupViewModel>();
+
+        void HookEmptyHint(GroupViewModel g)
+        {
+            if (!_hintHooked.Add(g)) return;
+            g.Apps.CollectionChanged += (_, __) => Raise(nameof(ShowEmptyHint));
+            g.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(GroupViewModel.IsShown)) Raise(nameof(ShowEmptyHint)); };
+        }
 
         /// <summary>
         /// Copies the state to <paramref name="s"/>. <paramref name="includeDraft"/> writes the

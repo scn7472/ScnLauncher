@@ -327,7 +327,7 @@ namespace ScnLauncher.Tests
             var c = code.Length == 0 ? "en" : code;
             var html = File.ReadAllText(Path.Combine(RepoDir("Help"), "help." + c + ".html"), Encoding.UTF8);
             // 3.9: all eleven pages were updated on 2026-12-12.
-            var date = "2026-12-12";
+            var date = "2026-12-(12|17)"; // 3.12: EN and FR updated on 2026-12-17
             Assert.Matches(new Regex("<footer>[^<]*" + date), html);
             Assert.Contains("prefers-color-scheme", html);
             Assert.Contains("localStorage", html);
@@ -340,11 +340,11 @@ namespace ScnLauncher.Tests
         {
             var root = Directory.GetParent(Path.GetDirectoryName(RepoDir("Help"))!)!.FullName;
             var props = File.ReadAllText(Path.Combine(root, "Directory.Build.props"), Encoding.UTF8);
-            Assert.Contains("<AssemblyVersion>3.11.0.0</AssemblyVersion>", props);
-            Assert.Contains("<FileVersion>3.11.0.0</FileVersion>", props);
-            Assert.Contains("<Version>3.11.0.0</Version>", props);
+            Assert.Contains("<AssemblyVersion>" + TestVersion.Current + "</AssemblyVersion>", props);
+            Assert.Contains("<FileVersion>" + TestVersion.Current + "</FileVersion>", props);
+            Assert.Contains("<Version>" + TestVersion.Current + "</Version>", props);
             var iss = File.ReadAllText(Path.Combine(root, "Setup", "ScnLauncher_setup.iss"), Encoding.UTF8);
-            Assert.Contains("#define MyAppExpectedVersion \"3.11.0.0\"", iss);
+            Assert.Contains("#define MyAppExpectedVersion \"" + TestVersion.Current + "\"", iss);
         }
 
         // ---- XAML (placeholder and opaque fill are verified by eye; these only guard the source) ----

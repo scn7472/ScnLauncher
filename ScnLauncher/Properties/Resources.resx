@@ -444,4 +444,10 @@ but the sign-in shortcut could not be created, updated or removed:
   <data name="LabelEditorModeLower" xml:space="preserve">
     <value>editor mode</value>
   </data>
+  <data name="MenuCloseInstance" xml:space="preserve">
+    <value>Close this instance</value>
+  </data>
+  <data name="HintDropAppHere" xml:space="preserve">
+    <value>Drop an app here</value>
+  </data>
 </root>

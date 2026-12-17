@@ -522,7 +522,7 @@ namespace ScnLauncher.Tests
                 Assert.Contains(startup, html);
                 Assert.Contains(other, html);
                 Assert.DoesNotContain("data:image", html);
-                Assert.Matches(new Regex("<footer>[^<]*2026-12-12"), html);
+                Assert.Matches(new Regex("<footer>[^<]*2026-12-(12|17)"), html);
             }
         }
 

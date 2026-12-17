@@ -444,4 +444,10 @@ ma non è stato possibile creare, aggiornare o rimuovere il collegamento di avvi
   <data name="LabelEditorModeLower" xml:space="preserve">
     <value>modalità modifica</value>
   </data>
+  <data name="MenuCloseInstance" xml:space="preserve">
+    <value>Chiudi questa istanza</value>
+  </data>
+  <data name="HintDropAppHere" xml:space="preserve">
+    <value>Rilascia qui un'applicazione</value>
+  </data>
 </root>

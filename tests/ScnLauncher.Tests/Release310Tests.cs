@@ -133,7 +133,7 @@ namespace ScnLauncher.Tests
             Assert.Contains("--help json", a);   // 3.11: --agent-help replaced by --help json in every language
             Assert.Contains("--if-missing", a);
             Assert.Contains("<code>--row</code>", a);
-            Assert.Matches(new Regex("<footer>[^<]*2026-12-12"), a);
+            Assert.Matches(new Regex("<footer>[^<]*2026-12-(12|17)"), a);
             var file = code.Length == 0 ? "Resources.resx" : "Resources." + code + ".resx";
             var mode = XDocument.Parse(Src("ScnLauncher", "Properties", file)).Root!.Elements("data").Single(e => (string)e.Attribute("name")! == "LabelEditorModeLower").Element("value")!.Value;
             Assert.Contains("ScnLauncher v&lt;", a);

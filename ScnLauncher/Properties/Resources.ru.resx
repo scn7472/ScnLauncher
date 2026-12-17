@@ -444,4 +444,10 @@ ScnLauncher будет закрыт.</value>
   <data name="LabelEditorModeLower" xml:space="preserve">
     <value>режим редактирования</value>
   </data>
+  <data name="MenuCloseInstance" xml:space="preserve">
+    <value>Закрыть этот экземпляр</value>
+  </data>
+  <data name="HintDropAppHere" xml:space="preserve">
+    <value>Перетащите сюда приложение</value>
+  </data>
 </root>

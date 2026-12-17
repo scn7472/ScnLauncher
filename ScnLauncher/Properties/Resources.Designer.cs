@@ -85,6 +85,22 @@ namespace ScnLauncher.Properties {
             }
         }
         /// <summary>
+        ///   3.12: Close this instance (notification-area menu and the close badge).
+        /// </summary>
+        public static string MenuCloseInstance {
+            get {
+                return ResourceManager.GetString("MenuCloseInstance", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   3.12: Drop an app here (placeholder of an empty row).
+        /// </summary>
+        public static string HintDropAppHere {
+            get {
+                return ResourceManager.GetString("HintDropAppHere", resourceCulture);
+            }
+        }
+        /// <summary>
         ///   Recherche une chaîne localisée semblable à Help.
         /// </summary>
         public static string MenuHelp {

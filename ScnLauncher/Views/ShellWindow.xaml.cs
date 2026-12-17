@@ -45,10 +45,14 @@ namespace ScnLauncher.Views
         bool _rowDragActive;      // this window started the row drag now in progress (3.6.1)
         bool _localDropDone;      // the icon was dropped in this window (moved here, nothing to remove)
         readonly DropMarkerTracker _marker = new DropMarkerTracker();
-        bool _resizing;
-        string _resizeDir = "";
-        Point _resizeOrigin;
-        Rect _resizeRect;
+        // 3.12 (SL-SCREEN-SAFE, spec R6): the position from the settings file is kept while the window was moved by a correction.
+        readonly SavedPosition _saved = new SavedPosition();
+        System.Windows.Threading.DispatcherTimer? _screenCheckTimer;
+        // 3.12 (SL-CLOSE-X): shows the close badge after the mouse stays in the top-right corner.
+        System.Windows.Threading.DispatcherTimer? _closeBadgeTimer;
+
+        /// <summary>3.12 (spec R16): true when there was no settings file at start; the window is placed near the top centre.</summary>
+        public bool FirstRun { get; set; }
         HwndSource? _src;
 
         public ShellWindow(ShellViewModel vm)
@@ -81,6 +85,110 @@ namespace ScnLauncher.Views
             };
             // The shortcut can be removed outside the program while Edit mode is open: show the real state when coming back.
             Activated += (_, __) => { if (_vm.IsEditMode) RefreshStartupCheck(); };
+            // 3.12 (SL-SCREEN-SAFE): check the position before the window is shown and again when its final size is known;
+            // later on every display or DPI change (WndProc and DisplaySettingsChanged, debounced).
+            SourceInitialized += (_, __) => EnsureOnScreen(initial: true);
+            ContentRendered += (_, __) =>
+            {
+                EnsureOnScreen(initial: true);
+                FirstRun = false;
+                PlayEmptyPulse();
+            };
+            Microsoft.Win32.SystemEvents.DisplaySettingsChanged += OnDisplaySettingsChanged;
+            Closed += (_, __) => Microsoft.Win32.SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;
+            MouseLeave += (_, __) => HideCloseBadge();
+            vm.PropertyChanged += (_, ev) => { if (ev.PropertyName == nameof(ShellViewModel.IsEditMode)) HideCloseBadge(); };
+        }
+
+        void OnDisplaySettingsChanged(object? sender, EventArgs e) =>
+            Dispatcher.BeginInvoke(new Action(ScheduleScreenCheck));
+
+        /// <summary>3.12: one check about 400 ms after the last display change (several messages come in a burst).</summary>
+        void ScheduleScreenCheck()
+        {
+            if (_screenCheckTimer == null)
+            {
+                _screenCheckTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
+                _screenCheckTimer.Tick += (_, __) => { _screenCheckTimer!.Stop(); EnsureOnScreen(initial: false); };
+            }
+            _screenCheckTimer.Stop();
+            _screenCheckTimer.Start();
+        }
+
+        /// <summary>
+        /// 3.12 (SL-SCREEN-SAFE): keeps the window reachable. Geometry in physical pixels (<see cref="ScreenPlacement"/>).
+        /// On the first start (no settings file) the window is placed at the top centre of the primary monitor instead.
+        /// A correction is not saved: <see cref="LeftForSave"/>/<see cref="TopForSave"/> keep the old position until the user moves the window.
+        /// </summary>
+        void EnsureOnScreen(bool initial)
+        {
+            try
+            {
+                var h = new WindowInteropHelper(this).Handle;
+                var rect = Monitors.WindowRect(h);
+                if (rect == null) return;
+                var monitors = Monitors.All();
+                if (monitors.Count == 0) return;
+                bool firstRun = initial && FirstRun;
+                var target = firstRun ? ScreenPlacement.FirstRun(rect.Value, monitors) : ScreenPlacement.Correct(rect.Value, monitors);
+                if (target == null) return;
+                var t = target.Value;
+                if (t.Left == rect.Value.Left && t.Top == rect.Value.Top) return;
+                if (!firstRun) _saved.Correcting(_editShift.SavedLeft(Left), Top);
+                Monitors.MoveTo(h, t.Left, t.Top);
+            }
+            catch (Exception)
+            {
+                // Never fail the start or a display change because of the check.
+            }
+        }
+
+        /// <summary>3.12 (SL-EMPTY-HINT, spec R15): an empty configuration pulses the border for about 3 s at start (no permanent flashing).</summary>
+        void PlayEmptyPulse()
+        {
+            if (_vm.HasIcons) return;
+            PulseBorder.BorderBrush = AccentBrush();
+            PulseBorder.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(500))
+            {
+                AutoReverse = true,
+                RepeatBehavior = new RepeatBehavior(3)
+            });
+        }
+
+        const double CloseZoneDip = 24;
+
+        /// <summary>3.12 (SL-CLOSE-X): the X badge appears after 500 ms in the 24 x 24 DIP top-right corner, Normal mode only.</summary>
+        void Window_MouseMove(object sender, MouseEventArgs e)
+        {
+            var p = e.GetPosition(this);
+            bool inZone = !_vm.IsEditMode && e.LeftButton != MouseButtonState.Pressed
+                && p.X >= ActualWidth - CloseZoneDip && p.X <= ActualWidth && p.Y >= 0 && p.Y <= CloseZoneDip;
+            if (!inZone) { HideCloseBadge(); return; }
+            if (CloseBadge.Visibility == Visibility.Visible) return;
+            if (_closeBadgeTimer == null)
+            {
+                _closeBadgeTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+                _closeBadgeTimer.Tick += (_, __) =>
+                {
+                    _closeBadgeTimer!.Stop();
+                    if (!_vm.IsEditMode && IsMouseOver) CloseBadge.Visibility = Visibility.Visible;
+                };
+            }
+            if (!_closeBadgeTimer.IsEnabled) _closeBadgeTimer.Start();
+        }
+
+        void HideCloseBadge()
+        {
+            _closeBadgeTimer?.Stop();
+            if (CloseBadge != null) CloseBadge.Visibility = Visibility.Collapsed;
+        }
+
+        /// <summary>3.12 (SL-CLOSE-X): same path as Exit (the "show desktop icons again" question still applies).</summary>
+        void CloseBadge_Click(object sender, RoutedEventArgs e)
+        {
+            HideCloseBadge();
+            if (_vm.ExitCommand.CanExecute(null)) _vm.ExitCommand.Execute(null);
+            e.Handled = true;
         }
 
         void Window_Loaded(object sender, RoutedEventArgs e)
@@ -119,7 +227,7 @@ namespace ScnLauncher.Views
         {
             // 3.9.1: while Edit mode has shifted the window left, the saved position is the Normal-mode one.
             _vm.Left = LeftForSave;
-            _vm.Top = Top;
+            _vm.Top = TopForSave;
             Persist();
         }
 
@@ -131,7 +239,10 @@ namespace ScnLauncher.Views
         /// 3.9.1: the window left that belongs in the settings file. In Edit mode the window may be shifted left by the settings column;
         /// this is the unshifted (Normal-mode) position. Every save goes through <c>App.Snapshot</c>, which uses this value.
         /// </summary>
-        public double LeftForSave => _editShift.SavedLeft(Left);
+        public double LeftForSave => _saved.Left(_editShift.SavedLeft(Left));
+
+        /// <summary>3.12: the window top that belongs in the settings file (the position read at start while a correction is held).</summary>
+        public double TopForSave => _saved.Top(Top);
 
         /// <summary>Horizontal offset in DIPs of the rows (<see cref="GroupsHost"/>) from the left edge of the window.</summary>
         double RowsOffset() => GroupsHost.TranslatePoint(new Point(0, 0), this).X;
@@ -180,6 +291,8 @@ namespace ScnLauncher.Views
 
         const int WmActivate = 0x0006;
         const int WmHotKey = 0x0312;
+        const int WmDisplayChange = 0x007E;
+        const int WmDpiChanged = 0x02E0;
         DateTime _lastEffect = DateTime.MinValue;
 
         [System.Runtime.InteropServices.DllImport("user32.dll")]
@@ -198,6 +311,11 @@ namespace ScnLauncher.Views
                 // Alt+Tab, tray, start-up...). Not when focus only returns from one of our own
                 // dialogs (message box, colour dialog, name dialog).
                 Dispatcher.BeginInvoke(new Action(PlayRaiseEffect));
+            }
+            else if (msg == WmDisplayChange || msg == WmDpiChanged)
+            {
+                // 3.12 (SL-SCREEN-SAFE, spec R5): resolution, scaling or monitor layout changed while running.
+                ScheduleScreenCheck();
             }
             return IntPtr.Zero;
         }
@@ -538,10 +656,17 @@ namespace ScnLauncher.Views
 
         void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            if (_resizing || _dragRow != null) return;
+            if (_dragRow != null) return;
             if (FindTag<AppItemViewModel>(e.OriginalSource as DependencyObject) != null) return;
             if (IsGrip(e.OriginalSource as DependencyObject)) return;
+            double left = Left, top = Top;
             DragMove();
+            // 3.12 (spec R6): a move by the user ends a held correction; the new position is saved.
+            if (left != Left || top != Top)
+            {
+                _saved.UserMoved();
+                Window_Moved(this, EventArgs.Empty);
+            }
         }
 
         static bool IsGrip(DependencyObject? d)
@@ -563,40 +688,6 @@ namespace ScnLauncher.Views
                 d = VisualTreeHelper.GetParent(d);
             }
             return null;
-        }
-
-        void Resize_Down(object sender, MouseButtonEventArgs e)
-        {
-            SizeToContent = SizeToContent.Manual;
-            _resizing = true;
-            _resizeDir = ((FrameworkElement)sender).Tag as string ?? "";
-            _resizeOrigin = PointToScreen(e.GetPosition(this));
-            _resizeRect = new Rect(Left, Top, Width, Height);
-            CaptureMouse();
-            e.Handled = true;
-        }
-
-        void Window_MouseMove(object sender, MouseEventArgs e)
-        {
-            if (!_resizing) return;
-            var now = PointToScreen(e.GetPosition(this));
-            double dx = now.X - _resizeOrigin.X, dy = now.Y - _resizeOrigin.Y;
-            var r = _resizeRect;
-            if (_resizeDir.Contains("L")) { r.X += dx; r.Width -= dx; }
-            if (_resizeDir.Contains("R")) r.Width += dx;
-            if (_resizeDir.Contains("T")) { r.Y += dy; r.Height -= dy; }
-            if (_resizeDir.Contains("B")) r.Height += dy;
-            if (r.Width >= MinWidth) { Left = r.X; Width = r.Width; }
-            if (r.Height >= MinHeight) { Top = r.Y; Height = r.Height; }
-        }
-
-        void Window_MouseUp(object sender, MouseButtonEventArgs e)
-        {
-            if (!_resizing) return;
-            _resizing = false;
-            ReleaseMouseCapture();
-            SizeToContent = SizeToContent.WidthAndHeight;
-            Persist();
         }
 
         void Group_RightClick(object sender, MouseButtonEventArgs e)

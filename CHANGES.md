@@ -2,6 +2,20 @@
 
 Developer changelog (newest first). The user-facing summary shown by the installer is `Setup/history.txt`. ScnLauncher started as a refactored copy of an older personal project, CactusLauncher.
 
+## 3.12.0.0 — screen-safe position, close badge, empty-window hint, no resize grips
+
+Approved by Stéphane (2026-12-17, spec r2 `SPEC-3.12-screen-safe-and-edit-panel.md`, Part A), on top of 3.11.0.0. Backlog items SL-SCREEN-SAFE, SL-CLOSE-X, SL-EMPTY-HINT, and G12.
+
+- **Screen-safe position (SL-SCREEN-SAFE):** new pure class `ScreenPlacement` (Core) works in physical pixels: a window is reachable when a working area contains its top edge and at least 100 x 40 DIPs of it (converted with that monitor's scale); otherwise it goes to the nearest monitor (largest overlap, then distance, primary on a tie) and is clamped inside its working area (a window larger than the area is aligned left/top). `Native.Monitors` reads monitors with `EnumDisplayMonitors`/`GetMonitorInfo`/`GetDpiForMonitor` and moves the window with `SetWindowPos`. Checked on `SourceInitialized` and `ContentRendered`, and again 400 ms after `WM_DISPLAYCHANGE`, `WM_DPICHANGED` or `SystemEvents.DisplaySettingsChanged`.
+- **Corrected position not saved (R6/G4):** `SavedPosition` holds the position read at start while a correction is in effect; `LeftForSave` and the new `TopForSave` return it (move handler and `App.Snapshot`). A user drag (`DragMove` that changed the position) releases it and saves the new position.
+- **First start (R16):** when the settings file does not exist yet, the window is centred horizontally 80 DIPs below the top of the primary working area.
+- **Close badge (SL-CLOSE-X):** after 500 ms in the 24 x 24 DIP top-right corner (Normal mode only, not while a button is pressed) a round red 18 px X appears in the corner margin; clicking it runs `ExitCommand` (same path as Exit, so the desktop-icons question still applies). The tray item Exit is renamed "Close this instance" (`MenuCloseInstance`, 11 languages).
+- **Empty-window hint (SL-EMPTY-HINT):** `ShellViewModel.ShowEmptyHint` is true while no visible row has an app; empty rows then show "Drop an app here" (`HintDropAppHere`, 11 languages). An empty configuration pulses the border (accent colour) 3 times over about 3 s at start.
+- **No resize (G12):** the Edit-mode resize grips, `Resize_Down` and the mouse-up handler are removed; the window always sizes to its content. No minimize or maximize (unchanged).
+- Help: English and French updated (new 3.12 section, resize sentence removed), footer 2026-12-17; other languages unchanged apart from the new UI strings. `help-edit-mode.png` not retaken.
+- Version 3.12.0.0.
+- Tests: `ScreenPlacementTests` (layouts with negative coordinates and mixed DPI, saved-position hold), `Release312Tests` (source checks, new strings in 11 languages). Version-pinned tests now use `TestVersion.Current`.
+
 ## 3.11.0.0 — command-line help: --help, --help all, --help json
 
 Requested by Stéphane (2026-12-16), on top of 3.10.1.0. Backlog item SL-CLI-HELP.

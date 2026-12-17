@@ -4,6 +4,15 @@ ScnLauncher - version history
 ScnLauncher is a small desktop launcher for Windows: a compact, borderless window with your shortcuts arranged in rows.
 Settings are stored per user in %AppData%\ScnLauncher\settings.json and are kept when you uninstall or upgrade.
 
+3.12.0.0 - window always on screen, close button, empty-window hint
+-------------------------------------------------------------------
+
+- At start and after a display, resolution or scaling change, the window is moved back onto a visible screen if needed. The corrected position is not saved until you move the window yourself.
+- Keep the mouse in the top-right corner for half a second: a small X closes this instance only. The notification-area menu item is now "Close this instance".
+- Empty rows show "Drop an app here" and an empty window pulses briefly at start. On the very first start the window appears at the top centre of the main screen.
+- The window can no longer be resized by hand; it always fits its content.
+- Help updated in English and French; the two new texts are translated into all 11 languages.
+
 3.11.0.0 - new command-line help
 --------------------------------
 

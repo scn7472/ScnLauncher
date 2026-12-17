@@ -444,4 +444,10 @@ mas não foi possível criar, atualizar ou remover o atalho de início de sessã
   <data name="LabelEditorModeLower" xml:space="preserve">
     <value>modo de edição</value>
   </data>
+  <data name="MenuCloseInstance" xml:space="preserve">
+    <value>Fechar esta instância</value>
+  </data>
+  <data name="HintDropAppHere" xml:space="preserve">
+    <value>Largue uma aplicação aqui</value>
+  </data>
 </root>

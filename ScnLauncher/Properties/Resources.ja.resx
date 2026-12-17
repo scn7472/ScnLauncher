@@ -444,4 +444,10 @@ Windows へのサインイン時にこの設定を開始していたショート
   <data name="LabelEditorModeLower" xml:space="preserve">
     <value>編集モード</value>
   </data>
+  <data name="MenuCloseInstance" xml:space="preserve">
+    <value>このインスタンスを閉じる</value>
+  </data>
+  <data name="HintDropAppHere" xml:space="preserve">
+    <value>ここにアプリをドロップ</value>
+  </data>
 </root>

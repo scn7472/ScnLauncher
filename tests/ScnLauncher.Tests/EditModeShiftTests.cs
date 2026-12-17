@@ -162,7 +162,8 @@ namespace ScnLauncher.Tests
             // Persist and PersistAtomic (and the export snapshot) all build on Snapshot
             Assert.True(Regex.Matches(app, @"_settings = Snapshot\(\);").Count == 2);
             var win = Src("ScnLauncher", "Views", "ShellWindow.xaml.cs");
-            Assert.Contains("public double LeftForSave => _editShift.SavedLeft(Left);", win);
+            // 3.12: a held screen-safe correction (SavedPosition) wraps the unshifted position.
+            Assert.Contains("public double LeftForSave => _saved.Left(_editShift.SavedLeft(Left));", win);
             Assert.Contains("_vm.Left = LeftForSave;", win);
             Assert.DoesNotContain("_vm.Left = Left;", win);
         }

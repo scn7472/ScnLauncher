@@ -444,4 +444,10 @@ maar de snelkoppeling voor het aanmelden kon niet worden gemaakt, bijgewerkt of 
   <data name="LabelEditorModeLower" xml:space="preserve">
     <value>bewerkingsmodus</value>
   </data>
+  <data name="MenuCloseInstance" xml:space="preserve">
+    <value>Deze instantie sluiten</value>
+  </data>
+  <data name="HintDropAppHere" xml:space="preserve">
+    <value>Zet hier een app neer</value>
+  </data>
 </root>

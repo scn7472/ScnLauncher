@@ -444,4 +444,10 @@ ale nie można utworzyć, zaktualizować ani usunąć skrótu uruchamianego po z
   <data name="LabelEditorModeLower" xml:space="preserve">
     <value>tryb edycji</value>
   </data>
+  <data name="MenuCloseInstance" xml:space="preserve">
+    <value>Zamknij tę instancję</value>
+  </data>
+  <data name="HintDropAppHere" xml:space="preserve">
+    <value>Upuść tutaj aplikację</value>
+  </data>
 </root>
