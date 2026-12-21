@@ -149,6 +149,35 @@ namespace ScnLauncher.Tests
             Assert.False(File.Exists(Path.Combine(Root(), "ScnLauncher.Core", "Services", "EditModeShift.cs")));
         }
 
+        // ---------- 3.13 beta2: focus-driven close badge ----------
+
+        [Theory]
+        [InlineData(true, false, false, true)]
+        [InlineData(false, false, false, false)]
+        [InlineData(false, false, true, false)]
+        [InlineData(true, true, false, true)]
+        [InlineData(false, true, true, true)]
+        [InlineData(true, true, true, true)]
+        [InlineData(false, true, false, false)]
+        public void Close_badge_visibility_follows_focus_in_normal_and_edit_modes(bool mainActive, bool editMode, bool panelActive, bool expected)
+        {
+            Assert.Equal(expected, CloseBadgeVisibility.ShouldShow(mainActive, editMode, panelActive));
+        }
+
+        [Fact]
+        public void Main_window_close_badge_is_focus_driven_with_no_hover_timer()
+        {
+            var c = MainCode();
+            Assert.Contains("CloseBadgeVisibility.ShouldShow(", c);
+            Assert.Contains("UpdateCloseBadge()", c);
+            Assert.Contains("_panel.Activated +=", c);
+            Assert.Contains("_panel.Deactivated +=", c);
+            Assert.DoesNotContain("_closeBadgeTimer", c);
+            Assert.DoesNotContain("CloseZoneDip", c);
+            Assert.DoesNotContain("Window_MouseMove", c);
+            Assert.DoesNotContain("Window_MouseMove", Main());
+        }
+
         [Fact]
         public void Panel_holds_the_edit_bar_title_buttons_and_the_column()
         {
@@ -156,9 +185,20 @@ namespace ScnLauncher.Tests
             Assert.Contains("x:Name=\"EditBar\"", x);
             Assert.Contains("x:Name=\"SettingsRow\"", x);
             Assert.Contains("Text=\"{Binding EditBarTitle, Mode=OneWay}\"", x);
-            Assert.Contains("Text=\"{Binding ActiveConfigTitleSuffix}\"", x);
-            foreach (var b in new[] { "Command=\"{Binding AddGroupCommand}\"", "Click=\"StartOtherConfigs_Click\"", "Command=\"{Binding OpenHelpCommand}\"", "Command=\"{Binding ExitEditCommand}\"", "Command=\"{Binding ExitCommand}\"" })
+            Assert.Contains("Text=\"{Binding ActiveConfigFileName, Mode=OneWay}\"", x);
+            Assert.DoesNotContain("ActiveConfigTitleSuffix", x);
+            foreach (var b in new[] { "Command=\"{Binding AddGroupCommand}\"", "Click=\"StartOtherConfigs_Click\"", "Command=\"{Binding OpenHelpCommand}\"", "Command=\"{Binding ExitEditCommand}\"" })
                 Assert.Contains(b, x);
+            // 3.13 beta2: check button replaces X; power-off button removed from Settings panel.
+            Assert.Contains("Content=\"&#xE73E;\"", x);
+            Assert.Contains("Style=\"{StaticResource ExitEditBtn}\"", x);
+            Assert.DoesNotContain("Command=\"{Binding ExitCommand}\"", x);
+            Assert.DoesNotContain("&#xE7E8;", x);
+            Assert.DoesNotContain("&#xE8BB;", x);
+            int title = x.IndexOf("EditBarTitle", StringComparison.Ordinal);
+            int file = x.IndexOf("ActiveConfigFileName", StringComparison.Ordinal);
+            int icons = x.IndexOf("AddGroupCommand", StringComparison.Ordinal);
+            Assert.True(title > 0 && file > title && icons > file);
             Assert.True(x.IndexOf("x:Name=\"EditBar\"", StringComparison.Ordinal) < x.IndexOf("x:Name=\"SettingsRow\"", StringComparison.Ordinal));
         }
 
@@ -229,10 +269,10 @@ namespace ScnLauncher.Tests
         public void Beta_version_and_setup_suffix()
         {
             var props = Src("Directory.Build.props");
-            Assert.Contains("<Version>3.13.0.0-beta1</Version>", props);
+            Assert.Contains("<Version>3.13.0.0-beta2</Version>", props);
             Assert.Contains("<FileVersion>3.13.0.0</FileVersion>", props);
             var iss = Src("Setup", "ScnLauncher_setup.iss");
-            Assert.Contains("#define MyAppVersionSuffix \"-beta1\"", iss);
+            Assert.Contains("#define MyAppVersionSuffix \"-beta2\"", iss);
             Assert.Contains("OutputBaseFilename={#MyAppName}_setup_{#MyAppVersion}{#MyAppVersionSuffix}", iss);
         }
 
@@ -240,9 +280,9 @@ namespace ScnLauncher.Tests
         public void Release_files_and_help_describe_the_panel()
         {
             var ch = Src("CHANGES.md");
-            Assert.True(ch.IndexOf("## 3.13.0.0-beta1", StringComparison.Ordinal) >= 0);
-            Assert.True(ch.IndexOf("## 3.13.0.0-beta1", StringComparison.Ordinal) < ch.IndexOf("## 3.12.0.0", StringComparison.Ordinal));
-            Assert.Contains("3.13.0.0-beta1 - ", Src("Setup", "history.txt"));
+            Assert.True(ch.IndexOf("## 3.13.0.0-beta2", StringComparison.Ordinal) >= 0);
+            Assert.True(ch.IndexOf("## 3.13.0.0-beta2", StringComparison.Ordinal) < ch.IndexOf("## 3.12.0.0", StringComparison.Ordinal));
+            Assert.Contains("3.13.0.0-beta2 - ", Src("Setup", "history.txt"));
             foreach (var c in new[] { "en", "fr" })
             {
                 var a = Src("ScnLauncher", "Help", "help." + c + ".html");

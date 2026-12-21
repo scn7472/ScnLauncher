@@ -6,6 +6,6 @@ namespace ScnLauncher.Tests
         public const string Current = "3.13.0.0";
 
         /// <summary>3.13 beta: the &lt;Version&gt; (informational) value, with the pre-release suffix.</summary>
-        public const string Informational = "3.13.0.0-beta1";
+        public const string Informational = "3.13.0.0-beta2";
     }
 }

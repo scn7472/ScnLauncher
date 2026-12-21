@@ -103,36 +103,57 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <!-- 3.13 beta2: green-accent check button for leaving Edit mode (replaces the top-right X). -->
+        <Style x:Key="ExitEditBtn" TargetType="Button" BasedOn="{StaticResource Tiny}">
+            <Setter Property="Background" Value="#FF2E7D32"/>
+            <Setter Property="BorderBrush" Value="#AA86EFAC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" CornerRadius="2" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#FF388E3C"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#FF1B5E20"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
 
     <!-- 3 px frame in the colour of this instance (same as the main window's Edit-mode border). -->
     <Border x:Name="PanelChrome" CornerRadius="8" Background="#FF2A2A2A" BorderThickness="3" SnapsToDevicePixels="True">
         <StackPanel>
-            <!-- Header (R19, B-G3): title, file name, buttons; drag it to move the panel (B-G1). -->
+            <!-- Header (3.13 beta2): app + version, config file name, unified icon bar; drag it to move the panel (B-G1). -->
             <Border x:Name="EditBar" Width="250" Padding="8,6" CornerRadius="5,5,0,0" Background="#CC1E3A5F"
                     MouseLeftButtonDown="Header_MouseLeftButtonDown">
                 <StackPanel>
-                    <DockPanel>
-                        <!-- Close = leave Edit mode (same as the former Exit-edit button; asks first if visibility changes are not saved). -->
-                        <Button Style="{StaticResource Tiny}" DockPanel.Dock="Right" VerticalAlignment="Top" Margin="4,0,0,0" Content="&#xE8BB;" Command="{Binding ExitEditCommand}" ToolTip="{x:Static props:Resources.TooltipExitEditMode}"/>
-                        <StackPanel>
-                            <!-- 3.10 (BL-031): "ScnLauncher v<version> - <mode>" (file name suffix follows). -->
-                            <TextBlock VerticalAlignment="Center" Foreground="White" FontSize="11" TextWrapping="Wrap" Text="{Binding EditBarTitle, Mode=OneWay}"/>
-                            <!-- 3.7.1: file name after the title; ellipsized, the tooltip is the full path. -->
-                            <TextBlock VerticalAlignment="Center" Foreground="White" FontSize="11"
-                                       Text="{Binding ActiveConfigTitleSuffix}"
-                                       ToolTip="{Binding ActiveConfigFilePath}"
-                                       Visibility="{Binding ActiveConfigTitleVisibility}"
-                                       TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                    <!-- Line 1: "ScnLauncher v<version>" (no "edit mode" label). -->
+                    <TextBlock VerticalAlignment="Center" Foreground="White" FontSize="11" FontWeight="SemiBold" TextWrapping="Wrap" Text="{Binding EditBarTitle, Mode=OneWay}"/>
+                    <!-- Line 2: config file name (no "- " prefix); ellipsized, tooltip is the full path. -->
+                    <TextBlock VerticalAlignment="Center" Foreground="#CCFFFFFF" FontSize="11"
+                               Text="{Binding ActiveConfigFileName, Mode=OneWay}"
+                               ToolTip="{Binding ActiveConfigFilePath}"
+                               Visibility="{Binding ActiveConfigTitleVisibility}"
+                               TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                    <!-- Line 3: unified icon bar (+ / Other configs / ? on the left; green check to leave Edit mode on the right; power-off removed). -->
+                    <DockPanel Margin="0,6,0,0">
+                        <Button Style="{StaticResource ExitEditBtn}" DockPanel.Dock="Right" Margin="8,0,0,0" Content="&#xE73E;" Command="{Binding ExitEditCommand}" ToolTip="{x:Static props:Resources.TooltipExitEditMode}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource Tiny}" Margin="0" Content="&#xE710;" Command="{Binding AddGroupCommand}" ToolTip="{x:Static props:Resources.TooltipAddRow}"/>
+                            <!-- 3.8 (BL-021): start other configurations (checked list). -->
+                            <Button Style="{StaticResource Tiny}" Content="&#xE8A7;" Click="StartOtherConfigs_Click" ToolTip="{x:Static props:Resources.TooltipStartOtherConfig}" Margin="8,0,0,0"/>
+                            <Button Style="{StaticResource Tiny}" Content="&#xE897;" Command="{Binding OpenHelpCommand}" ToolTip="{x:Static props:Resources.MenuHelp}" Margin="8,0,0,0"/>
                         </StackPanel>
                     </DockPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                        <Button Style="{StaticResource Tiny}" Margin="0" Content="&#xE710;" Command="{Binding AddGroupCommand}" ToolTip="{x:Static props:Resources.TooltipAddRow}"/>
-                        <!-- 3.8 (BL-021): start other configurations (checked list). -->
-                        <Button Style="{StaticResource Tiny}" Content="&#xE8A7;" Click="StartOtherConfigs_Click" ToolTip="{x:Static props:Resources.TooltipStartOtherConfig}" Margin="8,0,0,0"/>
-                        <Button Style="{StaticResource Tiny}" Content="&#xE897;" Command="{Binding OpenHelpCommand}" ToolTip="{x:Static props:Resources.MenuHelp}" Margin="8,0,0,0"/>
-                        <Button Style="{StaticResource Tiny}" Content="&#xE7E8;" Command="{Binding ExitCommand}" ToolTip="{x:Static props:Resources.MenuExit}" Margin="8,0,0,0"/>
-                    </StackPanel>
                 </StackPanel>
             </Border>
                     <Border x:Name="SettingsRow" Width="250" Padding="0"

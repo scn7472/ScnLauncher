@@ -72,10 +72,10 @@ namespace ScnLauncher.Tests
             Assert.Contains("Text=\"{Binding EditBarTitle, Mode=OneWay}\"", x);
             Assert.DoesNotContain("LabelEditVersionFormat", x);
             Assert.DoesNotContain("Resources.LabelEditMode}", x);
-            Assert.True(x.IndexOf("EditBarTitle", StringComparison.Ordinal) < x.IndexOf("ActiveConfigTitleSuffix", StringComparison.Ordinal));
+            Assert.True(x.IndexOf("EditBarTitle", StringComparison.Ordinal) < x.IndexOf("ActiveConfigFileName", StringComparison.Ordinal));
             var vm = Src("ScnLauncher", "ViewModels", "ShellViewModel.cs");
             Assert.Contains("EditBarTitle", vm);
-            Assert.Contains("LabelEditorModeLower", vm);
+            Assert.DoesNotContain("LabelEditorModeLower", vm);
         }
 
         [Fact]

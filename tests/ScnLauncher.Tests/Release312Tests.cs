@@ -72,10 +72,8 @@ namespace ScnLauncher.Tests
             Assert.Contains("Click=\"CloseBadge_Click\"", x);
             Assert.Contains("ToolTip=\"{x:Static props:Resources.MenuCloseInstance}\"", x);
             var c = Code();
-            Assert.Contains("TimeSpan.FromMilliseconds(500)", c);
-            Assert.Contains("const double CloseZoneDip = 24;", c);
+            Assert.Contains("CloseBadgeVisibility.ShouldShow(", c);
             Assert.Contains("_vm.ExitCommand.Execute(null)", c);
-            Assert.Contains("!_vm.IsEditMode", c);
         }
 
         [Fact]

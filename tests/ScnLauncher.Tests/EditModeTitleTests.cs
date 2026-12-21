@@ -136,10 +136,10 @@ namespace ScnLauncher.Tests
         {
             var x = Xaml();
             var edit = x.IndexOf("Text=\"{Binding EditBarTitle, Mode=OneWay}\"", StringComparison.Ordinal);
-            var suffix = x.IndexOf("Text=\"{Binding ActiveConfigTitleSuffix}\"", StringComparison.Ordinal);
-            var buttons = x.IndexOf("DockPanel.Dock=\"Right\"", StringComparison.Ordinal);
-            Assert.True(edit > 0 && suffix > edit);
-            Assert.True(buttons > 0 && buttons < edit); // buttons are docked first, on the right
+            var file = x.IndexOf("Text=\"{Binding ActiveConfigFileName, Mode=OneWay}\"", StringComparison.Ordinal);
+            var buttons = x.IndexOf("DockPanel.Dock=\"Right\"", file, StringComparison.Ordinal);
+            Assert.True(edit > 0 && file > edit);
+            Assert.True(buttons > file); // 3.13 beta2: unified icon bar sits below title and filename
             Assert.Contains("TextTrimming=\"CharacterEllipsis\"", x);
             Assert.Contains("ToolTip=\"{Binding ActiveConfigFilePath}\"", x);
             Assert.Contains("ActiveConfigTitleVisibility", x);

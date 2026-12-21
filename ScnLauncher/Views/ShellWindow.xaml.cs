@@ -48,8 +48,6 @@ namespace ScnLauncher.Views
         // 3.12 (SL-SCREEN-SAFE, spec R6): the position from the settings file is kept while the window was moved by a correction.
         readonly SavedPosition _saved = new SavedPosition();
         System.Windows.Threading.DispatcherTimer? _screenCheckTimer;
-        // 3.12 (SL-CLOSE-X): shows the close badge after the mouse stays in the top-right corner.
-        System.Windows.Threading.DispatcherTimer? _closeBadgeTimer;
 
         /// <summary>3.12 (spec R16): true when there was no settings file at start; the window is placed near the top centre.</summary>
         public bool FirstRun { get; set; }
@@ -66,7 +64,7 @@ namespace ScnLauncher.Views
             vm.RequestDiscard = () => DiscardDialog.Ask(this);
             vm.RequestConfirm = msg => MessageBox.Show(this, msg, Title, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
             // 3.6.1: a drop-position marker never survives a deactivation or a plain mouse move.
-            Deactivated += (_, __) => { if (_marker.Deactivated()) ClearMarkers(); };
+            Deactivated += (_, __) => { if (_marker.Deactivated()) ClearMarkers(); ScheduleCloseBadgeUpdate(); };
             PreviewMouseMove += (_, __) => { if (_marker.MouseMove(_appDragActive || _rowDragActive)) ClearMarkers(); };
             vm.PropertyChanged += (_, ev) =>
             {
@@ -82,7 +80,7 @@ namespace ScnLauncher.Views
                     OnEditModeChanged(vm.IsEditMode);
             };
             // The shortcut can be removed outside the program while Edit mode is open: show the real state when coming back.
-            Activated += (_, __) => { if (_vm.IsEditMode) RefreshStartupCheck(); };
+            Activated += (_, __) => { if (_vm.IsEditMode) RefreshStartupCheck(); UpdateCloseBadge(); };
             // 3.12 (SL-SCREEN-SAFE): check the position before the window is shown and again when its final size is known;
             // later on every display or DPI change (WndProc and DisplaySettingsChanged, debounced).
             SourceInitialized += (_, __) => EnsureOnScreen(initial: true);
@@ -94,10 +92,8 @@ namespace ScnLauncher.Views
             };
             Microsoft.Win32.SystemEvents.DisplaySettingsChanged += OnDisplaySettingsChanged;
             Closed += (_, __) => Microsoft.Win32.SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;
-            MouseLeave += (_, __) => HideCloseBadge();
             // 3.13 beta (R22): the panel follows size changes of the window (rows added, icons dropped, sizes changed).
             SizeChanged += (_, __) => FollowMain(resized: true);
-            vm.PropertyChanged += (_, ev) => { if (ev.PropertyName == nameof(ShellViewModel.IsEditMode)) HideCloseBadge(); };
         }
 
         void OnDisplaySettingsChanged(object? sender, EventArgs e) =>
@@ -155,31 +151,20 @@ namespace ScnLauncher.Views
             });
         }
 
-        const double CloseZoneDip = 24;
-
-        /// <summary>3.12 (SL-CLOSE-X): the X badge appears after 500 ms in the 24 x 24 DIP top-right corner, Normal mode only.</summary>
-        void Window_MouseMove(object sender, MouseEventArgs e)
+        /// <summary>3.13 beta2: show the close badge whenever this window (or the Edit panel in Edit mode) has focus.</summary>
+        void UpdateCloseBadge()
         {
-            var p = e.GetPosition(this);
-            bool inZone = !_vm.IsEditMode && e.LeftButton != MouseButtonState.Pressed
-                && p.X >= ActualWidth - CloseZoneDip && p.X <= ActualWidth && p.Y >= 0 && p.Y <= CloseZoneDip;
-            if (!inZone) { HideCloseBadge(); return; }
-            if (CloseBadge.Visibility == Visibility.Visible) return;
-            if (_closeBadgeTimer == null)
-            {
-                _closeBadgeTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
-                _closeBadgeTimer.Tick += (_, __) =>
-                {
-                    _closeBadgeTimer!.Stop();
-                    if (!_vm.IsEditMode && IsMouseOver) CloseBadge.Visibility = Visibility.Visible;
-                };
-            }
-            if (!_closeBadgeTimer.IsEnabled) _closeBadgeTimer.Start();
+            if (CloseBadge == null) return;
+            bool show = CloseBadgeVisibility.ShouldShow(IsActive, _vm.IsEditMode, _panel?.IsActive == true);
+            CloseBadge.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
         }
+
+        /// <summary>Defers the focus check so switching focus between the main window and the Edit panel does not flicker.</summary>
+        void ScheduleCloseBadgeUpdate() =>
+            Dispatcher.BeginInvoke(new Action(UpdateCloseBadge), System.Windows.Threading.DispatcherPriority.Input);
 
         void HideCloseBadge()
         {
-            _closeBadgeTimer?.Stop();
             if (CloseBadge != null) CloseBadge.Visibility = Visibility.Collapsed;
         }
 
@@ -198,6 +183,7 @@ namespace ScnLauncher.Views
             _src.AddHook(WndProc);
             Shell32.RegisterHotKey(h, HkRaise, ModCtrlAlt, VkSpace);
             ApplyChrome();
+            UpdateCloseBadge();
         }
 
         /// <summary>
@@ -267,8 +253,11 @@ namespace ScnLauncher.Views
             _panel.SettingsRow.MaxHeight = Math.Max(200, SystemParameters.WorkArea.Height - 160);
             _panel.SizeChanged += (_, __) => FollowMain(resized: true);
             _panel.ContentRendered += (_, __) => PlacePanel();
+            _panel.Activated += (_, __) => UpdateCloseBadge();
+            _panel.Deactivated += (_, __) => ScheduleCloseBadgeUpdate();
             _panel.Show();
             RefreshStartupCheck();
+            UpdateCloseBadge();
         }
 
         void ClosePanel()
@@ -276,6 +265,7 @@ namespace ScnLauncher.Views
             var p = _panel;
             _panel = null;
             p?.CloseNow();
+            UpdateCloseBadge();
         }
 
         /// <summary>Called by the panel (close button, Alt+F4, Esc): leaves Edit mode, asking about unsaved visibility changes.</summary>

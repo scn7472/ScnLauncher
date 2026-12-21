@@ -565,8 +565,8 @@ namespace ScnLauncher.ViewModels
         /// <summary>3.7.1: <c> - name.json</c> after "Edit mode", or empty when no file is loaded.</summary>
         public string ActiveConfigTitleSuffix => _editTitle.Suffix;
 
-        /// <summary>3.10 (BL-031): "ScnLauncher v3.10.0.0 - editor mode" (the file name suffix follows in the bar).</summary>
-        public string EditBarTitle => EditModeConfigTitle.Prefix(Version, Properties.Resources.LabelEditorModeLower);
+        /// <summary>3.13 beta2: "ScnLauncher v&lt;version&gt;" (without the "edit mode" label; file name sits on the next line).</summary>
+        public string EditBarTitle => EditModeConfigTitle.Prefix(Version, null);
 
         /// <summary>3.7.1: hides the suffix (and its separator) when no file is loaded.</summary>
         public Visibility ActiveConfigTitleVisibility =>

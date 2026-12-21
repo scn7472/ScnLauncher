@@ -11,7 +11,6 @@
         SizeToContent="WidthAndHeight"
         MouseLeftButtonDown="Window_MouseLeftButtonDown"
         PreviewMouseDown="Window_PreviewMouseDown"
-        PreviewMouseMove="Window_MouseMove"
         Loaded="Window_Loaded"
         Closing="Window_Closing"
         KeyDown="Window_KeyDown"
@@ -202,7 +201,7 @@
             <Border x:Name="PulseBorder" CornerRadius="6" BorderThickness="3" Opacity="0" IsHitTestVisible="False"/>
 
             <!-- 3.12 (G12): no resize grips; the window always sizes to its content. -->
-            <!-- 3.12 (SL-CLOSE-X): close this instance without Edit mode; appears after 500 ms in the top-right corner, Normal mode only. -->
+            <!-- 3.13 beta2: close this instance; shown while the main window (or the Settings panel in Edit mode) has focus. -->
             <Button x:Name="CloseBadge" Style="{StaticResource CloseBadgeStyle}" HorizontalAlignment="Right" VerticalAlignment="Top"
                     Margin="0,1,1,0" Width="18" Height="18" Visibility="Collapsed" Content="&#xE8BB;" Click="CloseBadge_Click"
                     ToolTip="{x:Static props:Resources.MenuCloseInstance}"

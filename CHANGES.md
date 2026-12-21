@@ -2,6 +2,18 @@
 
 Developer changelog (newest first). The user-facing summary shown by the installer is `Setup/history.txt`. ScnLauncher started as a refactored copy of an older personal project, CactusLauncher.
 
+## 3.13.0.0-beta2 — Focus-driven close badge & simplified Edit panel header (beta, branch feature/edit-sister)
+
+Approved by Stéphane (2026-12-21, after UI mockup review), on top of 3.13.0.0-beta1.
+
+- **Focus-driven close badge:** the main window's top-right `×` (`CloseBadge`) is now shown whenever the main window has focus (and in Edit mode whenever either the main window or the Settings panel has focus), avoiding the 0 % background hit-testing issue. The 0.5 s hover timer (`_closeBadgeTimer`), corner hover zone (`CloseZoneDip`), and `Window_MouseMove` handler are removed. Pure helper `CloseBadgeVisibility.ShouldShow` (Core).
+- **Simplified Settings header (`EditPanelWindow`):**
+  - Line 1: `ScnLauncher v<version>` (the "edit mode" label is dropped).
+  - Line 2: config file name (`settings.json`, without leading `- `).
+  - Line 3: unified icon bar (`+`, other configs, `?` on the left; green-accent check `✓` replacing `×` on the right to leave Edit mode).
+  - The power-off ("close instance") button is removed from the Settings panel; the main window's `×` and the tray menu's "Close this instance" remain.
+- Version `<Version>3.13.0.0-beta2</Version>`; setup `ScnLauncher_setup_3.13.0.0-beta2.exe`.
+
 ## 3.13.0.0-beta1 — Edit-mode panel in a sister window (beta, branch feature/edit-sister)
 
 Approved by Stéphane (2026-12-17, spec r2 Part B), on top of 3.12.0.0. Backlog item SL-EDIT-SISTER. Beta: to be merged into the main line after Stéphane validates it.
