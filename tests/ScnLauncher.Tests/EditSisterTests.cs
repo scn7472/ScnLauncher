@@ -266,13 +266,14 @@ namespace ScnLauncher.Tests
         }
 
         [Fact]
-        public void Beta_version_and_setup_suffix()
+        public void Official_version_and_no_setup_suffix()
         {
             var props = Src("Directory.Build.props");
-            Assert.Contains("<Version>3.13.0.0-beta2</Version>", props);
+            Assert.Contains("<Version>3.13.0.0</Version>", props);
+            Assert.DoesNotContain("beta", props);
             Assert.Contains("<FileVersion>3.13.0.0</FileVersion>", props);
             var iss = Src("Setup", "ScnLauncher_setup.iss");
-            Assert.Contains("#define MyAppVersionSuffix \"-beta2\"", iss);
+            Assert.Contains("#define MyAppVersionSuffix \"\"", iss);
             Assert.Contains("OutputBaseFilename={#MyAppName}_setup_{#MyAppVersion}{#MyAppVersionSuffix}", iss);
         }
 
@@ -280,14 +281,71 @@ namespace ScnLauncher.Tests
         public void Release_files_and_help_describe_the_panel()
         {
             var ch = Src("CHANGES.md");
+            Assert.True(ch.IndexOf("## 3.13.0.0 ", StringComparison.Ordinal) >= 0);
+            Assert.True(ch.IndexOf("## 3.13.0.0 ", StringComparison.Ordinal) < ch.IndexOf("## 3.13.0.0-beta2", StringComparison.Ordinal));
             Assert.True(ch.IndexOf("## 3.13.0.0-beta2", StringComparison.Ordinal) >= 0);
             Assert.True(ch.IndexOf("## 3.13.0.0-beta2", StringComparison.Ordinal) < ch.IndexOf("## 3.12.0.0", StringComparison.Ordinal));
-            Assert.Contains("3.13.0.0-beta2 - ", Src("Setup", "history.txt"));
+            var hist = Src("Setup", "history.txt");
+            Assert.Contains("3.13.0.0 - ", hist);
+            Assert.True(hist.IndexOf("3.13.0.0 - ", StringComparison.Ordinal) < hist.IndexOf("3.13.0.0-beta2 - ", StringComparison.Ordinal));
             foreach (var c in new[] { "en", "fr" })
             {
                 var a = Src("ScnLauncher", "Help", "help." + c + ".html");
                 Assert.Equal(a, Src("docs", "help." + c + ".html"));
                 Assert.Contains("id=\"edit-panel\"", a);
+            }
+        }
+
+        // ---------- 3.13.0.0: two-way window link and French profile wording ----------
+
+        [Fact]
+        public void MainForPanel_keeps_the_offset_when_the_panel_moves()
+        {
+            var (left, top) = SisterPlacement.MainForPanel(536, 100, -264, 0);
+            Assert.Equal(800, left);
+            Assert.Equal(100, top);
+            var moved = SisterPlacement.MainForPanel(436, 140, -264, 0);
+            Assert.Equal(700, moved.Left);
+            Assert.Equal(140, moved.Top);
+            // Moving the main window there puts the panel back at the dragged place (no clamp needed inside the area).
+            var back = SisterPlacement.Follow(new PxRect(moved.Left, moved.Top, 500, 200), -264, 0, W, H, Area);
+            Assert.Equal(436, back.Left);
+            Assert.Equal(140, back.Top);
+        }
+
+        [Fact]
+        public void Dragging_the_panel_moves_the_main_window_with_it()
+        {
+            var panel = PanelCode();
+            Assert.Contains("LocationChanged=\"Panel_LocationChanged\"", Panel());
+            Assert.Contains("_main.BeginPanelDrag();", panel);
+            Assert.Contains("if (_dragging) _main.PanelDragged();", panel);
+            var m = MainCode();
+            Assert.Contains("SisterPlacement.MainForPanel(", m);
+            Assert.Contains("if (_movingMainForPanel) return;", m);
+            Assert.Contains("_saved.UserMoved();", m.Substring(m.IndexOf("internal void PanelMovedByUser()", StringComparison.Ordinal)));
+            Assert.Contains("Owner = main;", panel);
+        }
+
+        [Fact]
+        public void French_settings_say_profils_and_exporter_le_profil()
+        {
+            var fr = Src("ScnLauncher", "Properties", "Resources.fr.resx");
+            Assert.Contains("<value>Profils et export</value>", fr);
+            Assert.Contains("<value>Exporter le profil</value>", fr);
+            Assert.DoesNotContain("Jeux et export", fr);
+            Assert.DoesNotContain("Exporter la config<", fr);
+            Assert.Contains("<value>Export config</value>", Src("ScnLauncher", "Properties", "Resources.resx"));
+            foreach (var dir in new[] { "ScnLauncher", "docs" })
+            {
+                var help = dir == "docs" ? Src("docs", "help.fr.html") : Src("ScnLauncher", "Help", "help.fr.html");
+                Assert.Contains("Profils et export", help);
+                Assert.Contains("Exporter le profil", help);
+                Assert.DoesNotContain("Jeux et export", help);
+                Assert.DoesNotContain("Exporter la config", help);
+                Assert.DoesNotContain("bêta", help);
+                var en = dir == "docs" ? Src("docs", "help.en.html") : Src("ScnLauncher", "Help", "help.en.html");
+                Assert.DoesNotContain("3.13 beta", en);
             }
         }
     }

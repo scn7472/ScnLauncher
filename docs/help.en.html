@@ -64,7 +64,7 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 </ul>
 <h2>Arrange rows</h2>
 <ul>
-<li>Right-click a row (not an icon) to enter Edit mode. The Edit-mode panel (3.13 beta, see below) shows the edit-mode label, the app version and the name of the configuration file in use (hover the name to see its full path; a long name is shortened so the buttons stay visible). Use its close button to leave it.</li>
+<li>Right-click a row (not an icon) to enter Edit mode. The Edit-mode panel (3.13, see below) shows the edit-mode label, the app version and the name of the configuration file in use (hover the name to see its full path; a long name is shortened so the buttons stay visible). Use its close button to leave it.</li>
 <li>In Edit mode you can add a row, delete a shortcut or a row (the window always keeps at least one row), drag the grip on a row to reorder rows, and exit the application with the Exit button.</li>
 <li>The <strong>Open configurations folder</strong> command is in the context menu of the notification-area icon (right-click it; 3.8, it used to be a button in the Edit-mode top bar). It opens the folder of the settings file in use in Windows Explorer: <code>%AppData%\ScnLauncher</code> by default, or the folder of the file given with <code>--config</code>. The folder is created if it does not exist yet.</li>
 <li>Drag an icon to move it in the same row or to another row. A thin gap shows the drop position. You can rearrange icons without being in Edit mode.</li>
@@ -163,10 +163,10 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
 <li><strong>Empty window:</strong> while no visible row has an app, empty rows show <strong>Drop an app here</strong>, and at start the window border pulses for about 3 seconds. On the very first start (no settings file yet) the window appears at the top centre of the main monitor.</li>
 <li><strong>No resizing:</strong> the window always takes the size of its content. The Edit-mode resize edges are removed (they had no lasting effect).</li>
 </ul>
-<h2 id="edit-panel">Edit-mode panel (3.13 beta)</h2>
+<h2 id="edit-panel">Edit-mode panel (3.13)</h2>
 <ul>
 <li>In Edit mode the window no longer grows or moves: the settings column and the former top bar (title, configuration file name, and the Add row, Start another configuration, Help and Exit buttons) are in a separate <strong>Edit-mode panel</strong> next to the window. This replaces the column on the left of the rows and the window shift described above (3.9, 3.9.1).</li>
-<li>The panel opens on the left of the window when there is room, otherwise on the right, below or above, always inside the screen. It follows the window when you move it or when its size changes. Drag the panel by its blue header to put it elsewhere: it then keeps that place relative to the window until you leave Edit mode. Its position is not saved.</li>
+<li>The panel opens on the left of the window when there is room, otherwise on the right, below or above, always inside the screen. It follows the window when you move it or when its size changes. Since 3.13, the window and the panel move together both ways: drag the panel by its header and the window moves with it, keeping the same place relative to the window. The panel position is not saved.</li>
 <li>Leave Edit mode with the panel's close button (<strong>X</strong> at the top right), <kbd>Esc</kbd> in either window, or <kbd>Alt</kbd>+<kbd>F4</kbd> on the panel. If visible-rows changes are not saved, ScnLauncher asks first.</li>
 <li>In Edit mode the window and the panel have a 3-pixel frame in the colour of this configuration. Each configuration file always gets the same colour (one of six), so when several ScnLauncher windows are in Edit mode you can see which panel belongs to which window. In high-contrast mode the system highlight colour is used.</li>
 </ul>

@@ -216,6 +216,8 @@ namespace ScnLauncher.Views
             _vm.Left = LeftForSave;
             _vm.Top = TopForSave;
             Persist();
+            // 3.13: when the main window moves because the panel was dragged, the panel is already where the user put it.
+            if (_movingMainForPanel) return;
             FollowMain(resized: false);
         }
 
@@ -234,6 +236,8 @@ namespace ScnLauncher.Views
         EditPanelWindow? _panel;
         int _panelOffsetX, _panelOffsetY;   // panel minus window, physical pixels, while locked
         bool _panelPlaced;
+        bool _panelDrag;             // 3.13: the user is dragging the panel by its header
+        bool _movingMainForPanel;    // 3.13: the main window is being moved to follow the dragged panel
 
         /// <summary>The Edit-mode panel while it is open (null in Normal mode).</summary>
         internal EditPanelWindow? Panel => _panel;
@@ -274,8 +278,60 @@ namespace ScnLauncher.Views
             if (_vm.ExitEditCommand.CanExecute(null)) _vm.ExitEditCommand.Execute(null);
         }
 
-        /// <summary>B-G1: the user dragged the panel: keep its new offset from the window.</summary>
-        internal void PanelMovedByUser() => RememberPanelOffset();
+        /// <summary>3.13: start of a panel drag: take the current offset (panel minus window), which the drag keeps.</summary>
+        internal void BeginPanelDrag()
+        {
+            RememberPanelOffset();
+            _panelDrag = _panelPlaced;
+        }
+
+        /// <summary>3.13: end of a panel drag.</summary>
+        internal void EndPanelDrag() => _panelDrag = false;
+
+        /// <summary>
+        /// 3.13: the user moved the panel: move the main window so the offset stays. Windows also moves an owned window when its
+        /// owner moves, so if the panel shifted with the main window it is put back where the user dragged it.
+        /// </summary>
+        internal void PanelDragged()
+        {
+            if (_panel == null || !_panelDrag || _movingMainForPanel) return;
+            try
+            {
+                var mh = new WindowInteropHelper(this).Handle;
+                var ph = new WindowInteropHelper(_panel).Handle;
+                var main = Monitors.WindowRect(mh);
+                var panel = Monitors.WindowRect(ph);
+                if (main == null || panel == null) return;
+                var (wantLeft, wantTop) = SisterPlacement.MainForPanel(panel.Value.Left, panel.Value.Top, _panelOffsetX, _panelOffsetY);
+                if (wantLeft == main.Value.Left && wantTop == main.Value.Top) return;
+                _movingMainForPanel = true;
+                try
+                {
+                    Monitors.MoveTo(mh, wantLeft, wantTop);
+                    var after = Monitors.WindowRect(ph);
+                    if (after != null && (after.Value.Left != panel.Value.Left || after.Value.Top != panel.Value.Top))
+                        Monitors.MoveTo(ph, panel.Value.Left, panel.Value.Top);
+                }
+                finally { _movingMainForPanel = false; }
+            }
+            catch (Exception)
+            {
+                // Best effort.
+            }
+        }
+
+        /// <summary>
+        /// B-G1: the user dragged the panel. 3.13: the main window followed it, so the offset is kept; like a move of the main
+        /// window, it ends a held screen-safe correction (3.12) and the new position is saved.
+        /// </summary>
+        internal void PanelMovedByUser()
+        {
+            _saved.UserMoved();
+            RememberPanelOffset();
+            _vm.Left = LeftForSave;
+            _vm.Top = TopForSave;
+            Persist();
+        }
 
         /// <summary>R21: first placement, on the first side that fits (left, right, below, above), then shown.</summary>
         void PlacePanel()

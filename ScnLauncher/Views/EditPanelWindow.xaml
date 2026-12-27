@@ -8,6 +8,7 @@
         ResizeMode="NoResize" ShowInTaskbar="False" ShowActivated="False"
         SizeToContent="WidthAndHeight" Opacity="0"
         Closing="Panel_Closing"
+        LocationChanged="Panel_LocationChanged"
         KeyDown="Panel_KeyDown">
     <!-- 3.13 beta (SL-EDIT-SISTER): Edit-mode panel, the "sister" of the main window. Owned by it (no taskbar button, stays above it,
          closes with it), placed next to it inside the working area and locked to it. Holds the former Edit bar and settings column. -->

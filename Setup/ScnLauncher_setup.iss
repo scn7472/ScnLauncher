@@ -16,7 +16,7 @@
 ; Expected version (keep in sync with the .csproj): compilation stops if the Release exe has another version
 #define MyAppExpectedVersion "3.13.0.0"
 ; 3.13 beta (feature/edit-sister): pre-release suffix of the setup file name and of the displayed version; empty for a release.
-#define MyAppVersionSuffix "-beta2"
+#define MyAppVersionSuffix ""
 #if MyAppVersion != MyAppExpectedVersion
   #error ScnLauncher.exe version does not match MyAppExpectedVersion - rebuild Release first
 #endif

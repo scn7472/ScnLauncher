@@ -2,6 +2,15 @@
 
 Developer changelog (newest first). The user-facing summary shown by the installer is `Setup/history.txt`. ScnLauncher started as a refactored copy of an older personal project, CactusLauncher.
 
+## 3.13.0.0 — official release: two-way window link, French profile wording (branch release/3.13)
+
+Official release of the Edit-mode panel introduced in 3.13.0.0-beta1 and 3.13.0.0-beta2, on branch release/3.13 from feature/edit-sister (4cffb4b). Requested by Stéphane on 27 Dec 2026.
+
+- **Two-way window link:** moving the main window already moved the Edit-mode panel; moving the panel by its header did not move the main window. Now, while the panel is dragged, the main window moves by the same amount (live), so the pair stays together both ways and keeps its offset. Windows also moves an owned window when its owner moves, so if the panel shifts with the main window it is put back where the user dragged it. A panel drag is a user move: it ends a held screen-safe correction (3.12) and the new main-window position is saved. Initial placement, the clamp of the panel into the working area when the main window moves, size-change placement and the instance-colour border are unchanged. The panel position is still not saved.
+- **French wording:** the settings section "Jeux et export" is now "Profils et export"; the button "Exporter la config" (and the title of the export window, which uses the same text) is now "Exporter le profil"; the error "Impossible d'exporter la configuration vers" is now "Impossible d'exporter le profil vers". French help updated to match. English and other languages unchanged.
+- Version 3.13.0.0 without beta suffix; setup ScnLauncher_setup_3.13.0.0.exe (MyAppVersionSuffix empty). English and French help no longer say "3.13 beta".
+- Tests: reverse-follow geometry, source checks of the two-way link, French strings, official version.
+
 ## 3.13.0.0-beta2 — Focus-driven close badge & simplified Edit panel header (beta, branch feature/edit-sister)
 
 Approved by Stéphane (2026-12-21, after UI mockup review), on top of 3.13.0.0-beta1.

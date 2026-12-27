@@ -253,7 +253,7 @@
     <value>Lancer avec un simple clic</value>
   </data>
   <data name="ButtonExportConfig" xml:space="preserve">
-    <value>Exporter la config</value>
+    <value>Exporter le profil</value>
   </data>
   <data name="MsgExportDoneFormat" xml:space="preserve">
     <value>Configuration exportée :
@@ -263,7 +263,7 @@ Raccourci :
 {1}</value>
   </data>
   <data name="MsgExportFailedFormat" xml:space="preserve">
-    <value>Impossible d'exporter la configuration vers :
+    <value>Impossible d'exporter le profil vers :
 {0}
 
 {1}</value>
@@ -433,7 +433,7 @@ mais le raccourci de démarrage n'a pas pu être créé, mis à jour ou supprim�
     <value>Comportement</value>
   </data>
   <data name="SectionSetsExport" xml:space="preserve">
-    <value>Jeux et export</value>
+    <value>Profils et export</value>
   </data>
   <data name="LabelIconSize" xml:space="preserve">
     <value>Taille des icônes</value>

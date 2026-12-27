@@ -48,6 +48,10 @@ namespace ScnLauncher.Services
         public static PxRect Follow(PxRect main, int offsetX, int offsetY, int width, int height, PxRect area) =>
             ScreenPlacement.ClampInto(new PxRect(main.Left + offsetX, main.Top + offsetY, width, height), area);
 
+        /// <summary>3.13: where the main window goes so the offset (panel minus main) stays when the user moves the panel.</summary>
+        public static (int Left, int Top) MainForPanel(int panelLeft, int panelTop, int offsetX, int offsetY) =>
+            (panelLeft - offsetX, panelTop - offsetY);
+
         static bool Inside(PxRect r, PxRect area) =>
             r.Left >= area.Left && r.Top >= area.Top && r.Right <= area.Right && r.Bottom <= area.Bottom;
 

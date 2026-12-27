@@ -4,6 +4,13 @@ ScnLauncher - version history
 ScnLauncher is a small desktop launcher for Windows: a compact, borderless window with your shortcuts arranged in rows.
 Settings are stored per user in %AppData%\ScnLauncher\settings.json and are kept when you uninstall or upgrade.
 
+3.13.0.0 - Official release: window and Edit-mode panel move together, French profile wording
+---------------------------------------------------------------------------------------------
+
+- In Edit mode, the window and its settings panel now move together both ways: moving the panel by its header also moves the window.
+- French: the settings section "Jeux et export" is now "Profils et export", and "Exporter la config" is now "Exporter le profil".
+- Includes the Edit-mode panel of the 3.13 betas: the settings and the Edit-mode buttons are in a separate panel next to the window, with a frame in the colour of the configuration.
+
 3.13.0.0-beta2 - Focus-driven close button & cleaner Edit header (beta)
 -----------------------------------------------------------------------
 

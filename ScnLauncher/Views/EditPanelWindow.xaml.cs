@@ -55,18 +55,33 @@ namespace ScnLauncher.Views
             _main.LeaveEditMode();
         }
 
-        /// <summary>B-G1: drag the header (not a button) to move the panel; it then keeps the new offset from the main window.</summary>
+        bool _dragging;
+
+        /// <summary>
+        /// B-G1: drag the header (not a button) to move the panel. 3.13: the main window moves by the same amount, so the pair
+        /// stays together both ways and the offset is kept.
+        /// </summary>
         void Header_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             for (var d = e.OriginalSource as DependencyObject; d != null && d != sender; d = VisualTreeHelper.GetParent(d))
                 if (d is ButtonBase) return;
             double left = Left, top = Top;
-            DragMove();
+            _main.BeginPanelDrag();
+            _dragging = true;
+            try { DragMove(); }
+            finally { _dragging = false; }
             if (left != Left || top != Top)
             {
                 MovedByUser = true;
                 _main.PanelMovedByUser();
             }
+            _main.EndPanelDrag();
+        }
+
+        /// <summary>3.13: while the user drags the panel, the main window follows it (live, during the drag).</summary>
+        void Panel_LocationChanged(object sender, EventArgs e)
+        {
+            if (_dragging) _main.PanelDragged();
         }
 
         void WindowColor_Click(object sender, RoutedEventArgs e) => _main.WindowColor_Click(sender, e);
